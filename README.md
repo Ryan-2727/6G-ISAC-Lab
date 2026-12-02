@@ -1,2 +1,19 @@
 # 6G-ISAC-Lab
-面向智能交通的6G OFDM通感一体化仿真与性能优化。6G OFDM-based Integrated Sensing and Communication for Intelligent Transportation
+
+## 项目背景
+
+6G-ISAC-Lab 是一个面向智能交通的长期本科生科研项目。在智能交通场景中，通信承担信息传输，感知用于估计目标状态。项目研究基于正交频分复用（OFDM）的 6G 通信感知一体化（ISAC）系统，关注通信和感知如何共享波形及资源，以及共享条件下的性能权衡。
+
+## 研究目标
+
+- 建立适用于所选智能交通场景的 OFDM 通感一体化仿真模型，理解关键假设及其物理意义。
+- 通过可复现的对照实验评估通信与感知性能，结合理论分析解释性能变化，验证总体规划中确定的优化方案。
+- 训练独立开展文献研读、建模、仿真验证和科研表达的能力，为冲刺北京交通大学本部工程硕博做准备。
+
+## 当前进度
+
+总体科研规划已录入。当前处于 Phase 0，准备科学计算环境、Colab Notebook、Git 版本管理和入门文献。本地 FFT 绘图自检已完成，下一步是独立复跑和首次本地提交练习。
+
+- [AGENTS.md](AGENTS.md) · 日常执行与科研规范
+- [PROJECT_PLAN.md](PROJECT_PLAN.md) · 科研总体规划
+- [PROGRESS.md](PROGRESS.md) · 当前阶段与进度记录
