@@ -12,7 +12,10 @@
 
 ## 当前进度
 
-总体科研规划已录入。当前处于 Phase 0，准备科学计算环境、Colab Notebook、Git 版本管理和入门文献。本地 FFT 绘图自检已完成，下一步是独立复跑和首次本地提交练习。
+Phase 0 工程验收已通过。当前处于 Phase 1，已建立实值基带 BPSK 无噪声基线，四比特回环误码率为 0。下一步将加入实值 AWGN，对照仿真误码率和理论值。
+
+- [Phase 0 正弦与 FFT 实验](phase0/day1_sine_fft_starter.ipynb)
+- [Phase 1 BPSK 无噪声基线](phase1/bpsk_noiseless.ipynb)
 
 - [AGENTS.md](AGENTS.md) · 日常执行与科研规范
 - [PROJECT_PLAN.md](PROJECT_PLAN.md) · 科研总体规划
