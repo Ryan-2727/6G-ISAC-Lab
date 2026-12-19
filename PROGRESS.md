@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-2026-12-19，Phase 0 工程验收通过，进入 Phase 1。实值基带 BPSK 无噪声回环和 AWGN 误码率对照均已验证。
+2026-12-19，Phase 0 工程验收通过，进入 Phase 1。BPSK 和 Gray QPSK 的无噪声回环及 AWGN 误码率对照均已验证。
 
 ## 已完成任务
 
@@ -15,6 +15,7 @@
 - 审查 Phase 0 暂存差异，`git diff --cached --check` 通过。用 `git show --stat --oneline HEAD` 核对本地验收提交 `306b2e0` 和五个文件。
 - 建立并运行 [Phase 1 BPSK 无噪声 Notebook](phase1/bpsk_noiseless.ipynb)，记录映射、归一化、零门限判决和误码率。
 - 在 [BPSK AWGN Notebook](phase1/bpsk_awgn.ipynb) 中复跑四比特无噪声回环，并完成固定种子的带噪扫描，保存 [BER 曲线](phase1/bpsk_awgn_ber.png) 和 [误码统计 CSV](phase1/bpsk_awgn_ber.csv)。
+- 完成 [Gray QPSK AWGN Notebook](phase1/qpsk_awgn.ipynb)，保存 [4 dB 星座图](phase1/qpsk_awgn_constellation.png)、[QPSK/BPSK BER 曲线](phase1/qpsk_awgn_ber.png) 和 [逐点误码统计 CSV](phase1/qpsk_awgn_ber.csv)。BPSK 对照读取提交 `7cdadcf` 中的 [实测 CSV](phase1/bpsk_awgn_ber.csv)。
 
 ## 实验结果与验证
 
@@ -31,6 +32,10 @@
 - BPSK AWGN 实验采用未编码实值基带、等概比特、单位增益、完美同步、零门限和归一化 $E_b=1$。扫描 $E_b/N_0$ 为 −2、0、2、4、6、8、10 dB，各点独立生成 500 万比特及相应的实高斯噪声，合计 3500 万比特。使用 NumPy `default_rng`（PCG64），种子 `20261219`。噪声理论方差为 $N_0/2=1/(2\gamma_b)$，其中 $\gamma_b=10^{(E_b/N_0)_{\mathrm{dB}}/10}$，理论 BER 为 $Q(\sqrt{2\gamma_b})$。
 - 运行 `.venv\Scripts\python.exe -X utf8 -c "from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase1/bpsk_awgn.ipynb`。运行环境为 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2、`ipykernel` 7.4.0 和 `nbclient` 0.11.0。用全新内核执行副本，导出的 CSV 和 PNG 与首次运行逐字节一致。
 - 七点的误码数均通过 Bonferroni 校正后的 99% 二项同时接受区间检查，理论 BER 也均落入逐点 95% Clopper–Pearson 区间。噪声样本方差最大相对偏差为 0.09284%，低于预设的 0.31623%。10 dB 实测误码 24/500 万，BER 为 $4.800\times10^{-6}$，理论值为 $3.872\times10^{-6}$，逐点 95% 区间为 $[3.075,\,7.142]\times10^{-6}$。该点的理论期望误码数仅为 19.36，有限样本造成的相对波动更明显。逐点数据见 CSV。`python -m unittest discover -s tests -v` 通过，Notebook 中的四比特无噪声回归断言及 AWGN 数值检查均通过。
+- Gray QPSK 采用单位增益、完美同步和 I/Q 零门限判决。第一位决定 I 路符号，第二位决定 Q 路符号，相邻星座点标签的汉明距离均为 1。无噪声回环为 0/8 误码。每个符号携带 2 比特，归一化 $E_s=2$、$E_b=1$，两路噪声方差各为 $N_0/2=1/(2\gamma_b)$。相同 $E_b/N_0$ 下两种调制的理论 BER 均为 $Q(\sqrt{2\gamma_b})$。
+- QPSK 准确沿用 BPSK 的 −2、0、2、4、6、8、10 dB 扫描，每点 500 万比特，即 250 万 QPSK 符号。根种子 `20261219` 经 NumPy `SeedSequence.spawn(2)` 派生比特与噪声的 PCG64 子流。星座图取 4 dB 点前 2,000 个接收符号。
+- 运行 `.venv\Scripts\python.exe -X utf8 -c "from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase1/qpsk_awgn.ipynb`。环境为 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2、`ipykernel` 7.4.0 和 `nbclient` 0.11.0。全新内核复跑的 CSV 和两张 PNG 均与首次运行逐字节一致。`python -m unittest discover -s tests -v` 通过。
+- QPSK 七点均通过预设的 99% 二项同时接受区间，I/Q 样本方差最大相对偏差为 0.19232%，低于 0.44721% 的容限。QPSK 与 BPSK 对比的双侧 Fisher 精确检验经 Bonferroni 校正后，七个 $p$ 值均高于 0.01。8 dB 实测 861 个误码，理论期望为 954.54 个，理论 BER $1.9091\times10^{-4}$ 高于该点的 95% 区间 $[1.6089,\,1.8410]\times10^{-4}$。实测误码数仍在预设的全扫描接受区间 $[858,1055]$ 内。10 dB 的 QPSK、BPSK 实测分别为 21、24 个误码，理论期望为 19.36 个。逐点置信区间、误码数量与接受区间保存在 CSV 中。
 
 ## 待解决问题
 
@@ -38,4 +43,4 @@
 
 ## 下一步计划
 
-按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 推进 QPSK 基线，明确每符号比特数与能量归一化，并沿用相同的 $E_b/N_0$ 定义和统计核验方法。
+按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 推进 Gray 16QAM 基线，验证映射、判决和符号能量，并在可比的 $E_b/N_0$ 下补充 BER 与 SER 对照。
