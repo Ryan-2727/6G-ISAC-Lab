@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-2026-12-19，Phase 0 工程验收通过，进入 Phase 1。已建立并验证实值基带 BPSK 无噪声基线。
+2026-12-19，Phase 0 工程验收通过，进入 Phase 1。实值基带 BPSK 无噪声回环和 AWGN 误码率对照均已验证。
 
 ## 已完成任务
 
@@ -14,6 +14,7 @@
 - 2026-12-19，将 [FFT Notebook](phase0/day1_sine_fft_starter.ipynb) 完成为双频对照，保存实测输出和带单位的时域、频域图。完成 [OFDM 雷达文献笔记](notes/day3_ofdm_radar_note.md)，并按工程验收方式更新规划。
 - 审查 Phase 0 暂存差异，`git diff --cached --check` 通过。用 `git show --stat --oneline HEAD` 核对本地验收提交 `306b2e0` 和五个文件。
 - 建立并运行 [Phase 1 BPSK 无噪声 Notebook](phase1/bpsk_noiseless.ipynb)，记录映射、归一化、零门限判决和误码率。
+- 在 [BPSK AWGN Notebook](phase1/bpsk_awgn.ipynb) 中复跑四比特无噪声回环，并完成固定种子的带噪扫描，保存 [BER 曲线](phase1/bpsk_awgn_ber.png) 和 [误码统计 CSV](phase1/bpsk_awgn_ber.csv)。
 
 ## 实验结果与验证
 
@@ -27,6 +28,9 @@
 - 两次执行均采用 1024 Hz 采样率、128 点、单位幅度和零初相，分别得到峰值 64.0 Hz（频点 8）和 128.0 Hz（频点 16），频点间隔均为 8.0 Hz。文本输出和四联图的 PNG 字节两次一致，最后一次结果保存在 Notebook 中。`python tests/test_phase0_fft.py -v` 检查峰值、全部频点间隔和四幅图的轴标签，绝对容限为 `1e-12 Hz`，相对容限为 `0`，1 项测试通过。随机种子不适用。
 - Colab 云端未执行。本机未配置 Ubuntu WSL 发行版，工程验收采用本地 Jupyter CPU 全新内核。文献出处及正文 §§I–III 已对照 KIT 原文。
 - Phase 1 基线复现命令为 `.venv\Scripts\python.exe -X utf8 -c "from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase1/bpsk_noiseless.ipynb`。使用同一环境。输入 `[0, 1, 1, 0]` 映射为 `[+1, -1, -1, +1]`，采用单位增益、零噪声、完美同步和零门限。实测比特能量为 1.0，判决与手算完全一致，误码数为 0/4，BER 为 0.0。映射、判决、能量和 BER 均做精确断言，随机种子不适用。
+- BPSK AWGN 实验采用未编码实值基带、等概比特、单位增益、完美同步、零门限和归一化 $E_b=1$。扫描 $E_b/N_0$ 为 −2、0、2、4、6、8、10 dB，各点独立生成 500 万比特及相应的实高斯噪声，合计 3500 万比特。使用 NumPy `default_rng`（PCG64），种子 `20261219`。噪声理论方差为 $N_0/2=1/(2\gamma_b)$，其中 $\gamma_b=10^{(E_b/N_0)_{\mathrm{dB}}/10}$，理论 BER 为 $Q(\sqrt{2\gamma_b})$。
+- 运行 `.venv\Scripts\python.exe -X utf8 -c "from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase1/bpsk_awgn.ipynb`。运行环境为 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2、`ipykernel` 7.4.0 和 `nbclient` 0.11.0。用全新内核执行副本，导出的 CSV 和 PNG 与首次运行逐字节一致。
+- 七点的误码数均通过 Bonferroni 校正后的 99% 二项同时接受区间检查，理论 BER 也均落入逐点 95% Clopper–Pearson 区间。噪声样本方差最大相对偏差为 0.09284%，低于预设的 0.31623%。10 dB 实测误码 24/500 万，BER 为 $4.800\times10^{-6}$，理论值为 $3.872\times10^{-6}$，逐点 95% 区间为 $[3.075,\,7.142]\times10^{-6}$。该点的理论期望误码数仅为 19.36，有限样本造成的相对波动更明显。逐点数据见 CSV。`python -m unittest discover -s tests -v` 通过，Notebook 中的四比特无噪声回归断言及 AWGN 数值检查均通过。
 
 ## 待解决问题
 
@@ -34,4 +38,4 @@
 
 ## 下一步计划
 
-按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 给 BPSK 基线加入实值 AWGN，核对噪声方差 $N_0/2$，固定随机种子，记录各 $E_b/N_0$ 下的比特数、误码数与理论 BER 对照。
+按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 推进 QPSK 基线，明确每符号比特数与能量归一化，并沿用相同的 $E_b/N_0$ 定义和统计核验方法。
