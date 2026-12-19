@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-2026-11-30，已录入科研总体规划，进入 Phase 0 科研环境与知识体系准备。学员验收待完成。
+2026-12-19，Phase 0 工程实验通过验收，准备进入 Phase 1 的实值基带 BPSK 基线。
 
 ## 已完成任务
 
@@ -11,22 +11,24 @@
 - 核对 Colab、NumPy、Matplotlib 官方教程和数字通信、OFDM 雷达参考资料，链接已录入规划。
 - 确认本机 Python 科学计算库及 Git 可用，完成第 1 天示例的本地自检。
 - 2026-12-02，添加 [.gitignore](.gitignore)、[requirements.txt](requirements.txt)、[第 1 天 Colab 起步 Notebook](phase0/day1_sine_fft_starter.ipynb)、[第 3 天文献笔记模板](notes/day3_ofdm_radar_note.md)和 [Phase 0 自检脚本](tests/test_phase0_fft.py)。Notebook 使用规划中的 64 Hz 基准代码，练习填写区均为空。
+- 2026-12-19，将 [FFT Notebook](phase0/day1_sine_fft_starter.ipynb) 完成为双频对照，保存实测输出和带单位的时域、频域图。完成 [OFDM 雷达文献笔记](notes/day3_ofdm_radar_note.md)，并按工程验收方式更新规划。
 
 ## 实验结果与验证
 
 - 环境自检于 2026-11-30 在项目根目录执行。Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2、Git 2.54.0.windows.1。此时项目尚无 Git 提交，代码版本为规划文档中的第 1 天示例。
 - 用 `python -` 执行从规划提取的示例，并将 Matplotlib 设置为 Agg 后端。采样率 1024 Hz、128 个采样点，输入频率依次为 64 Hz 和 128 Hz。两次峰值分别为 64.0 Hz 和 128.0 Hz，频率栅格间隔均为 8 Hz，绘图通过。该自检为确定性运算，随机种子不适用。
-- 当前 Python 解释器未检出 `ipykernel`，本地 Notebook 内核运行待验证。Colab 由学员独立复跑。通信和感知性能实验待进入相应阶段。
+- 2026-11-30 的 Python 环境未检出 `ipykernel`，当时未运行 Notebook 内核。
 - 2026-12-02，在项目根目录运行 `python tests/test_phase0_fft.py -v`，用 Matplotlib `Agg` 后端直接执行 Notebook 的 64 Hz 代码单元。采样率为 1024 Hz，采样点数为 128，峰值为 64.0 Hz，各相邻频点间隔为 8.0 Hz。绝对容限为 `1e-12 Hz`，相对容限为 `0`，1 项测试通过。`plt.show()` 提示后端无法交互显示，脚本正常退出。实验为确定性运算，随机种子不适用。
 - 本次验证环境为 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2 和 Git 2.54.0.windows.1。自检对应的 Notebook Git blob 为 `a1d1505818f38d2148f08f2b964850083fe1f077`。`python -m json.tool phase0/day1_sine_fft_starter.ipynb` 和 `python -c "import nbformat; nbformat.validate(nbformat.read('phase0/day1_sine_fft_starter.ipynb', as_version=4))"` 均通过，格式检查使用 `nbformat` 5.11.1。另核对了代码与规划逐行一致、四个实验栏和三个文献栏为空。
 - `python -m pip install --dry-run --no-index -r requirements.txt` 通过，三项依赖均已由当前环境满足。
-- Colab 实跑未执行，由学员独立完成。本地 Notebook 内核运行未执行，当前解释器仍未检出 `ipykernel`。
+- 2026-12-19，采用 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2、`ipykernel` 7.4.0、`nbclient` 0.11.0 和 `nbformat` 5.11.1。以 `python -m venv --system-site-packages .venv` 创建本地环境，并用 `.venv\Scripts\python.exe -m pip install ipykernel` 补齐 Notebook 内核。用 `nbclient.NotebookClient(..., kernel_name="python3").execute()` 启动两个独立的 Jupyter CPU 内核，逐次从头执行。可在同一环境运行 `.venv\Scripts\python.exe -c "from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase0/day1_sine_fft_starter.ipynb` 复现。
+- 两次执行均采用 1024 Hz 采样率、128 点、单位幅度和零初相，分别得到峰值 64.0 Hz（频点 8）和 128.0 Hz（频点 16），频点间隔均为 8.0 Hz。文本输出和四联图的 PNG 字节两次一致，最后一次结果保存在 Notebook 中。`python tests/test_phase0_fft.py -v` 检查峰值、全部频点间隔和四幅图的轴标签，绝对容限为 `1e-12 Hz`，相对容限为 `0`，1 项测试通过。随机种子不适用。
+- Colab 云端未执行。本机未配置 Ubuntu WSL 发行版，工程验收采用本地 Jupyter CPU 全新内核。文献出处及正文 §§I–III 已对照 KIT 原文。
 
 ## 待解决问题
 
-- 已确认 GitHub 远端默认分支为 `main`。学员第 2 天的本地提交练习待完成。
-- 完成学员独立运行、改参数、读图和文献摘要笔记。
+- 后续感知仿真阶段验证文献笔记中的带宽与双目标分辨问题。
 
 ## 下一步计划
 
-按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 的三天安排完成 Phase 0 验收。通过后，从实值基带 BPSK 的手算判决和无噪声回环开始 Phase 1，再加入 AWGN 和理论 BER 对照。
+按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 进入 Phase 1，先验证实值基带 BPSK 的手算判决和无噪声回环，再加入 AWGN 和理论 BER 对照。

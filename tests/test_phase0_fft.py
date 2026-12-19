@@ -26,10 +26,15 @@ class Phase0FFTTest(unittest.TestCase):
         exec(compile(source, str(NOTEBOOK_PATH), "exec"), namespace)
 
         frequencies_hz = namespace["frequencies_hz"]
-        peak_hz = frequencies_hz[np.argmax(namespace["magnitude"])]
+        peak_frequencies_hz = namespace["peak_frequencies_hz"]
         spacing_hz = np.diff(frequencies_hz)
-        np.testing.assert_allclose(peak_hz, 64.0, rtol=0, atol=ABS_TOLERANCE_HZ)
+        np.testing.assert_allclose(peak_frequencies_hz, [64.0, 128.0], rtol=0, atol=ABS_TOLERANCE_HZ)
         np.testing.assert_allclose(spacing_hz, 8.0, rtol=0, atol=ABS_TOLERANCE_HZ)
+        for time_axis, frequency_axis in namespace["axes"]:
+            self.assertEqual(time_axis.get_xlabel(), "Time (s)")
+            self.assertEqual(time_axis.get_ylabel(), "Signal amplitude (unitless)")
+            self.assertEqual(frequency_axis.get_xlabel(), "Frequency (Hz)")
+            self.assertEqual(frequency_axis.get_ylabel(), "FFT magnitude (unitless)")
         print(f"Grid spacing (Hz): {spacing_hz[0]:.1f} (absolute tolerance: {ABS_TOLERANCE_HZ:g} Hz)")
 
 
