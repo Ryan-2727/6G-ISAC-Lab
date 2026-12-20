@@ -16,6 +16,8 @@
 
 已在同一链路验证导频 LS、有限时延 DFT 插值和逐子载波 ZF。两组信道的导频 LS-ZF 均为 0/12 数据误码。
 
+已完成同一导频布局下的 AWGN 扫描，实测 NMSE、BER 和 EVM 及已知信道对照已保存。
+
 ## 已完成任务
 
 - 建立 [AGENTS.md](AGENTS.md)，记录开发、科研、教学、复现和测试规范。
@@ -135,10 +137,23 @@ python -m unittest discover -s tests -v
 python -m unittest discover -s tests -v
 ~~~
 
+### Phase 2 导频 LS-ZF 的 AWGN 验收
+
+- 沿用 16 点酉归一化 OFDM、4 个采样的 CP、导频 $k=-3,-1,2,4$ 和数据频点 $k=-4,-2,1,3$，比较原两径与近深衰落两组信道。扫描发射端 $E_b/N_0$ 从 −2 至 14 dB，间隔 2 dB。每种信道每点 10 万个 OFDM 符号、40 万个数据比特。根种子 20261219 的 PCG64 子流索引 10、11 用于数据和噪声。每个条件只构造一次带噪接收网格，两种 ZF 共用其数据频点。
+- 每个有用段的数据能量为 4、导频能量为 4。CP 中数据的期望能量为 1，固定导频的尾部能量为 1.43949221，因此名义发射端 $E_b=(8+1+1.43949221)/4=2.60987305$，实测为 2.60983401。已穷举 16 种数据组合独立复核平均能量。设 $N_0=E_b/10^{(E_b/N_0)_{\mathrm{dB}}/10}$，有效时域段的复噪声 I/Q 方差各为 $N_0/2$，两组原有抽头尺度沿用。
+- NMSE 用数据频点上累计误差能量除以真实频响能量，已知信道 NMSE 为 0。18 组实测 NMSE 和已知信道 EVM² 均落在各自理论值的 5 倍抽样标准误内。72 个已知信道逐载波误码计数通过 Bonferroni 校正后的 99% 同时二项区间。独立用 Lagrange 插值复算噪声传播系数并复核理论 BER、NMSE 和 EVM。每点配对误码计数也与两种接收器的误码数差一致。
+- 14 dB 时，原两径的 LS NMSE 为 0.167607，LS-ZF 与已知信道 ZF 的 BER 分别为 0.005385、0.0018425，RMS EVM 分别为 0.937666、0.413274。近深衰落的对应值为 NMSE 0.103961、BER 0.148940 和 0.113545、RMS EVM 1.54472 和 3.25300。近深衰落处的真实小频响放大了已知信道 ZF 的噪声，此处有限样本的 LS-ZF EVM 较小，误码数依旧较多。LS-ZF 保留原始除法，未裁切估计频响。
+- 保存 [NMSE、BER 和 EVM 曲线](phase2/ofdm_pilot_awgn_curves.png) 和 [18 组统计 CSV](phase2/ofdm_pilot_awgn_stats.csv)。使用 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2、ipykernel 7.4.0 和 nbclient 0.11.0。全新 CPU 内核复跑的五份 CSV 和两张 PNG 均逐字节一致，既有四份 CSV 和无噪声频响图与提交 7476729 一致。
+
+~~~powershell
+.\.venv\Scripts\python.exe -X utf8 -c "import asyncio; asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy()); from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase2/ofdm_minimal.ipynb
+python -m unittest discover -s tests -v
+~~~
+
 ## 待解决问题
 
 - 后续感知仿真阶段验证文献笔记中的带宽与双目标分辨问题。
 
 ## 下一步计划
 
-按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 继续 Phase 2，在同一导频布局下加入 AWGN，量化导频 LS 相对已知信道 ZF 的估计误差和解调性能。
+按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 继续 Phase 2，在同一 AWGN 基线下比较 ZF 与 MMSE，检查近深衰落频点的噪声放大。

@@ -12,7 +12,7 @@
 
 ## 当前进度
 
-Phase 0 和 Phase 1 工程验收已通过。当前处于 Phase 2，已验证最小 OFDM 链路、已知信道 ZF 和导频 LS-ZF。CP 足够的两径无噪声实验中，两种 ZF 均实现零误码。
+Phase 0 和 Phase 1 工程验收已通过。当前处于 Phase 2，已验证最小 OFDM 链路、已知信道 ZF 和导频 LS-ZF，并完成两径 AWGN 下的共享接收样本对照。
 
 - [Phase 0 正弦与 FFT 实验](phase0/day1_sine_fft_starter.ipynb)
 - [Phase 1 BPSK 无噪声基线](phase1/bpsk_noiseless.ipynb)
@@ -24,6 +24,7 @@ Phase 0 和 Phase 1 工程验收已通过。当前处于 Phase 2，已验证最�
 - [Phase 1 基线复核脚本](phase1/verify_baselines.py)
 - [Phase 2 OFDM 与 ZF 实验](phase2/ofdm_minimal.ipynb) · [最小链路验收](phase2/ofdm_minimal_checks.csv) · [ZF 对照结果](phase2/ofdm_zf_checks.csv)
 - [导频 LS 频响对照](phase2/ofdm_pilot_response.png) · [复频响 CSV](phase2/ofdm_pilot_response.csv) · [误码及 EVM](phase2/ofdm_pilot_ber.csv)
+- [导频 LS-ZF AWGN 曲线](phase2/ofdm_pilot_awgn_curves.png) · [NMSE、BER、EVM 统计](phase2/ofdm_pilot_awgn_stats.csv)
 
 - [AGENTS.md](AGENTS.md) · 日常执行与科研规范
 - [PROJECT_PLAN.md](PROJECT_PLAN.md) · 科研总体规划
