@@ -8,6 +8,8 @@
 
 2026-12-20，完成接收端已知信道的相干 BPSK 平坦瑞利衰落基线，七个扫描点通过 BER 验收。
 
+完成 BPSK 两径频率选择性衰落基线。手算卷积、ISI 和七点 BER 对照均已验证。
+
 ## 已完成任务
 
 - 建立 [AGENTS.md](AGENTS.md)，记录开发、科研、教学、复现和测试规范。
@@ -70,10 +72,24 @@ python -m unittest discover -s tests -v
 python -m unittest discover -s tests -v
 ~~~
 
+### BPSK 两径频率选择性衰落验收
+
+- 手算使用输入 $[1,-1,1]$ 和两抽头 $[0.5,1]$，零填充后的完整卷积为 $[0.5,0.5,-0.5,1]$。向量化模型、NumPy 卷积和手算逐样本一致。延迟径单独产生一符号平移，主径判决在此无噪声例子中错 2/3 位。
+- 蒙特卡洛模型为 $y[k]=h_0x[k]+h_1x[k-1]+w[k]$。等概未编码 BPSK 的 $E_b=1$。两径延时为 $0,T_s$，独立复高斯抽头的平均功率为 0.8 和 0.2，总平均功率为 1。AWGN I/Q 方差各为 $N_0/2$。接收端完美同步且已知抽头，用 $\operatorname{Re}(h_0^*y[k])$ 作零门限判决，延迟径作为 ISI 保留。
+- 沿用 −2、0、2、4、6、8、10 dB、每点 500 万个数据比特和根种子 20261219。每点 50,000 个独立块，每块 100 个计数数据符号及一个前置随机 BPSK 符号。PCG64 子流索引 7、8、9 对应比特、抽头和噪声。AWGN 和平坦瑞利对照分别读取提交 7cdadcf 和 073d0cc 的实测 CSV。
+- 用有效平均信干噪比 $0.8/(0.2+N_0)$ 计算当前判决器的理论 BER，并用数值积分独立核对，绝对容限为 $10^{-11}$。按独立块的误码率构造近似逐点 95% t 区间及 Bonferroni 校正后的近似 99% 同时区间，七点均通过。抽头功率最大相对偏差 0.696272%，噪声 I/Q 均方最大相对偏差 0.147444%，分别低于 2.23607% 和 0.31623% 的容限。
+- 10 dB 实测两径共 365,568 个误码，BER 为 0.0731136，理论值为 0.07359857。同点的平坦瑞利、AWGN 实测 BER 分别为 0.0230872 和 $4.8\times10^{-6}$。在当前主径判决模型下，未消除的 ISI 对应约 0.0527864 的理论高信噪比 BER 极限。
+- 在 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2、ipykernel 7.4.0、nbclient 0.11.0 下运行。全新 CPU 内核复跑的 CSV 和两张 PNG 均与首轮逐字节一致。见 [实验 Notebook](phase1/bpsk_two_path.ipynb)、[首块冲激和频率响应](phase1/bpsk_two_path_impulse_response.png)、[BER 对照曲线](phase1/bpsk_two_path_ber.png) 和 [统计 CSV](phase1/bpsk_two_path_ber.csv)。
+
+~~~powershell
+.\.venv\Scripts\python.exe -X utf8 -c "import asyncio; asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy()); from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase1/bpsk_two_path.ipynb
+python -m unittest discover -s tests -v
+~~~
+
 ## 待解决问题
 
 - 后续感知仿真阶段验证文献笔记中的带宽与双目标分辨问题。
 
 ## 下一步计划
 
-按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 继续 Phase 1 的多径入门，验证离散时延抽头及其卷积模型。
+按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 复核 Phase 1 的调制和信道基线，整理进入 Phase 2 的验收证据。
