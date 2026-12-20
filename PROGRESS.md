@@ -6,6 +6,8 @@
 
 2026-12-20，完成 Gray 16QAM AWGN 基线，BER 和 SER 均通过验收。
 
+2026-12-20，完成接收端已知信道的相干 BPSK 平坦瑞利衰落基线，七个扫描点通过 BER 验收。
+
 ## 已完成任务
 
 - 建立 [AGENTS.md](AGENTS.md)，记录开发、科研、教学、复现和测试规范。
@@ -55,10 +57,23 @@
 python -m unittest discover -s tests -v
 ~~~
 
+### 相干 BPSK 平坦瑞利验收记录
+
+- 沿用等概比特和 $x=1-2b$，取 $E_b=1$。每符号独立生成 $h\sim\mathcal{CN}(0,1)$，I/Q 方差各为 $1/2$，平均功率增益 $\mathbb E|h|^2=1$。复噪声 I/Q 方差各为 $N_0/2$，其中 $N_0=1/\bar\gamma_b$，$\bar\gamma_b$ 为平均线性 $E_b/N_0$。在完美同步且接收端已知 $h$ 时，对 $\operatorname{Re}(h^*y)$ 作零门限判决。四个指定信道的无噪声回环为 0/4 错误，单位增益判决与 AWGN 规则一致。
+- 沿用 −2、0、2、4、6、8、10 dB 和每点 500 万比特。根种子 20261219 的 PCG64 子流索引 4、5、6 分别生成比特、信道和噪声，每批 50 万个符号。AWGN 对照读取提交 7cdadcf 的实测 CSV。
+- 对指数分布的 $|h|^2$ 独立数值积分，复核闭式 BER $\frac12(1-\sqrt{\bar\gamma_b/(1+\bar\gamma_b)})$，绝对容限为 $10^{-11}$。信道平均功率最大相对偏差 0.090058%，低于 0.22361% 的容限。I/Q 噪声方差最大相对偏差 0.200908%，低于 0.31623% 的容限。$|h|^2<0.1$ 的频率与指数分布的理论概率最大绝对差为 0.000266582，七点均通过该归一化核验。
+- 七个误码数均通过预设的 99% 同时二项接受区间。10 dB 实测 115,436 个误码，BER 0.0230872，理论值 0.0232687 高于该点的逐点 95% 区间 [0.02295574, 0.02321921]。误码数位于该点的同时接受范围 [115,270, 117,420] 内。已有 AWGN 实测 BER 为 $4.8\times10^{-6}$。
+- 环境为 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2、ipykernel 7.4.0 和 nbclient 0.11.0。全新 Jupyter CPU 内核复跑后，CSV 和 PNG 与首轮逐字节一致。见 [实验 Notebook](phase1/bpsk_rayleigh.ipynb)、[BER 曲线](phase1/bpsk_rayleigh_ber.png) 和 [统计 CSV](phase1/bpsk_rayleigh_ber.csv)。
+
+~~~powershell
+.\.venv\Scripts\python.exe -X utf8 -c "import asyncio; asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy()); from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase1/bpsk_rayleigh.ipynb
+python -m unittest discover -s tests -v
+~~~
+
 ## 待解决问题
 
 - 后续感知仿真阶段验证文献笔记中的带宽与双目标分辨问题。
 
 ## 下一步计划
 
-按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 继续 Phase 1，建立瑞利衰落基线，并在相同能量定义下与已有 AWGN 结果对照。
+按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 继续 Phase 1 的多径入门，验证离散时延抽头及其卷积模型。

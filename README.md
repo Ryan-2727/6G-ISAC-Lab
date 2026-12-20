@@ -12,13 +12,14 @@
 
 ## 当前进度
 
-Phase 0 工程验收已通过。当前处于 Phase 1，BPSK、Gray QPSK 和 Gray 16QAM 的 AWGN 基线均已验证。16QAM 在相同 $E_b/N_0$ 下增加了精确 BER 和 SER 理论对照。
+Phase 0 工程验收已通过。当前处于 Phase 1，已验证 BPSK、Gray QPSK 和 Gray 16QAM 的 AWGN 基线，以及接收端已知信道的相干 BPSK 平坦瑞利衰落基线。
 
 - [Phase 0 正弦与 FFT 实验](phase0/day1_sine_fft_starter.ipynb)
 - [Phase 1 BPSK 无噪声基线](phase1/bpsk_noiseless.ipynb)
 - [Phase 1 BPSK AWGN 实验](phase1/bpsk_awgn.ipynb) · [BER 曲线](phase1/bpsk_awgn_ber.png) · [误码统计](phase1/bpsk_awgn_ber.csv)
 - [Phase 1 Gray QPSK AWGN 实验](phase1/qpsk_awgn.ipynb) · [星座图](phase1/qpsk_awgn_constellation.png) · [BER 对照曲线](phase1/qpsk_awgn_ber.png) · [误码统计](phase1/qpsk_awgn_ber.csv)
 - [Phase 1 Gray 16QAM AWGN 实验](phase1/qam16_awgn.ipynb) · [星座图](phase1/qam16_awgn_constellation.png) · [BER/SER 对照图](phase1/qam16_awgn_ber_ser.png) · [误码统计](phase1/qam16_awgn_stats.csv)
+- [Phase 1 相干 BPSK 平坦瑞利实验](phase1/bpsk_rayleigh.ipynb) · [BER 对照图](phase1/bpsk_rayleigh_ber.png) · [误码统计](phase1/bpsk_rayleigh_ber.csv)
 
 - [AGENTS.md](AGENTS.md) · 日常执行与科研规范
 - [PROJECT_PLAN.md](PROJECT_PLAN.md) · 科研总体规划
