@@ -12,7 +12,9 @@
 
 ## 当前进度
 
-Phase 0、Phase 1、Phase 2 和 Phase 3 工程验收均已通过，已满足进入 Phase 4（首版通感一体 MVP）的入口条件。Phase 2 已完成最小 OFDM 链路、导频 LS、同样本 ZF/MMSE 对照及公共 CFO 与时变多普勒验证；Phase 3 已完成面向智能交通的单站 OFDM 回波、距离–多普勒处理、窗函数与补零对照、双目标/带宽分辨、多目标场景与 2D CA-CFAR 虚警率/检测率验收。
+Phase 0–4 工程验收通过。Phase 4 完成共享帧通感 MVP，以及带宽、观测时长、子载波间隔、调制和资源分配对照。[Phase 4 阶段验收](PROGRESS.md#phase-4-阶段验收与-phase-5-入口)
+
+Phase 5 进行中：已完成共享帧高速移动 ICI、帧内距离走动、时变两径多径、双目标同速与差速对照以及弱目标直达径全帧遮挡（LOS/NLOS）六轮对照实验，下一步推进时变遮挡与杂波研究。[Phase 5 实验记录](PROGRESS.md#phase-5-共享帧高速移动与-ici-对照)
 
 - [Phase 0 正弦与 FFT 实验](phase0/day1_sine_fft_starter.ipynb)
 - [Phase 1 BPSK 无噪声基线](phase1/bpsk_noiseless.ipynb)
@@ -28,7 +30,9 @@ Phase 0、Phase 1、Phase 2 和 Phase 3 工程验收均已通过，已满足进�
 - [ZF/MMSE 全带对照](phase2/ofdm_zf_mmse_curves.png) · [近深衰落频点](phase2/ofdm_zf_mmse_near_null.png) · [统计 CSV](phase2/ofdm_zf_mmse_stats.csv)
 - [Phase 2 CFO 与多普勒实验](phase2/ofdm_cfo_doppler.ipynb) · [CFO 统计](phase2/ofdm_cfo_checks.csv) · [多普勒统计](phase2/ofdm_doppler_checks.csv) · [CFO 效应图](phase2/ofdm_cfo_effects.png) · [多普勒效应图](phase2/ofdm_doppler_effects.png)
 - [Phase 3 单站 OFDM 感知基线与 CFAR](phase3/ofdm_sensing_baseline.ipynb) · [距离–多普勒图](phase3/sensing_rd_maps.png) · [窗函数与分辨图](phase3/sensing_window_resolution.png) · [CFAR 性能图](phase3/sensing_cfar_performance.png) · [单目标 CSV](phase3/sensing_single_target_checks.csv) · [双目标与带宽 CSV](phase3/sensing_two_target_resolution.csv) · [多目标与 CFAR CSV](phase3/sensing_multi_target_cfar.csv)
-- [自动化验收测试](tests/)：`test_phase0_fft.py` · `test_phase2_cfo_doppler.py` · `test_phase3_sensing.py`
+- [Phase 4 共享帧通感 MVP](phase4/ofdm_isac_mvp.ipynb) · [距离–多普勒图](phase4/isac_range_doppler.png) · [无噪声验收 CSV](phase4/isac_noiseless_checks.csv) · [带噪联合指标 CSV](phase4/isac_joint_metrics.csv) · [纯噪声虚警 CSV](phase4/isac_noise_only_cfar.csv) · [带宽/时长/间隔/调制/资源分配脚本](phase4/)
+- [Phase 5 高动态、多径与遮挡对照](phase5/)：[高速 ICI](phase5/ofdm_isac_high_mobility.py)（[图](phase5/isac_velocity_comparison.png)） · [帧内距离走动](phase5/ofdm_isac_range_walk.py)（[图](phase5/isac_range_walk_comparison.png)） · [时变两径](phase5/ofdm_isac_two_path.py)（[图](phase5/isac_two_path_comparison.png)） · [双目标同速](phase5/ofdm_isac_multi_target.py)（[图](phase5/isac_multi_target_comparison.png)） · [双目标差速](phase5/ofdm_isac_relative_velocity.py)（[图](phase5/isac_relative_velocity_comparison.png)） · [弱目标 LOS/NLOS 遮挡](phase5/ofdm_isac_los_nlos.py)（[图](phase5/isac_los_nlos_comparison.png)）
+- [自动化验收测试](tests/)：`test_phase0_fft.py` · `test_phase2_cfo_doppler.py` · `test_phase3_sensing.py` · `test_phase4_isac_mvp.py` · `test_phase5_mobility_multipath.py`
 
 - [AGENTS.md](AGENTS.md) · 日常执行与科研规范
 - [PROJECT_PLAN.md](PROJECT_PLAN.md) · 科研总体规划
