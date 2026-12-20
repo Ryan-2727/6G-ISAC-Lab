@@ -1,0 +1,2 @@
+frames,inner_cuts,false_alarms,cfar_pfa,cfar_pfa_frame_se,cfar_pfa_design,sensing_noise_var,sensing_spawn_key
+120,14819040,1456,9.825197853572161e-05,2.6015140184043026e-06,0.0001,10000.0,31
