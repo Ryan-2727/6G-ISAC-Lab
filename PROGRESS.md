@@ -4,6 +4,8 @@
 
 2026-12-19，Phase 0 工程验收通过，进入 Phase 1。BPSK 和 Gray QPSK 的无噪声回环及 AWGN 误码率对照均已验证。
 
+2026-12-20，完成 Gray 16QAM AWGN 基线，BER 和 SER 均通过验收。
+
 ## 已完成任务
 
 - 建立 [AGENTS.md](AGENTS.md)，记录开发、科研、教学、复现和测试规范。
@@ -37,10 +39,26 @@
 - 运行 `.venv\Scripts\python.exe -X utf8 -c "from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase1/qpsk_awgn.ipynb`。环境为 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2、`ipykernel` 7.4.0 和 `nbclient` 0.11.0。全新内核复跑的 CSV 和两张 PNG 均与首次运行逐字节一致。`python -m unittest discover -s tests -v` 通过。
 - QPSK 七点均通过预设的 99% 二项同时接受区间，I/Q 样本方差最大相对偏差为 0.19232%，低于 0.44721% 的容限。QPSK 与 BPSK 对比的双侧 Fisher 精确检验经 Bonferroni 校正后，七个 $p$ 值均高于 0.01。8 dB 实测 861 个误码，理论期望为 954.54 个，理论 BER $1.9091\times10^{-4}$ 高于该点的 95% 区间 $[1.6089,\,1.8410]\times10^{-4}$。实测误码数仍在预设的全扫描接受区间 $[858,1055]$ 内。10 dB 的 QPSK、BPSK 实测分别为 21、24 个误码，理论期望为 19.36 个。逐点置信区间、误码数量与接受区间保存在 CSV 中。
 
+### Gray 16QAM 验收记录
+
+- 2026-12-20，在单位增益、完美同步和独立复基带 AWGN 下验证 Gray 16QAM。每轴按 00、01、11、10 映射至 $\sqrt{0.4}[-3,-1,1,3]$，最近电平判决。平均 $E_s=4$、$E_b=1$，每轴噪声方差为 $N_0/2$。16 个星座点无噪声回环为 0/64 比特错误、0/16 符号错误，能量核对绝对容限为 $10^{-14}$。
+- 沿用 −2、0、2、4、6、8、10 dB 和每点 500 万比特，对应每点 125 万个 16QAM 符号。根种子 20261219 的 PCG64 子流索引 2 和 3 分别用于比特和噪声。对照读取 BPSK 提交 7cdadcf 和 QPSK 提交 a1f2465 的实测 CSV。
+- 用闭式高斯尾概率计算精确 BER 和 SER，并用高斯判决区间转移矩阵和汉明权重独立复核，绝对容限为 $10^{-14}$。每轴判错一位、两位和符号错误的 21 项二项计数全部通过 99% 同时接受区间。七点的理论 BER 和 SER 均落在各自逐点 95% 区间内。噪声方差最大相对偏差 0.31036%，低于 0.63246% 容限。
+- 10 dB 时，16QAM 记录 8,888 个比特错误和 8,872 个符号错误。实测 BER/SER 分别为 0.0017776 和 0.0070976，理论值分别为 0.001754151 和 0.007004294。相同 $E_b/N_0$ 下，已有 BPSK、QPSK 的实测 BER 分别为 $4.8\times10^{-6}$、$4.2\times10^{-6}$。
+- 在 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2、ipykernel 7.4.0、nbclient 0.11.0 和 nbformat 5.11.1 下运行。全新 CPU 内核复跑后，CSV 和两张 PNG 均逐字节一致。既有 unittest 回归通过。
+- 实验代码和输出见 [Notebook](phase1/qam16_awgn.ipynb)、[10 dB 星座图](phase1/qam16_awgn_constellation.png)、[BER/SER 对照图](phase1/qam16_awgn_ber_ser.png) 和 [误码统计](phase1/qam16_awgn_stats.csv)。星座图展示该扫描点的前 3,000 个接收符号。
+
+在仓库根目录运行以下命令可复现。
+
+~~~powershell
+.\.venv\Scripts\python.exe -X utf8 -c "import asyncio; asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy()); from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase1/qam16_awgn.ipynb
+python -m unittest discover -s tests -v
+~~~
+
 ## 待解决问题
 
 - 后续感知仿真阶段验证文献笔记中的带宽与双目标分辨问题。
 
 ## 下一步计划
 
-按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 推进 Gray 16QAM 基线，验证映射、判决和符号能量，并在可比的 $E_b/N_0$ 下补充 BER 与 SER 对照。
+按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 继续 Phase 1，建立瑞利衰落基线，并在相同能量定义下与已有 AWGN 结果对照。
