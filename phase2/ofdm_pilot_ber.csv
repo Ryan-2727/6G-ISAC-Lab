@@ -1,0 +1,5 @@
+channel,receiver,cp_samples,data_bit_count,bit_errors,ber,rms_evm,max_symbol_error
+baseline,known_channel_zf,4,12,0,0.0,2.288514578592969e-16,4.527597937748384e-16
+baseline,pilot_ls_zf,4,12,0,0.0,3.940533686217845e-15,5.2881851379604795e-15
+near_null,known_channel_zf,4,12,0,0.0,1.875997746046319e-15,4.577566798522238e-15
+near_null,pilot_ls_zf,4,12,0,0.0,1.5069129942051068e-14,3.304804269299383e-14

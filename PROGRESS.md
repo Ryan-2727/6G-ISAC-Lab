@@ -14,6 +14,8 @@
 
 已完成已知两径频响下的逐子载波 ZF，4 采样 CP 下两组无噪声实验均为零误码。
 
+已在同一链路验证导频 LS、有限时延 DFT 插值和逐子载波 ZF。两组信道的导频 LS-ZF 均为 0/12 数据误码。
+
 ## 已完成任务
 
 - 建立 [AGENTS.md](AGENTS.md)，记录开发、科研、教学、复现和测试规范。
@@ -121,10 +123,22 @@ python -m unittest discover -s tests -v
 python -m unittest discover -s tests -v
 ~~~
 
+### Phase 2 导频 LS 信道估计与 ZF
+
+- 沿用 [OFDM Notebook](phase2/ofdm_minimal.ipynb) 的 16 点 FFT、4 采样 CP、三个 OFDM 符号的固定 BPSK 输入和两组已验证的两径信道。实验采用无噪声和完美定时，最大时延为 3 个采样。每个 OFDM 符号的导频位于 $k=-3,-1,2,4$，已知值为 $[+1,-1,+1,-1]$。数据频点为 $k=-4,-2,1,3$，只对 12 个数据比特统计 BER。随机种子不适用。
+- 在导频处用 $Y_p/X_p$ 作 LS 估计。对时延索引 0–3 的四个未知抽头做满秩 DFT 最小二乘拟合，再在全部激活频点求频响。导频矩阵秩为 4，二范数条件数为 7.81649。接收端根据已知时延上界重建，实际抽头系数仅用于模拟信道和生成已知频响的 ZF 参照。
+- 两组的导频频响最大误差均为 $2.289\times10^{-16}$。原两径、近深衰落的数据频响最大误差分别为 $4.022\times10^{-15}$ 和 $3.227\times10^{-15}$。导频 LS-ZF 和已知信道 ZF 在每组均为 0/12 误码，导频 LS-ZF 的最大符号误差不超过 $3.305\times10^{-14}$，低于 $10^{-12}$。独立用复多项式插值复核 48 条频响记录。
+- 保存 [频响幅度对照](phase2/ofdm_pilot_response.png)、[逐符号复频响 CSV](phase2/ofdm_pilot_response.csv) 和 [误码及 EVM CSV](phase2/ofdm_pilot_ber.csv)。全新 CPU 内核复跑后，全部四份 CSV 和频响图均与首轮逐字节一致。原最小链路与 ZF 两份 CSV 和既有提交一致。使用 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、Matplotlib 3.11.2、ipykernel 7.4.0、nbclient 0.11.0 和 nbformat 5.11.1。
+
+~~~powershell
+.\.venv\Scripts\python.exe -X utf8 -c "import asyncio; asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy()); from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase2/ofdm_minimal.ipynb
+python -m unittest discover -s tests -v
+~~~
+
 ## 待解决问题
 
 - 后续感知仿真阶段验证文献笔记中的带宽与双目标分辨问题。
 
 ## 下一步计划
 
-按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 继续 Phase 2，引入导频信道估计，并用已知频响的 ZF 结果作为对照。
+按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 继续 Phase 2，在同一导频布局下加入 AWGN，量化导频 LS 相对已知信道 ZF 的估计误差和解调性能。
