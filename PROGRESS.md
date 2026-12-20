@@ -20,6 +20,10 @@
 
 已完成已知信道及导频 LS 下的同样本 ZF/MMSE 对照，近深衰落频点的噪声功率增益已独立核验。
 
+2026-12-20，完成 Phase 2 公共载波频偏（CFO）与两径时变抽头多普勒验证，Phase 2 全阶段工程验收通过，进入 Phase 3。
+
+2026-12-20，完成 Phase 3 单站 OFDM 感知基线、窗函数与补零对照、相近双目标及带宽分辨验证、多目标场景与 2D CA-CFAR 虚警率/检测率验收，Phase 3 验收通过，已具备进入 Phase 4 通感一体 MVP 的入口条件。
+
 ## 已完成任务
 
 - 建立 [AGENTS.md](AGENTS.md)，记录开发、科研、教学、复现和测试规范。
@@ -32,6 +36,8 @@
 - 建立并运行 [Phase 1 BPSK 无噪声 Notebook](phase1/bpsk_noiseless.ipynb)，记录映射、归一化、零门限判决和误码率。
 - 在 [BPSK AWGN Notebook](phase1/bpsk_awgn.ipynb) 中复跑四比特无噪声回环，并完成固定种子的带噪扫描，保存 [BER 曲线](phase1/bpsk_awgn_ber.png) 和 [误码统计 CSV](phase1/bpsk_awgn_ber.csv)。
 - 完成 [Gray QPSK AWGN Notebook](phase1/qpsk_awgn.ipynb)，保存 [4 dB 星座图](phase1/qpsk_awgn_constellation.png)、[QPSK/BPSK BER 曲线](phase1/qpsk_awgn_ber.png) 和 [逐点误码统计 CSV](phase1/qpsk_awgn_ber.csv)。BPSK 对照读取提交 `7cdadcf` 中的 [实测 CSV](phase1/bpsk_awgn_ber.csv)。
+- 2026-12-20，完成 Phase 2 剩余项：复核 [最小 OFDM Notebook](phase2/ofdm_minimal.ipynb) 及 6 份既有 CSV；新建并验收 [CFO 与多普勒 Notebook](phase2/ofdm_cfo_doppler.ipynb)，保存 [CFO 统计 CSV](phase2/ofdm_cfo_checks.csv)、[多普勒统计 CSV](phase2/ofdm_doppler_checks.csv)、[CFO 效应图](phase2/ofdm_cfo_effects.png) 与 [多普勒效应图](phase2/ofdm_doppler_effects.png)，并补充 [Phase 2 自动化测试](tests/test_phase2_cfo_doppler.py)。Phase 2 全阶段验收通过。
+- 2026-12-20，完成 Phase 3 感知基线：新建并验收 [单站 OFDM 感知 Notebook](phase3/ofdm_sensing_baseline.ipynb)，保存 [单目标检验 CSV](phase3/sensing_single_target_checks.csv)、[双目标与带宽分辨 CSV](phase3/sensing_two_target_resolution.csv)、[多目标与 CFAR CSV](phase3/sensing_multi_target_cfar.csv)、[距离–多普勒图](phase3/sensing_rd_maps.png)、[窗函数与分辨图](phase3/sensing_window_resolution.png) 及 [CFAR 性能图](phase3/sensing_cfar_performance.png)，并补充 [Phase 3 自动化测试](tests/test_phase3_sensing.py)。Phase 3 验收通过。
 
 ## 实验结果与验证
 
@@ -165,10 +171,60 @@ python -m unittest discover -s tests -v
 python -m unittest discover -s tests -v
 ~~~
 
+### Phase 2 频偏、多普勒验证与阶段验收
+
+- **基线复跑核对**：在提交 `cf2e73a` 上于全新 Jupyter CPU 内核复跑 [phase2/ofdm_minimal.ipynb](phase2/ofdm_minimal.ipynb)，既有 6 份 CSV 与 4 张 PNG 全部与基线逐字节一致。
+- **模型与参数约定**：[phase2/ofdm_cfo_doppler.ipynb](phase2/ofdm_cfo_doppler.ipynb) 完全沿用 `ofdm_minimal.ipynb` 的 16 点酉归一化 OFDM、4 采样 CP（单符号总长 $N_{\rm sym}=20$ 采样）、激活子载波 $k\in\{-4,-3,-2,-1,1,2,3,4\}$、8 个零子载波、导频 $k\in\{-3,-1,2,4\}$（$[+1,-1,+1,-1]$）、数据 $k\in\{-4,-2,1,3\}$、基准两径抽头 $a_0=1\ (\ell_0=0),\ a_1=0.35+0.2j\ (\ell_1=3)$，以及含 CP 与导频开销的发射端 $E_{b,\rm tx}=2.6098730532169334$（已与 `ofdm_pilot_awgn_stats.csv` 核对，误差容限 $10^{-12}$）。采用根种子 `20261219` 下的 PCG64 子流索引 12–15（与既有实验无重叠）。
+- **公共载波频偏（CFO）验证**：定义归一化频偏 $\varepsilon = f_{\rm CFO}/\Delta f$，在全局采样点 $n_{\rm global}$ 注入 $e^{j2\pi\varepsilon n_{\rm global}/N}$，扫描 $\varepsilon\in\{0, 0.01, 0.02, 0.05, 0.10, 0.20, 0.35\}$。无噪声段（64 符号 / 256 数据比特）验证时域注入与解析 ICI 耦合矩阵 $C_{k,q}=S(q-k;\varepsilon)$ 的最大误差不超过 $2.15\times10^{-14}$（容限 $10^{-12}$）。零频偏回归（$\varepsilon=0$）无噪零子载波泄漏 $9.60\times10^{-33}$、数据 ICI 为 $1.98\times10^{-32}$，AWGN 10 dB（50,000 符号 / 200,000 数据比特）未补偿与补偿逐位一致（已知信道 ZF BER 0.02290，理论 0.02278；导频 LS-ZF BER 0.06214，LS NMSE 0.4212 vs 理论 0.4222）。未补偿下，静态已知信道 ZF 因跨符号相位累积在 $\varepsilon\ge 0.01$ 即退化至 BER $\approx 0.50$；逐符号导频 LS-ZF 可自动吸收公共相位旋转，但仍受符号内 ICI 影响，10 dB BER 由 0.06214（$\varepsilon=0$）升至 0.06606（0.05）、0.07986（0.10）、0.13165（0.20）与 0.24045（0.35），同时无噪零子载波泄漏由 0 升至 6.92%（数据 ICI 达 21.85%）。施加时域共轭已知频偏补偿 $e^{-j2\pi\varepsilon n_{\rm global}/N}$ 后，全部 7 个频偏点的无噪泄漏恢复至 $\le 1.75\times10^{-32}$、无噪 BER 为 0、EVM $\le 3.90\times10^{-16}$，10 dB AWGN 下的已知信道 ZF BER/EVM²、导频 LS NMSE 与零子载波噪声功率全部通过 5 倍标准误及 Bonferroni 99% 同时二项检查。
+- **时变抽头多普勒与忽略符号内干扰适用条件**：构建两径线性时变（LTV）信道 $h_{\ell_p}[n]=a_p e^{j2\pi\nu_p n/N}$（$\nu_p=f_{D,p}/\Delta f$）。交叉检验公共多普勒（$\nu_0=\nu_1=0.07$）与公共 CFO（$\varepsilon=0.07$）最大样本差 $3.51\times10^{-16}\le10^{-12}$。差分多普勒（$\nu_0=+\nu_D,\ \nu_1=-\nu_D$，无法用单标量频偏消除）扫描 $\nu_D\in\{0, 0.002, 0.005, 0.01, 0.02, 0.05, 0.10, 0.20, 0.30\}$：验证时域 LTV 卷积与精确频域耦合矩阵误差 $\le 2.52\times10^{-14}$，相邻符号抽头相位增量严格等于 $\pm 2\pi\nu_D(N_{\rm sym}/N)$（容限 $10^{-12}$），单符号有用段相位跨度为 $2\pi\nu_D(N-1)/N$。对比静态 $t_0$ ZF、逐符号中点冻结准静态 ZF 与逐符号导频 LS-ZF（10 dB AWGN，每点 20,000 符号 / 80,000 数据比特）：
+  - **强小多普勒区间（$|\nu_D|\le 0.02$）**：无噪数据 ICI $\le -30.1\text{ dB}$，准静态相对 RMS 误差 $\le 3.55\%$，符号内相位跨度 $\le 0.118\text{ rad}$，10 dB 中点 ZF BER（0.0101–0.0112）与零 ICI 准静态理论（0.0107）一致。
+  - **工程适用边界（$|\nu_D|\le 0.05$）**：数据 ICI $=-22.5\text{ dB}$（功率占比 $<1\%$），准静态误差 8.74%，符号内相位跨度 $0.295\text{ rad}$，10 dB 中点 ZF BER 仅轻度上升至 0.0117（导频 LS-ZF 为 0.0522）。
+  - **符号内 ICI 失效区（$|\nu_D|\ge 0.10$）**：$\nu_D=0.10/0.20/0.30$ 时数据 ICI 升至 $-16.3/-10.6/-7.3\text{ dB}$，中点 ZF BER 恶化至 0.0155 / 0.0309 / 0.0718（显著偏离零 ICI 理论 0.0107；注：$\nu_D=0.20$ 因 $2\nu_D N_{\rm sym}/N=0.5$ 出现频闪相位交替，理论均值为 0.0093），导频 LS-ZF BER 升至 0.0620 / 0.0924 / 0.1833。另即使在 $\nu_D=0.002$，不跟踪时变的静态 $t_0$ ZF 在长帧下因跨符号相位累积亦失效（BER 0.5007），清晰区分了跨符号相干时间限制与符号内 ICI 限制。
+- **未验证项**：盲/导频辅助频偏估计器、定时偏移与采样时钟偏移（SFO）、以及 ICI 矩阵消除均衡尚未实现，按规划留待后续阶段。
+- **Phase 2 验收结论**：IFFT/FFT 与 CP 等价性、无噪及带噪多径 ZF/MMSE、导频 LS 估计、公共 CFO 注入与补偿、以及时变抽头多普勒与忽略 ICI 边界均已完成实测并有代码、CSV、图与测试佐证。全新内核复跑 [phase2/ofdm_cfo_doppler.ipynb](phase2/ofdm_cfo_doppler.ipynb)，4 份新产物逐字节一致。**Phase 2 验收通过，正式进入 Phase 3。**
+- **交付与环境**：见 [phase2/ofdm_cfo_doppler.ipynb](phase2/ofdm_cfo_doppler.ipynb)、[ofdm_cfo_checks.csv](phase2/ofdm_cfo_checks.csv)、[ofdm_doppler_checks.csv](phase2/ofdm_doppler_checks.csv)、[ofdm_cfo_effects.png](phase2/ofdm_cfo_effects.png)、[ofdm_doppler_effects.png](phase2/ofdm_doppler_effects.png) 与 [tests/test_phase2_cfo_doppler.py](tests/test_phase2_cfo_doppler.py)。环境为 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2、ipykernel 7.4.0、nbclient 0.11.0、nbformat 5.11.1。
+
+~~~powershell
+.\.venv\Scripts\python.exe -X utf8 -c "import asyncio; asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy()); from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase2/ofdm_cfo_doppler.ipynb
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+~~~
+
+### Phase 3 单站 OFDM 感知基线与 2D CA-CFAR 验收
+
+- **系统参数与符号约定**（[phase3/ofdm_sensing_baseline.ipynb](phase3/ofdm_sensing_baseline.ipynb)）：采用 6G FR2 智能交通基线，光速 $c=299\,792\,458\text{ m/s}$，载频 $f_c=28\text{ GHz}$（$\lambda=10.7069\text{ mm}$），子载波间隔 $\Delta f=120\text{ kHz}$（$T_u=8.3333\ \mu\text{s}$），循环前缀 $T_{\rm cp}=T_u/4=2.0833\ \mu\text{s}$，含 CP 符号周期 $T_{\rm sym}=10.4167\ \mu\text{s}$，连续子载波数 $N_c=512$（有效带宽 $B=61.44\text{ MHz}$），相干观测符号数 $M=256$（观测时长 $T_{\rm obs}=2.6667\text{ ms}$）。物理瑞利分辨率为 $\Delta R_{\rm phys}=c/(2B)=2.4397\text{ m}$、$\Delta v_{\rm phys}=\lambda/(2T_{\rm obs})=2.0075\text{ m/s}$（$\Delta f_D=375.0\text{ Hz}$）；CP 保护距离 $R_{\rm cp}=312.28\text{ m}$，无模糊距离 $R_{\rm unamb}=1249.14\text{ m}$，无模糊速度 $v_{\rm unamb}=\pm 256.96\text{ m/s}$。$v=30\text{ m/s}$ 时 $\nu=f_D/\Delta f=0.0467<0.05$，满足 Phase 2 确认的小多普勒近似条件。约定往返时延 $\tau=2R/c>0$ 进入 $\exp(-j2\pi k\Delta f\tau)$，径向速度 $v>0$ 表示接近（$f_D=+2v/\lambda>0$，进入 $\exp(+j2\pi m T_{\rm sym}f_D)$），$v<0$ 表示远离。发送符号 $X[k,m]$ 为单位模 QPSK（$|X|=1$），采用噪声方差守恒归一化（$\mathbb{E}[|\text{RD}_{\rm noise}|^2]=\sigma_w^2$，矩形窗理论处理增益 $G_p=N_c M=131\,072\approx 51.18\text{ dB}$）。随机子流采用根种子 `20261219` 下的 PCG64 索引 16–23。
+- **可手算无噪声单目标断言**：
+  - 接近目标（索引 $\ell_0=25,\ p_0=+12$，偏移索引 140，$R=60.9929\text{ m},\ v=+24.0905\text{ m/s}$）：实测峰值精确落于 `(25, 140)`，距离与速度误差为 `0.0`，峰值增益 51.175 dB，其余 131,071 个栅格最大旁瓣 $9.49\times10^{-13}\le 10^{-11}$。
+  - 远离目标（索引 $\ell_0=40,\ p_0=-10$，偏移索引 118，$R=97.5887\text{ m},\ v=-20.0754\text{ m/s}$）：实测峰值精确落于 `(40, 118)`，误差 `0.0`，确认速度正负符号与 `fftshift` 轴向无误。
+- **栅格外目标、加噪、窗函数与补零对照**：目标设于 $R=62.15\text{ m},\ v=+25.00\text{ m/s}$（近半栅格偏置）。
+  - 无噪声下，Rect 与 Hann 在 `ZP=1` 时的误差均为 $(1.157\text{ m},\ 0.910\text{ m/s})$，满足 $\le\Delta R/2\ (1.220\text{ m})$ 与 $\le\Delta v/2\ (1.004\text{ m/s})$；`ZP=4` 将 FFT 栅格间隔缩为 $(0.610\text{ m},\ 0.502\text{ m/s})$，单目标估计误差降至 $(0.063\text{ m},\ 0.094\text{ m/s})$，但 **3 dB 主瓣物理宽度不变**（Rect 恒为 $2.15\text{ m} / 1.77\text{ m/s}$，PSL $-13.27\text{ dB}$；Hann 恒为 $3.51\text{ m} / 2.89\text{ m/s}$，PSL $-31.47\text{ dB}$，二维处理增益损失 3.52 dB）。
+  - 加噪对照（每配置 50 次配对蒙特卡洛）：输入 $\text{SNR}_{\rm in}=-20\text{ dB}$（高 RD SNR $\sim 31\text{ dB}$）时全部 4 组 RMSE 均保持在各自半栅格内；在低信噪比 $\text{SNR}_{\rm in}=-38\text{ dB}$（RD SNR $\sim 13\text{ dB}$ 且叠加栅格跨越损失）时出现全局离群噪声峰，全部 4 组 RMSE 退化至 218–676 m / 37–141 m/s（`half_grid_pass=False`，保留该阈值效应失败记录）。
+- **相近双目标、动态范围遮蔽与文献笔记带宽验证**（采用频带中心正交相对相位 $\Delta\phi_{\rm center}=\pi/2$，严格等价于非相干功率叠加；谷深判据 $\ge 3\text{ dB}$）：
+  - 同速等幅双目标（$B=61.44\text{ MHz},\ \Delta R_{\rm phys}=2.44\text{ m}$）：间距 $1.50\text{ m}\ (0.61\,\Delta R)$ 与 $2.44\text{ m}\ (1.00\,\Delta R)$ 时，即使 `ZP=4` 亦全部**分辨失败**（1.50 m 合并单峰；2.44 m Rect 谷深仅 0.7 dB $<3\text{ dB}$、Hann 0.0 dB），验证补零不能突破带宽物理分辨率；间距 $3.50\text{ m}\ (1.43\,\Delta R)$ 时，`Rect ZP=4` 成功分辨（谷深 6.1 dB），而 `Rect ZP=1`（粗栅格漏谷）与 `Hann ZP=4`（主瓣展宽，谷深 0.2 dB）均**分辨失败**；间距 $5.50\text{ m}\ (2.25\,\Delta R)$ 时全部成功（Rect 16.0 dB、Hann 4.7 dB）。`-15 dB` 带噪复跑得到一致结论。
+  - 20 dB 动态范围双目标（$0\text{ dB}$ 强目标 $60.0\text{ m}$ + $-20\text{ dB}$ 弱目标 $68.5\text{ m}$）：`Rect ZP=4` 因 $-13.3\text{ dB}$ 旁瓣掩盖弱目标而**分辨失败**（误锁定 63.43 m 旁瓣）；`Hann ZP=4` 凭 $-31.5\text{ dB}$ 低旁瓣成功检出弱目标（误差 0.19 m）。
+  - **第 3 天文献笔记待验证问题闭环**：固定 $\Delta f=120\text{ kHz},\ M=256,\ \text{SNR}_{\rm in}=-15\text{ dB}$，扫描 $B\in\{15.36, 30.72, 61.44, 122.88\}\text{ MHz}$（$N_c\in\{128, 256, 512, 1024\}$），实测 `Rect ZP=4` 最小可分辨间距依次为 $12.20,\ 6.10,\ 3.05,\ 1.52\text{ m}$（严格等于 $1.25\times c/(2B)$），`Hann ZP=4` 依次为 $20.49,\ 10.25,\ 5.12,\ 2.50\text{ m}$（约 $2.05\text{–}2.10\times c/(2B)$），定量证实有效带宽加倍时同速双目标最小可分辨间距严格减半。
+- **多目标智能交通场景与 2D CA-CFAR 验收**：采用保护半宽 `(2, 2)`、训练外半宽 `(5, 5)`（$N_{\rm train}=96$）的平方律 2D CA-CFAR（`Rect ZP=1`）。
+  - 4 目标 ITS 场景（$-20\text{ dB}$：接近轿车 45 m/+22 m/s、远离卡车 88.5 m/−18.5 m/s、接近 SUV 132 m/+10.5 m/s、弱骑行者 165 m/−6 m/s，$-12\text{ dB}$）：4/4 目标全部检出（距离误差 0.26–1.09 m，速度误差 0.02–0.46 m/s），在 ROI $[0,200]\text{ m}\times[-45,45]\text{ m/s}$ 内为 0 虚警；全图 123,492 个内点共 10 个背景虚警，与 $P_{\rm fa}=10^{-4}$ 下的理论期望 12.3 个一致。
+  - **独立噪声虚警率 $P_{\rm fa}$ 核验**：100,000 次严格独立同分布试验在设计 $P_{\rm fa}=10^{-3}$ 与 $10^{-4}$ 下实测 $9.30\times10^{-4}$（99% 接受区间 $[7.30,12.90]\times10^{-4}$）与 $1.10\times10^{-4}$（接受区间 $[0.20,2.00]\times10^{-4}$），全部通过；80 帧完整 $512\times256$ 纯噪声 OFDM 经完整收发处理流水线（9,879,360 个内点 CUT）实测 $9.931\times10^{-4}$ 与 $9.677\times10^{-5}$，与设计值偏差分别仅 0.7% 与 3.2%。
+  - **带目标检测率 $P_d$ 与误差验收**（$P_{\rm fa}=10^{-4},\ \alpha_{\rm CFAR}=9.6666$，每点 150 次试验，扫描 $\text{SNR}_{\rm in}=-44\text{ 至 }-20\text{ dB}$，对应 RD SNR $7.2\text{ 至 }31.2\text{ dB}$）：栅格内单目标实测 $P_d$（0.160 / 0.640 / 0.967 / 1.000 / 1.000 / 1.000 / 1.000）全部落入 Swerling-0 CA-CFAR 精确解析理论（0.158 / 0.609 / 0.922 / 0.998 / 1.000 / 1.000 / 1.000）的二项验收区间内，条件 RMSE 为 `0.0`；栅格外目标因约 3–4 dB 栅格跨越损失，$P_d$ 在 RD SNR 17.2 dB 达 0.900、21.2 dB 达 1.000，检出条件下的距离/速度 RMSE 约 1.17–1.28 m / 0.91–0.99 m/s。
+  - **保留的 CA-CFAR 遮蔽失败案例**：在 $\text{SNR}_{\rm in}=-34\text{ dB}$（弱目标单独 $P_d\approx 1.000$）条件下，将 $+15\text{ dB}$ 强干扰目标置于 4 个距离栅格（9.76 m，落入训练环 3–5 栅格）处，实测弱目标 $P_d$ 暴跌至 `0.000`（`passed=False`，已保留在 CSV 与图表中，作为后续 OS-CFAR / GO-CFAR 改进动机）。
+- **未验证项**：非恒模调制（如 16QAM）下倒数滤波 $Y_{\rm s}/X$ 的噪声放大与匹配滤波对比、子载波非连续/导频空洞引起的旁瓣、长 CPI 距离走动（RCM）、自干扰与地物杂波、以及 OS-CFAR 抗遮蔽方案尚未实现。
+- **Phase 3 验收结论与 Phase 4 入口条件**：单站 OFDM 感知模型、手算索引与符号约定、栅格外与窗函数/补零对照、双目标物理分辨与带宽标度律、多目标与 2D CA-CFAR $P_{\rm fa}/P_d$ 均通过验收，且全部负结果/分辨失败/遮蔽失败案例均已完整保留。全新 CPU 内核复跑 [phase3/ofdm_sensing_baseline.ipynb](phase3/ofdm_sensing_baseline.ipynb)，全部 3 份 CSV 与 3 张 PNG 逐字节一致。**Phase 3 验收通过，正式满足 Phase 4 通感一体 MVP 入口条件**：
+  1. Phase 2 通信基线（含 CP、导频 LS、ZF/MMSE、CFO 与小多普勒边界 $|\nu|\le 0.05$）已验收；
+  2. Phase 3 感知基线（单站频域回波、2D IFFT/FFT 轴向与速度符号、窗函数/补零与 2D CA-CFAR）已验收；
+  3. Phase 4 入口时需将通信与感知统一到同一发送帧 $X[k,m]$ 与同一套波形参数（明确连续/导频子载波复用策略、通信调制能量归一化及联合 SNR 定义），验证无噪通信 BER=0、无噪单目标零误差/半栅格误差与带噪联合指标（BER/SER/EVM、频谱效率、感知 RMSE/$P_d$/$P_{\rm fa}$）。
+- **交付与环境**：见 [phase3/ofdm_sensing_baseline.ipynb](phase3/ofdm_sensing_baseline.ipynb)、[sensing_single_target_checks.csv](phase3/sensing_single_target_checks.csv)、[sensing_two_target_resolution.csv](phase3/sensing_two_target_resolution.csv)、[sensing_multi_target_cfar.csv](phase3/sensing_multi_target_cfar.csv)、[sensing_rd_maps.png](phase3/sensing_rd_maps.png)、[sensing_window_resolution.png](phase3/sensing_window_resolution.png)、[sensing_cfar_performance.png](phase3/sensing_cfar_performance.png) 与 [tests/test_phase3_sensing.py](tests/test_phase3_sensing.py)。环境为 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2、ipykernel 7.4.0、nbclient 0.11.0、nbformat 5.11.1。
+
+~~~powershell
+.\.venv\Scripts\python.exe -X utf8 -c "import asyncio; asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy()); from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase3/ofdm_sensing_baseline.ipynb
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+~~~
+
 ## 待解决问题
 
-- 后续感知仿真阶段验证文献笔记中的带宽与双目标分辨问题。
+- Phase 2 尚未实现盲/导频频偏估计器、定时偏移与 ICI 消除均衡，留待高动态专题阶段处理。
+- Phase 3 暴露的 CA-CFAR 强干扰遮蔽效应（训练环内强目标导致弱目标 $P_d\to 0$）以及非恒模调制（如 16QAM）在倒数滤波与匹配滤波下的差异，留待 Phase 4–5 联合设计与抗遮蔽 CFAR（如 OS-CFAR）研究。
+- 进入 Phase 4 前需统一通信与感知共享帧的波形参数（子载波数、$\Delta f$、导频密度、调制阶数与通信/感知双支路 SNR 换算口径）。
 
 ## 下一步计划
 
-按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 完成 Phase 2 剩余的频偏与多普勒验证，再进行阶段验收并衔接 Phase 3 感知基线。
+进入 **Phase 4 首版通感 MVP**：按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 用同一发送 OFDM 帧连接通信接收分支与单站感知分支，先验证无噪声通信零误码与单目标索引/半栅格验收，再开展带宽、子载波间隔、符号数、调制阶数与资源分配的联合权衡实验。

@@ -12,7 +12,7 @@
 
 ## 当前进度
 
-Phase 0 和 Phase 1 工程验收已通过。当前处于 Phase 2，已验证最小 OFDM 链路和导频 LS，并完成两径 AWGN 下已知信道及导频 LS 的同样本 ZF/MMSE 对照。
+Phase 0、Phase 1、Phase 2 和 Phase 3 工程验收均已通过，已满足进入 Phase 4（首版通感一体 MVP）的入口条件。Phase 2 已完成最小 OFDM 链路、导频 LS、同样本 ZF/MMSE 对照及公共 CFO 与时变多普勒验证；Phase 3 已完成面向智能交通的单站 OFDM 回波、距离–多普勒处理、窗函数与补零对照、双目标/带宽分辨、多目标场景与 2D CA-CFAR 虚警率/检测率验收。
 
 - [Phase 0 正弦与 FFT 实验](phase0/day1_sine_fft_starter.ipynb)
 - [Phase 1 BPSK 无噪声基线](phase1/bpsk_noiseless.ipynb)
@@ -26,6 +26,9 @@ Phase 0 和 Phase 1 工程验收已通过。当前处于 Phase 2，已验证最�
 - [导频 LS 频响对照](phase2/ofdm_pilot_response.png) · [复频响 CSV](phase2/ofdm_pilot_response.csv) · [误码及 EVM](phase2/ofdm_pilot_ber.csv)
 - [导频 LS-ZF AWGN 曲线](phase2/ofdm_pilot_awgn_curves.png) · [NMSE、BER、EVM 统计](phase2/ofdm_pilot_awgn_stats.csv)
 - [ZF/MMSE 全带对照](phase2/ofdm_zf_mmse_curves.png) · [近深衰落频点](phase2/ofdm_zf_mmse_near_null.png) · [统计 CSV](phase2/ofdm_zf_mmse_stats.csv)
+- [Phase 2 CFO 与多普勒实验](phase2/ofdm_cfo_doppler.ipynb) · [CFO 统计](phase2/ofdm_cfo_checks.csv) · [多普勒统计](phase2/ofdm_doppler_checks.csv) · [CFO 效应图](phase2/ofdm_cfo_effects.png) · [多普勒效应图](phase2/ofdm_doppler_effects.png)
+- [Phase 3 单站 OFDM 感知基线与 CFAR](phase3/ofdm_sensing_baseline.ipynb) · [距离–多普勒图](phase3/sensing_rd_maps.png) · [窗函数与分辨图](phase3/sensing_window_resolution.png) · [CFAR 性能图](phase3/sensing_cfar_performance.png) · [单目标 CSV](phase3/sensing_single_target_checks.csv) · [双目标与带宽 CSV](phase3/sensing_two_target_resolution.csv) · [多目标与 CFAR CSV](phase3/sensing_multi_target_cfar.csv)
+- [自动化验收测试](tests/)：`test_phase0_fft.py` · `test_phase2_cfo_doppler.py` · `test_phase3_sensing.py`
 
 - [AGENTS.md](AGENTS.md) · 日常执行与科研规范
 - [PROJECT_PLAN.md](PROJECT_PLAN.md) · 科研总体规划
