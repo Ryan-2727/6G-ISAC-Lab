@@ -18,6 +18,8 @@
 
 已完成同一导频布局下的 AWGN 扫描，实测 NMSE、BER 和 EVM 及已知信道对照已保存。
 
+已完成已知信道及导频 LS 下的同样本 ZF/MMSE 对照，近深衰落频点的噪声功率增益已独立核验。
+
 ## 已完成任务
 
 - 建立 [AGENTS.md](AGENTS.md)，记录开发、科研、教学、复现和测试规范。
@@ -150,10 +152,23 @@ python -m unittest discover -s tests -v
 python -m unittest discover -s tests -v
 ~~~
 
+### Phase 2 同样本 ZF 与 MMSE
+
+- 沿用两组固定两径信道、16 点酉归一化 OFDM、4 采样 CP、导频 −3、−1、2、4、数据频点 −4、−2、1、3。扫描发射端 $E_b/N_0$ 为 −2 至 14 dB，步长 2 dB。每信道每点 10 万个 OFDM 符号与 40 万数据比特，根种子 20261219。四种接收分支共用现有 AWGN 循环生成的接收网格，原 ZF 统计逐项相同。
+- 发射端 $E_b=2.60987305$ 已含 CP 与导频能量，用于换算 $N_0$。酉 FFT 下每个复频点噪声方差为 $N_0$，实部和虚部各为 $N_0/2$。MMSE 权重为 $G^*/(|G|^2+N_0/E_s)$，其中数据 BPSK 的 $E_s=1$，$G$ 为真实或导频 LS 频响。EVM 直接比较均衡输出与发送符号，包含 MMSE 的幅度收缩。
+- 相同 $G$ 下，MMSE 与 ZF 只差一个正实增益，36 组对照的硬 BPSK 判决逐位相同。36 组的全数据频点 RMS EVM 与指定频点噪声功率增益均因 MMSE 下降。72 个输出噪声功率在理论值的 5 倍条件抽样标准误内。已知信道 EVM² 也通过解析均方误差的 5 倍标准误检查。独立复核了 $k=-4$ 的已知频响增益、全频点 EVM 理论、原有 ZF 统计及各配对误码数。
+- 在近深衰落组 14 dB、$k=-4$ 处，已知信道的 ZF/MMSE 噪声功率增益分别为 400 和 0.2208255，RMS EVM 为 6.451538 和 0.9883662，BER 均为 0.4152。导频 LS 的对应增益为 26.10535 和 1.60171，RMS EVM 为 2.088571 和 1.077897，BER 均为 0.4940。全数据频点的已知信道 BER 为 0.113545，导频 LS BER 为 0.148940，均与均衡器选择无关。
+- 保存 [全带 BER/EVM 图](phase2/ofdm_zf_mmse_curves.png)、[近深衰落频点图](phase2/ofdm_zf_mmse_near_null.png) 和 [72 组统计 CSV](phase2/ofdm_zf_mmse_stats.csv)。Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2、ipykernel 7.4.0 和 nbclient 0.11.0。全新 CPU 内核复跑的六份 CSV、四张 PNG 逐字节一致。既有 AWGN 数据和其他回归输出与提交 ec6d22e 一致。
+
+~~~powershell
+.\.venv\Scripts\python.exe -X utf8 -c "import asyncio; asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy()); from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase2/ofdm_minimal.ipynb
+python -m unittest discover -s tests -v
+~~~
+
 ## 待解决问题
 
 - 后续感知仿真阶段验证文献笔记中的带宽与双目标分辨问题。
 
 ## 下一步计划
 
-按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 继续 Phase 2，在同一 AWGN 基线下比较 ZF 与 MMSE，检查近深衰落频点的噪声放大。
+按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 完成 Phase 2 剩余的频偏与多普勒验证，再进行阶段验收并衔接 Phase 3 感知基线。
