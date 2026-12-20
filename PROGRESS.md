@@ -12,6 +12,8 @@
 
 2026-12-20，Phase 1 工程复核通过，进入 Phase 2。最小 OFDM 收发链路已通过 IFFT/FFT、循环前缀和无噪声回环验证。
 
+已完成已知两径频响下的逐子载波 ZF，4 采样 CP 下两组无噪声实验均为零误码。
+
 ## 已完成任务
 
 - 建立 [AGENTS.md](AGENTS.md)，记录开发、科研、教学、复现和测试规范。
@@ -107,10 +109,22 @@ python -m unittest discover -s tests -v
 python -m unittest discover -s tests -v
 ~~~
 
+### Phase 2 已知多径信道下的 ZF
+
+- 在 [原 OFDM Notebook](phase2/ofdm_minimal.ipynb) 增加 ZF，沿用 16 点 FFT、8 个激活子载波、三个 OFDM 符号和 24 个固定 BPSK 比特。采用无噪声、完美定时、接收端已知信道，每组比较 4 个采样 CP 与无 CP，及直接判决与 ZF。均衡仅对数值非零的激活频点计算 $\hat X[k]=Y[k]/H[k]$，随机种子不适用。
+- 原信道为 $h[0]=1,\ h[3]=0.35+0.2j$，最小激活 $|H[k]|=0.602255$。近深衰落信道为 $h[0]=1,\ h[3]=-1.05j$，在 $k=-4$ 有 $H[k]=-0.05$。4 个采样的 CP 均覆盖 3 个采样的最大时延。两组加 CP 后 ZF 的误码均为 0/24，最大符号误差分别为 $4.576\times10^{-16}$ 和 $4.578\times10^{-15}$，低于 $10^{-12}$。近深衰落组有 CP 时直接判决为 3/24 误码。
+- 无 CP 时，原信道 ZF 后仍为 0/24 误码，RMS EVM 为 14.73%。近深衰落组的 ZF 将误码数由 3/24 降为 1/24，同时 RMS EVM 从 101.08% 升至 166.65%。在该频点，较小的 $|H[k]|$ 放大了残余符号间和子载波间干扰。
+- [ZF 验收 CSV](phase2/ofdm_zf_checks.csv) 保存 8 组对照。用显式 DFT 求和和时域延迟叠加独立复核全部结果，EVM、最大符号误差和最小激活频响的绝对容限为 $10^{-12}$。原最小闭环的 12 项检查通过，原始 CSV 无差异。全新 CPU 内核复跑，两份 CSV 均逐字节一致。环境为 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、ipykernel 7.4.0、nbclient 0.11.0 和 nbformat 5.11.1。
+
+~~~powershell
+.\.venv\Scripts\python.exe -X utf8 -c "import asyncio; asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy()); from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase2/ofdm_minimal.ipynb
+python -m unittest discover -s tests -v
+~~~
+
 ## 待解决问题
 
 - 后续感知仿真阶段验证文献笔记中的带宽与双目标分辨问题。
 
 ## 下一步计划
 
-按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 继续 Phase 2，在已知多径响应下验证每子载波的一抽头均衡，再引入导频估计。
+按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 继续 Phase 2，引入导频信道估计，并用已知频响的 ZF 结果作为对照。

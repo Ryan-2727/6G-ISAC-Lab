@@ -12,7 +12,7 @@
 
 ## 当前进度
 
-Phase 0 和 Phase 1 工程验收已通过。当前处于 Phase 2，已验证最小 OFDM 链路的 IFFT/FFT、循环前缀和无噪声零误码回环。
+Phase 0 和 Phase 1 工程验收已通过。当前处于 Phase 2，已验证最小 OFDM 链路和已知多径信道下的逐子载波 ZF 均衡。CP 足够的无噪声实验均实现零误码。
 
 - [Phase 0 正弦与 FFT 实验](phase0/day1_sine_fft_starter.ipynb)
 - [Phase 1 BPSK 无噪声基线](phase1/bpsk_noiseless.ipynb)
@@ -22,7 +22,7 @@ Phase 0 和 Phase 1 工程验收已通过。当前处于 Phase 2，已验证最�
 - [Phase 1 相干 BPSK 平坦瑞利实验](phase1/bpsk_rayleigh.ipynb) · [BER 对照图](phase1/bpsk_rayleigh_ber.png) · [误码统计](phase1/bpsk_rayleigh_ber.csv)
 - [Phase 1 BPSK 两径衰落实验](phase1/bpsk_two_path.ipynb) · [冲激与频率响应](phase1/bpsk_two_path_impulse_response.png) · [BER 对照图](phase1/bpsk_two_path_ber.png) · [误码统计](phase1/bpsk_two_path_ber.csv)
 - [Phase 1 基线复核脚本](phase1/verify_baselines.py)
-- [Phase 2 最小 OFDM 实验](phase2/ofdm_minimal.ipynb) · [验收结果](phase2/ofdm_minimal_checks.csv)
+- [Phase 2 OFDM 与 ZF 实验](phase2/ofdm_minimal.ipynb) · [最小链路验收](phase2/ofdm_minimal_checks.csv) · [ZF 对照结果](phase2/ofdm_zf_checks.csv)
 
 - [AGENTS.md](AGENTS.md) · 日常执行与科研规范
 - [PROJECT_PLAN.md](PROJECT_PLAN.md) · 科研总体规划
