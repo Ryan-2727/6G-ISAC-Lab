@@ -1,0 +1,13 @@
+check,observed,unit,criterion
+single_tone_ifft_max_error,0.0,amplitude,<=1e-12
+single_tone_fft_max_error,0.0,amplitude,<=1e-12
+parseval_max_error,0.0,normalized energy,<=1e-12
+cp_copy_max_error,0.0,amplitude,<=1e-12
+ideal_fft_max_error,1.3877787807814457e-16,amplitude,<=1e-12
+ideal_null_max_magnitude,1.3877787807814457e-16,amplitude,<=1e-12
+ideal_bit_count,24,bits,24
+ideal_bit_errors,0,bits,0
+ideal_ber,0.0,ratio,0
+two_tap_cp_circular_max_error,2.220446049250313e-16,amplitude,<=1e-12
+two_tap_cp_fft_max_error,4.47545209131181e-16,amplitude,<=1e-12
+two_tap_no_cp_fft_max_error,0.2691368570237863,amplitude,>1e-12

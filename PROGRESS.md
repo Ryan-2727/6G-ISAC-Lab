@@ -10,6 +10,8 @@
 
 完成 BPSK 两径频率选择性衰落基线。手算卷积、ISI 和七点 BER 对照均已验证。
 
+2026-12-20，Phase 1 工程复核通过，进入 Phase 2。最小 OFDM 收发链路已通过 IFFT/FFT、循环前缀和无噪声回环验证。
+
 ## 已完成任务
 
 - 建立 [AGENTS.md](AGENTS.md)，记录开发、科研、教学、复现和测试规范。
@@ -86,10 +88,29 @@ python -m unittest discover -s tests -v
 python -m unittest discover -s tests -v
 ~~~
 
+### Phase 1 工程复核
+
+- 以提交 5713403 为验收基线，在独立的 Jupyter CPU 内核中复跑了 BPSK 无噪声回环，BPSK、QPSK、16QAM AWGN，以及 BPSK 平坦瑞利和两径衰落共六份 Notebook。断言和保存的文本输出一致。五份 CSV 的内容和八张 PNG 的二进制内容均与基线相同。
+- 五组扫描共复核 35 行，每组七点、每点 500 万个计数比特。独立检查误码数与 BER、16QAM 的误符号数与 SER、基线 CSV 对照值及各模型理论值。理论数值的绝对复核容限为 $10^{-12}$。原有同时验收条件均通过。QPSK 8 dB 和平坦瑞利 10 dB 的逐点 95% 区间偏差继续保留在本文件的实验记录中。
+- 验收命令为 .\.venv\Scripts\python.exe -X utf8 phase1/verify_baselines.py 与 python -m unittest discover -s tests -v，两者通过。使用 Windows 10.0.22631、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2、ipykernel 7.4.0、nbclient 0.11.0 和 nbformat 5.11.1。随机扫描沿用其 Notebook 内记录的根种子与子流。
+
+### Phase 2 最小 OFDM 收发验证
+
+- [最小 OFDM Notebook](phase2/ofdm_minimal.ipynb) 使用 16 点酉归一化 IFFT/FFT、8 个激活子载波和每符号 4 个 CP 采样。三个 OFDM 符号各承载 8 个固定 BPSK 比特。时延以采样间隔为单位。理想回环采用单位增益、无噪声和完美定时，随机种子不适用。
+- 频点 4 的单音与手算复指数逐样本一致，正反变换最大误差均为 0。能量差和 CP 复制误差均为 0，理想回环频域最大误差为 $1.388\times10^{-16}$，恢复 24 个比特且误码数为 0。
+- 用固定两径 $h[0]=1,\ h[3]=0.35+0.2j$ 对连续时域流作线性卷积。CP 覆盖最大时延 3 个采样时，去前缀后的时域循环卷积误差为 $2.220\times10^{-16}$，$Y-HX$ 的最大模值为 $4.475\times10^{-16}$，均低于 $10^{-12}$。同一信道无 CP 对照的最大频域误差为 0.269137。此项对照检验卷积等价性，零误码回环对应单位增益理想信道。
+- [OFDM 验收 CSV](phase2/ofdm_minimal_checks.csv) 记录 12 项判据。使用上述环境从全新 CPU 内核复跑，CSV 逐字节一致。
+
+~~~powershell
+.\.venv\Scripts\python.exe -X utf8 phase1/verify_baselines.py
+.\.venv\Scripts\python.exe -X utf8 -c "import asyncio; asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy()); from nbclient.cli import main; main()" --inplace --kernel_name=python3 phase2/ofdm_minimal.ipynb
+python -m unittest discover -s tests -v
+~~~
+
 ## 待解决问题
 
 - 后续感知仿真阶段验证文献笔记中的带宽与双目标分辨问题。
 
 ## 下一步计划
 
-按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 复核 Phase 1 的调制和信道基线，整理进入 Phase 2 的验收证据。
+按 [PROJECT_PLAN.md](PROJECT_PLAN.md) 继续 Phase 2，在已知多径响应下验证每子载波的一抽头均衡，再引入导频估计。

@@ -12,7 +12,7 @@
 
 ## 当前进度
 
-Phase 0 工程验收已通过。当前处于 Phase 1，已验证 BPSK、Gray QPSK 和 Gray 16QAM 的 AWGN 基线，以及 BPSK 平坦瑞利和两径频率选择性衰落基线。
+Phase 0 和 Phase 1 工程验收已通过。当前处于 Phase 2，已验证最小 OFDM 链路的 IFFT/FFT、循环前缀和无噪声零误码回环。
 
 - [Phase 0 正弦与 FFT 实验](phase0/day1_sine_fft_starter.ipynb)
 - [Phase 1 BPSK 无噪声基线](phase1/bpsk_noiseless.ipynb)
@@ -21,6 +21,8 @@ Phase 0 工程验收已通过。当前处于 Phase 1，已验证 BPSK、Gray QPS
 - [Phase 1 Gray 16QAM AWGN 实验](phase1/qam16_awgn.ipynb) · [星座图](phase1/qam16_awgn_constellation.png) · [BER/SER 对照图](phase1/qam16_awgn_ber_ser.png) · [误码统计](phase1/qam16_awgn_stats.csv)
 - [Phase 1 相干 BPSK 平坦瑞利实验](phase1/bpsk_rayleigh.ipynb) · [BER 对照图](phase1/bpsk_rayleigh_ber.png) · [误码统计](phase1/bpsk_rayleigh_ber.csv)
 - [Phase 1 BPSK 两径衰落实验](phase1/bpsk_two_path.ipynb) · [冲激与频率响应](phase1/bpsk_two_path_impulse_response.png) · [BER 对照图](phase1/bpsk_two_path_ber.png) · [误码统计](phase1/bpsk_two_path_ber.csv)
+- [Phase 1 基线复核脚本](phase1/verify_baselines.py)
+- [Phase 2 最小 OFDM 实验](phase2/ofdm_minimal.ipynb) · [验收结果](phase2/ofdm_minimal_checks.csv)
 
 - [AGENTS.md](AGENTS.md) · 日常执行与科研规范
 - [PROJECT_PLAN.md](PROJECT_PLAN.md) · 科研总体规划
