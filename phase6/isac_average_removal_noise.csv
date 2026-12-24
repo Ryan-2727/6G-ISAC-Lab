@@ -1,0 +1,7 @@
+method,cells,frames,cuts,false_alarms,pfa,design_pfa
+ca_cfar,all_valid,120,14819040,1456,9.825197853572161e-05,0.0001
+ca_cfar,common_nonzero,120,14758800,1443,9.777217659972356e-05,0.0001
+ca_cfar,nonzero_within_five_bins,120,602400,51,8.46613545816733e-05,0.0001
+average_removal_ca_cfar,all_valid,120,14758800,1437,9.736563948288479e-05,0.0001
+average_removal_ca_cfar,common_nonzero,120,14758800,1437,9.736563948288479e-05,0.0001
+average_removal_ca_cfar,nonzero_within_five_bins,120,602400,45,7.47011952191235e-05,0.0001

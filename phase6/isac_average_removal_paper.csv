@@ -1,0 +1,9 @@
+check,range_bin,doppler_bins,velocity_m_s,raw_rmse,post_fft_dc_rmse,projected_rmse,target_energy_retained
+static_clutter,2,,,1.6557171967137865,1.085636074149049,2.68846796345966e-16,
+static_clutter,6,,,1.6557171967137867,1.0856360741490492,6.298071680022748e-17,
+static_clutter,12,,,1.6557171967137867,1.0856360741490494,7.28485560363452e-17,
+target_pre_window,,0,0.0,,,,0.0
+target_pre_window,,0.25,0.2653702445652174,,,,0.1893898395315305
+target_pre_window,,0.5,0.5307404891304348,,,,0.5946338754168069
+target_pre_window,,1,1.0614809782608696,,,,1.0
+target_pre_window,,2,2.1229619565217392,,,,1.0

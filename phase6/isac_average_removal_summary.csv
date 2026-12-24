@@ -1,0 +1,5 @@
+clutter_db,method,frames,main_nearest_frames,weak_nearest_frames,main_detected_frames,weak_detected_frames,both_detected_frames,clutter_lock_frames,secondary_lock_frames,main_method_only_frames,weak_method_only_frames,main_pd,main_range_rmse_m,main_velocity_rmse_m_s,weak_pd,weak_range_rmse_m,weak_velocity_rmse_m_s
+,ca_cfar,1200,905,55,913,36,31,0,12,227,8,0.7608333333333334,1.0763042113714045,0.3308481355736949,0.03,1.1484003517510597,0.23763103760616505
+,average_removal_ca_cfar,1200,675,55,686,33,17,0,9,0,5,0.5716666666666667,1.043298283638177,0.38168230169278544,0.0275,1.1174980026330503,0.24819752405280895
+3,ca_cfar,1200,905,55,74,0,0,1200,0,46,0,0.06166666666666667,1.0996886360106295,0.0,0.0,nan,nan
+3,average_removal_ca_cfar,1200,675,55,686,33,17,0,9,658,33,0.5716666666666667,1.043298283638177,0.38168230169278544,0.0275,1.1174980026330503,0.24819752405280895
