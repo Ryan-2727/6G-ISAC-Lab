@@ -49,7 +49,9 @@ Windows 的 Phase 7C 编译回归依赖 `C:\Windows\Microsoft.NET\Framework64\v4
 
 [phase4/isac_model.py](../phase4/isac_model.py) 为可直接导入的模型定义，源自已验证的 [共享帧 Notebook](../phase4/ofdm_isac_mvp.ipynb) 中的定义单元。原 Notebook 完整保留，可用于教学和历史复现。回归测试核对两份定义的一致性。
 
-Phase 4–6 中 29 个批量实验入口通过 `create_mvp_model()` 获取各自独立的模型参数空间。原 `load_mvp()` 编译定义入口仍可用于历史扫参调用。模型采用酉归一化 FFT、正速度表示靠近，CP 长度和采样率分别使用样点及 Hz 的显式参数。
+Phase 4–6 的批量实验入口，包括带宽、观测时长和子载波间隔扫参，通过 `create_mvp_model()` 获取各自独立的模型参数空间。原 `load_mvp()` 编译定义入口仍可用于历史调用。模型采用酉归一化 FFT、正速度表示靠近，CP 长度和采样率分别使用样点及 Hz 的显式参数。
+
+项目历史脚本保留按文件路径直接运行的入口，例如 `python phase5/ofdm_isac_high_mobility.py`。跨阶段路径装载主要用于兼容已归档的运行方式；Phase 7 位真和 RTL 原始实现、路径及历史哈希保持一致。
 
 | 检查或实验 | 入口 | 覆盖范围 |
 | --- | --- | --- |
@@ -57,6 +59,7 @@ Phase 4–6 中 29 个批量实验入口通过 `create_mvp_model()` 获取各自
 | 共享帧入门 | [ofdm_isac_mvp.ipynb](../phase4/ofdm_isac_mvp.ipynb) | QPSK、OFDM 收发、距离–多普勒处理、CA-CFAR |
 | 带宽与观测时长对照 | [ofdm_isac_sweeps.py](../phase4/ofdm_isac_sweeps.py) | 重新运行既有带宽和观测时长实验，保存 CSV/PNG |
 | Phase 6 大规模配对 | [ofdm_isac_symmetry_gated_guard.py](../phase6/ofdm_isac_symmetry_gated_guard.py) | 生成历史候选方法与消融输出，读取已归档基线 CSV；完整流程见[实验日志](../PROGRESS.md) |
+| Phase 6 首页对照图 | `python phase6/plot_archived_comparison.py` | 从既有汇总 CSV 的计数与分母绘制七方法、四指标图表，输出至 `docs/figures/` |
 | Phase 7 整数和 RTL | [Phase 7D 复现说明](../phase7/phase7d/README.md) | 整数 RD、位真参考、夹具仿真、器件布局布线；另需 C#、Numba 及硬件工具链 |
 
 ## 证据与版本

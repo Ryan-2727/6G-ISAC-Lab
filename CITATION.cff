@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite the repository and record the Git commit used."
+title: "6G-ISAC-Lab: OFDM Integrated Sensing and Communication for Intelligent Transportation"
+type: software
+authors:
+  - name: "6G-ISAC-Lab contributors"
+contact:
+  - name: "Ryan-2727"
+    website: "https://github.com/Ryan-2727"
+repository-code: "https://github.com/Ryan-2727/6G-ISAC-Lab"
+url: "https://github.com/Ryan-2727/6G-ISAC-Lab"
+abstract: "Simulation and RTL reference implementations for OFDM-based integrated sensing and communication, including clutter suppression, fixed-point evaluation, and reproducibility checks."
+keywords:
+  - OFDM
+  - integrated sensing and communication
+  - radar signal processing
+  - clutter suppression
+  - fixed-point arithmetic
+  - FPGA
+license: MIT

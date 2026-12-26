@@ -44,10 +44,13 @@ def create_mvp_model():
 
 
 def simulate_configuration(mvp_definitions, sweep, subcarriers, symbols, first_key, *, delta_f_hz=None):
-    # One namespace per configuration lets the MVP functions use the new dimensions
-    # without changing the accepted notebook or executing its experiment cells.
-    model = {}
-    exec(mvp_definitions, model)
+    # Use the shared model factory for current sweeps and retain compiled definitions
+    # for callers reproducing the historical interface.
+    if callable(mvp_definitions):
+        model = mvp_definitions()
+    else:
+        model = {}
+        exec(mvp_definitions, model)
     if delta_f_hz is None:
         delta_f_hz = model["DELTA_F_HZ"]
     cp_samples = subcarriers * model["CP_SAMPLES"] // model["N_SUBCARRIERS"]
@@ -214,10 +217,9 @@ def plot_sensing_metrics(rows, sweeps=APERTURE_SWEEPS, filename="isac_sweep_sens
 
 
 def main():
-    definitions = load_mvp()
     metrics, checks = [], []
     for configuration in CONFIGURATIONS:
-        rows, check = simulate_configuration(definitions, *configuration)
+        rows, check = simulate_configuration(create_mvp_model, *configuration)
         if configuration[0] == "baseline":
             verify_mvp_reference(rows, check)
             print("MVP reference matched at all three SNR pairs and in the noise-only control.", flush=True)

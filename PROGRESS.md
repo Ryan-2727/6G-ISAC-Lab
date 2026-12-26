@@ -1,5 +1,17 @@
 # 6G-ISAC-Lab 科研进度
 
+## 研究记录索引
+
+| 阶段 | 主要记录 |
+| --- | --- |
+| Phase 0–1 | [FFT 与入门实验](#实验结果与验证) · [通信基线复核](#phase-1-工程复核) |
+| Phase 2–3 | [OFDM 收发](#phase-2-最小-ofdm-收发验证) · [单站感知与 CA-CFAR](#phase-3-单站-ofdm-感知基线与-2d-ca-cfar-验收) |
+| Phase 4–5 | [共享波形与参数对照](#phase-4-阶段验收与-phase-5-入口) · [高动态、多径及遮挡](#phase-5-阶段验收与-phase-6-入口) |
+| Phase 6 | [去均值论文复现](#phase-6-静止杂波抑制与低速目标检出) · [ASYM_F99 与消融](#phase-6-对称性门控相位斜率补偿与消融验证) · [阶段总结](#phase-6-阶段验收与-phase-7-入口) |
+| Phase 7 | [定点扫描](#phase-7a-定点存储精度扫描asym_f99) · [位真整数与 RTL](#phase-7d-rd-前端逐帧验证及-fpga-rtl-验收) |
+
+[复现指南](docs/REPRODUCE.md) · [文献与资料索引](notes/README.md) · [贡献与证据说明](docs/CONTRIBUTIONS.md) · [已知问题](#待解决问题)
+
 ## 当前阶段
 
 2026-12-26，完成 Phase 0–7 科研与工程成果总体评估。当前阶段为 Phase 7 的已完成成果整理、复现维护和归档；新增研究暂未安排。
@@ -12,9 +24,11 @@
 
 历史记录中“独立复核”指内部程序复算和交叉验证；无外部同行或导师评审记录。原科研记录中的 F99 门限依据为有效样本数下的 F 分布近似，独立样本统计校验和共同实测虚警率下的算法比较尚未完成。工程整理涉及的源码以本次改动和 `25e703c` 的差异解释，原 Phase 6/7 实验版本仍可通过 `3e849a9`、`7615c96` 及历史哈希定位。
 
-[复现指南](docs/REPRODUCE.md) · [贡献与证据说明](docs/CONTRIBUTIONS.md) · [Phase 4 总结](#phase-4-阶段验收与-phase-5-入口) · [Phase 5 总结](#phase-5-阶段验收与-phase-6-入口) · [Phase 6 总结](#phase-6-阶段验收与-phase-7-入口) · [Phase 7D](#phase-7d-rd-前端逐帧验证及-fpga-rtl-验收)
-
 2026-12-26，首次 GitHub Actions 运行中，`ubuntu-latest` 已使用 Ubuntu 26.04，Python 3.11.8 在该镜像上不可用，任务在环境安装阶段失败。回归工作流调整为 Ubuntu 24.04 并使用 Python 3.11 系列可用补丁版本，依赖锁定和所有科研代码保持原样。
+
+2026-12-26，提交 `76ef60a` 的 GitHub Actions 已结束：[运行日志](https://github.com/Ryan-2727/6G-ISAC-Lab/actions/runs/51886914986)中 Windows 完成 51 项回归，Ubuntu 24.04 完成 50 项并按预期跳过 1 项 Windows 专用 C# 编译测试。两条任务均成功。
+
+2026-12-26，进一步整理仓库展示与复现入口。README 增加原始共享帧距离–多普勒图和根据 Phase 6 归档 CSV 的 28 个计数/比率生成的七方法对照图；新增绘图脚本、文献资料索引，以及 MIT 许可证和软件项目引用文件（本地待审核）。保留历史实验、科研贡献说明和版本记录。Phase 4 带宽/观测时长及子载波间隔扫参改用共享模型工厂，同时保留历史编译定义调用。原 Windows 环境单线程运行 `python -m unittest discover -s tests -q`，51/51 项通过（21.722 s）。在独立临时目录复跑 `python phase4/ofdm_isac_sweeps.py` 和 `python phase4/ofdm_isac_spacing.py`，共 4 份 CSV 文本一致、2 张 PNG 逐字节一致；未写入原实验目录。通过 CFF 1.2.0 官方 JSON Schema 校验 `CITATION.cff`。本次仅进行历史结果复核及文档绘图，未开展新增科研实验。
 
 ### 历史阶段纪要
 

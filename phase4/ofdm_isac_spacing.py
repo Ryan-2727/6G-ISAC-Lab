@@ -5,7 +5,7 @@ import csv
 from ofdm_isac_sweeps import (
     BASELINE,
     PHASE4_DIR,
-    load_mvp,
+    create_mvp_model,
     plot_sensing_metrics,
     simulate_configuration,
     verify_mvp_reference,
@@ -18,10 +18,9 @@ SHARED_FIRST_KEY = 24  # Same frame and matched noise realizations at all spacin
 
 
 def main():
-    definitions = load_mvp()
     metrics, checks = [], []
     for spacing in SPACINGS_HZ:
-        rows, check = simulate_configuration(definitions, "spacing", *BASELINE, SHARED_FIRST_KEY,
+        rows, check = simulate_configuration(create_mvp_model, "spacing", *BASELINE, SHARED_FIRST_KEY,
                                              delta_f_hz=spacing)
         if spacing == BASELINE_SPACING_HZ:
             verify_mvp_reference(rows, check)

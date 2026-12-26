@@ -1,14 +1,26 @@
 # 6G-ISAC-Lab
 
+[![Research regression](https://github.com/Ryan-2727/6G-ISAC-Lab/actions/workflows/regression.yml/badge.svg)](https://github.com/Ryan-2727/6G-ISAC-Lab/actions/workflows/regression.yml)
+
 面向智能交通的 OFDM 通信感知一体化（ISAC）仿真研究。从共享通信波形出发，探索多径、高速移动和相干杂波对通信误码率、目标检测及距离–速度估计的影响，并研究接收端杂波抑制算法的定点实现。
 
 目前研究重点是动态相干杂波中的低速目标检测，候选方法为因果对称性门控相位斜率补偿（`ASYM_F99`）。现有研究以单站、单天线合成回波为基础，主要性能结论仍待独立数据与文献方法对照验证。
 
 ## 主要结果
 
+### 共享帧距离–多普勒感知
+
+![共享 OFDM 帧在无噪及带噪条件下的单目标距离–多普勒谱](phase4/isac_range_doppler.png)
+
+Phase 4 原始实验图，比较无噪条件与感知输入 SNR −34 dB 下的一次代表性合成回波。标记给出目标真值及估计峰值。
+
 ### 低速目标检测与杂波抑制
 
 在 Phase 6 的完全相干杂波、跨帧走动场景中，`ASYM_F99` 相比无对称性门控的相位补偿提高了确认检出率，同时降低目标误吸收与空场局部虚警。
+
+![完全相干杂波跨帧走动场景的七方法检出、误吸收及局部标记率对照](docs/figures/phase6_archived_comparison.png)
+
+图中全部指标由既有归档 CSV 的计数与分母直接绘制，涵盖相同场景下的七种方法。[图表生成脚本](phase6/plot_archived_comparison.py)
 
 | 方法 | 确认检出率 | 误吸收率（> 1 dB） | 空场局部虚警数 | 移除当前目标后局部标记数 |
 | --- | ---: | ---: | ---: | ---: |
@@ -83,4 +95,10 @@ python -m venv .venv
 
 截至 2026-12-26，Phase 0–7 已完成原定软件与参考 RTL 验证。当前项目状态为既有成果整理、归档与复现维护，新增研究暂未安排。现有成果包含协作和 AI 辅助工作，个人独立研究及外部评审证据仍待积累。
 
-[研究计划](PROJECT_PLAN.md) · [实验日志与复现记录](PROGRESS.md) · [贡献与证据说明](docs/CONTRIBUTIONS.md)
+[研究计划](PROJECT_PLAN.md) · [实验日志与复现记录](PROGRESS.md) · [文献与资料索引](notes/README.md) · [贡献与证据说明](docs/CONTRIBUTIONS.md)
+
+## 许可与引用
+
+项目自有软件及关联文档采用 [MIT License](LICENSE)。外部论文、第三方依赖与工具仍遵循各自的授权条款。
+
+如在研究中使用本项目，建议引用 [CITATION.cff](CITATION.cff) 中的软件项目元数据并记录所使用的 Git 提交，以便结果追溯。
