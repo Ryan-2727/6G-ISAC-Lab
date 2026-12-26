@@ -18,6 +18,14 @@ Phase 5 工程验收通过。共享帧对照覆盖高速 ICI、帧内距离走�
 
 Phase 6 工程验收通过。完成慢时间去均值与背景归一化复现、杂波展宽/漂移/相干混叠/跨帧走动全链路压测、静态与动态真值门 2×2 分解、杂波锁定与配准失配微观诊断，提出因果 $F(30,30)$ 对称门控相位斜率补偿并完成全量 64 组配对验证、消融、三轴泛化与复杂度统计，具备进入可选 Phase 7 的入口条件。[Phase 6 阶段验收](PROGRESS.md#phase-6-阶段验收与-phase-7-入口)
 
+Phase 7A 工程验收通过。完成 ASYM_F99 自适应链路的 12/16/20 位定点存储精度扫描，逐条复现 Phase 6 浮点归档，16 与 20 位通过全部 96 个汇总配置，推荐 16 位作为已测试范围内的最低可用位宽。[Phase 7A 定点存储精度扫描](PROGRESS.md#phase-7a-定点存储精度扫描asym_f99)
+
+Phase 7B 工程验收通过。完成配准敏感环节消融与全量混合精度验证，推荐 `ema_template20`（两组 EMA 及路径模板为 20 位，其余存储级为 16 位）。96 个汇总及 768 个逐随机组配置全部通过，最坏逐组配准 RMSE 0.018626 格。[Phase 7B 配准稳定性诊断与混合精度优化](PROGRESS.md#phase-7b-配准稳定性诊断与混合精度优化asym_f99)
+
+Phase 7C 工程验收通过。完成 `ema_template20` 的位真整数历史 FFT、配准与 CA-CFAR 链路，标称累加器零溢出、原场景存储零饱和，96 个汇总及 768 个逐随机组配置相对两套基准全部通过。704 个 RD 前端 FFT 代表探针的局部标记一致，352 个有目标探针的检测判决一致。[Phase 7C 位真整数处理链](PROGRESS.md#phase-7c-位真定点-fft配准与-ca-cfarasym_f99)
+
+Phase 7D 完成全量数值与参考 RTL 验收。84,480/84,480 帧、704 条轨迹完整；RD 最大 RMSE 0.00020013、最大 1 LSB、零饱和，开环检测 21,079/21,079 无翻转。闭环 4 次检出及 4 次局部标记变化均集中于已知 F99 临界轨迹。6 通道 RD 和自适应 RTL 夹具全部零失配，ECP5-85F 布线 Fmax 分别为 108.73/104.69 MHz，六通道 100 MHz 约束通过。100 MHz RD 理想/压力延迟分别 2.880/3.587 ms，后者超 3.1 ms；六通道与自适应同片 DSP 预算为 162/156。49/49 项测试通过。外存控制器、系统调度及上板实测仍待验证。[Phase 7D 验收与复现](phase7/phase7d/README.md)
+
 - [Phase 0 正弦与 FFT 实验](phase0/day1_sine_fft_starter.ipynb)
 - [Phase 1 BPSK 无噪声基线](phase1/bpsk_noiseless.ipynb)
 - [Phase 1 BPSK AWGN 实验](phase1/bpsk_awgn.ipynb) · [BER 曲线](phase1/bpsk_awgn_ber.png) · [误码统计](phase1/bpsk_awgn_ber.csv)
@@ -35,7 +43,11 @@ Phase 6 工程验收通过。完成慢时间去均值与背景归一化复现、
 - [Phase 4 共享帧通感 MVP](phase4/ofdm_isac_mvp.ipynb) · [距离–多普勒图](phase4/isac_range_doppler.png) · [无噪声验收 CSV](phase4/isac_noiseless_checks.csv) · [带噪联合指标 CSV](phase4/isac_joint_metrics.csv) · [纯噪声虚警 CSV](phase4/isac_noise_only_cfar.csv) · [带宽/时长/间隔/调制/资源分配脚本](phase4/)
 - [Phase 5 高动态、多径与遮挡对照](phase5/)：[高速 ICI](phase5/ofdm_isac_high_mobility.py)（[图](phase5/isac_velocity_comparison.png)） · [帧内距离走动](phase5/ofdm_isac_range_walk.py)（[图](phase5/isac_range_walk_comparison.png)） · [时变两径](phase5/ofdm_isac_two_path.py)（[图](phase5/isac_two_path_comparison.png)） · [双目标同速](phase5/ofdm_isac_multi_target.py)（[图](phase5/isac_multi_target_comparison.png)） · [双目标差速](phase5/ofdm_isac_relative_velocity.py)（[图](phase5/isac_relative_velocity_comparison.png)） · [弱目标 LOS/NLOS 遮挡](phase5/ofdm_isac_los_nlos.py)（[图](phase5/isac_los_nlos_comparison.png)） · [遮挡与静止杂波](phase5/ofdm_isac_blockage_clutter.py)（[图](phase5/isac_blockage_clutter_comparison.png)）
 - [Phase 6 抗杂波专题深化、消融与泛化](phase6/)（26 脚本 / 68 CSV / 23 图）：[去均值与背景归一化](phase6/ofdm_isac_average_removal.py) · [分路径配准与斜率补偿](phase6/ofdm_isac_phase_slope_guard.py) · [跨帧距离走动](phase6/ofdm_isac_interframe_range_walk.py) · [静态/动态门 2×2 分解](phase6/ofdm_isac_gate_decomposition.py)（[图](phase6/isac_gate_decomposition_comparison.png)） · [杂波锁定与失配诊断](phase6/ofdm_isac_mismatch_diagnosis.py)（[图](phase6/isac_mismatch_diagnosis_comparison.png)） · [因果 $F(30,30)$ 对称门控改进](phase6/ofdm_isac_symmetry_gated_guard.py)（[图](phase6/isac_symmetry_gated_guard_comparison.png)） · [泛化与复杂度基准](phase6/ofdm_isac_phase6_generalization_complexity.py)（[图](phase6/isac_phase6_generalization_complexity.png)）
-- [自动化验收测试](tests/)（9 模块 / 29 测试全通过）：`test_phase0_fft.py` · `test_phase2_cfo_doppler.py` · `test_phase3_sensing.py` · `test_phase4_isac_mvp.py` · `test_phase5_mobility_multipath.py` · `test_phase6_motion_scoring.py` · `test_phase6_gate_decomposition.py` · `test_phase6_mismatch_diagnosis.py` · `test_phase6_symmetry_gated_guard.py`
+- [Phase 7A 定点存储精度扫描](phase7/)：[扫描脚本](phase7/ofdm_isac_fixed_point.py) · [性能汇总](phase7/isac_fixed_point_summary.csv) · [数值误差](phase7/isac_fixed_point_numeric_summary.csv) · [位宽验收表](phase7/isac_fixed_point_decision.csv) · [对照图](phase7/isac_fixed_point_comparison.png)
+- [Phase 7B 配准稳定性诊断与混合精度优化](phase7/phase7b/)：[消融统计](phase7/phase7b/mixed_precision_diagnosis_ranking.csv) · [门限诊断](phase7/phase7b/mixed_precision_gate_probe.csv) · [位宽决策表](phase7/phase7b/mixed_precision_decision.csv) · [全量对照图](phase7/phase7b/mixed_precision_comparison.png)
+- [Phase 7C 位真整数链路](phase7/phase7c/)：[整数核](phase7/phase7c/bittrue_kernel.cs) · [累加器宽度](phase7/phase7c/bittrue_accumulator_summary.csv) · [门限敏感性](phase7/phase7c/bittrue_threshold_summary.csv) · [决策表](phase7/phase7c/bittrue_decision.csv) · [对照图](phase7/phase7c/bittrue_comparison.png)
+- [Phase 7D RD 与 FPGA 参考实现](phase7/phase7d/README.md) · [逐帧汇总](phase7/phase7d/rd_frame_summary.csv) · [闭环汇总](phase7/phase7d/closed_loop_summary.csv) · [六通道布线](phase7/phase7d/evidence/rd_frame_parallel_pnr.json) · [集成顶层布线](phase7/phase7d/evidence/asym_f99_top_release_tw40_pnr.json)
+- [自动化验收测试](tests/)（13 模块 / 49 测试全通过）：`test_phase0_fft.py` · `test_phase2_cfo_doppler.py` · `test_phase3_sensing.py` · `test_phase4_isac_mvp.py` · `test_phase5_mobility_multipath.py` · `test_phase6_motion_scoring.py` · `test_phase6_gate_decomposition.py` · `test_phase6_mismatch_diagnosis.py` · `test_phase6_symmetry_gated_guard.py` · `test_phase7_fixed_point.py` · `test_phase7_mixed_precision.py` · `test_phase7_bittrue.py` · `test_phase7_rd_rtl.py`
 
 - [AGENTS.md](AGENTS.md) · 日常执行与科研规范
 - [PROJECT_PLAN.md](PROJECT_PLAN.md) · 科研总体规划

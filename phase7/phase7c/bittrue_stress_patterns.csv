@@ -1,0 +1,4 @@
+pattern,gate_cells,minimum_index,maximum_index,max_abs_total_code,max_abs_profile_code,combined_storage_saturations
+zero,0,40,80,57626,53530,5670
+full_scale_dc,0,20,60,524287,524287,5670
+bin_tone,0,20,60,59674,55578,5670

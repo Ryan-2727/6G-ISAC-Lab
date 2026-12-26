@@ -1,0 +1,2 @@
+replicate,coherence,speed_bins,interpath_phase,clutter_phase,scenario,echo,angle_deg,window,first_index_difference_frame,first_gate_difference_frame,first_profile_code_difference_frame,max_profile_code_difference_before,max_total_code_difference_before,fft_bin_changes_before,coherence_changes_before,symmetry_changes_before,proxy_fit_on_integer_profile_matches,integer_indices,mixed_indices,max_index_difference_bins
+1,1.0,0.5,0_0_0,0,gap_1500,walk,270,late,94,-1,43,1,0,0,0,0,True,0/64/65,1/64/65,0.025000000000000022

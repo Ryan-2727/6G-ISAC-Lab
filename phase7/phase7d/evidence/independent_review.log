@@ -1,0 +1,72 @@
+2026-12-26 Phase 7D publication review
+Working-tree research base and fetched origin/main: 3e849a9f98abf97bb97ba3182866820e6f1d0eee.
+Independent read-only aggregation of raw CSVs, frame-64 reference rows and retained checkpoints; no long numerical experiment repeated.
+RD: 84,480 keys, exact Cartesian coverage, all 69 numeric summary fields reaggregated.
+Phase 7C frame-index 64: all 704 archived probes and 10 measured fields match.
+All 176 original checkpoint CSVs match final 84,480-row archive field-for-field.
+Closed loop: 63 changed rows joined to archive, all aggregate fields independently match.
+Full-series detections: 21079 -> 21075; local flags: 28525 -> 28524 -> 28520.
+rd_frame_parallel: 108.73111 MHz, 9.197 ns, DSP=96, archived netlist/resources/report/document agree.
+path_registration: 105.79772 MHz, 9.452 ns, DSP=8, archived netlist/resources/report/document agree.
+history_ema_gate: 111.76931 MHz, 8.947 ns, DSP=45, archived netlist/resources/report/document agree.
+gain_scorer: 128.58429 MHz, 7.777 ns, DSP=10, archived netlist/resources/report/document agree.
+ca_cfar_2d: 108.43635 MHz, 9.222 ns, DSP=3, archived netlist/resources/report/document agree.
+asym_f99_top: 104.69012 MHz, 9.552 ns, DSP=66, archived netlist/resources/report/document agree.
+RD cycles at routed Fmax: 2.648846323824322 3.299120198961464 ms
+External cache: 9437184 bits; 1.5221264516129034 GB/s
+
+asym_f99_top_converged                   85.859 MHz FAIL (log/report match)
+asym_f99_top_final                       91.937 MHz FAIL (log/report match)
+asym_f99_top                             60.599 MHz FAIL (log/report match)
+asym_f99_top_release                     97.876 MHz FAIL (log/report match)
+asym_f99_top_release_tw20                87.989 MHz FAIL (log/report match)
+asym_f99_top_release_tw40               104.690 MHz PASS (log/report match)
+asym_f99_top_timing                      92.945 MHz FAIL (log/report match)
+ca_cfar_2d_final_complete               108.436 MHz PASS (log/report match)
+ca_cfar_2d_final                        108.436 MHz PASS (log/report match)
+ca_cfar_2d                               84.617 MHz FAIL (log/report match)
+gain_scorer_final_complete              125.141 MHz PASS (log/report match)
+gain_scorer_final                       125.141 MHz PASS (log/report match)
+gain_scorer                             106.213 MHz PASS (log/report match)
+gain_scorer_release                     128.584 MHz PASS (log/report match)
+history_ema_gate_converged              111.769 MHz PASS (log/report match)
+history_ema_gate_final                   98.386 MHz FAIL (log/report match)
+history_ema_gate                         61.421 MHz FAIL (log/report match)
+history_ema_gate_timing                  95.776 MHz FAIL (log/report match)
+path_registration_final_complete        105.798 MHz PASS (log/report match)
+path_registration_final                 105.798 MHz PASS (log/report match)
+path_registration                        88.425 MHz FAIL (log/report match)
+rd_frame_parallel                       108.731 MHz PASS (log/report match)
+rd                                       62.058 MHz FAIL (log/report match)
+All archived PNR JSON reports match corresponding completed routing logs.
+Incomplete historical route attempt: nextpnr_asym_f99_top_release_ripup.log
+Incomplete historical route attempt: nextpnr_rd_frame_parallel.log
+Incomplete historical route attempt: nextpnr_rd_parallel.log
+
+All 30 raw SHA-256 records match, and Git preserves byte-identical blobs for every manifest path.
+All Phase 7 documentation local links resolve.
+rd_frame_parallel netlist byte-identical: True sha256 4bc5e0d0032e780f9eec714960bcfba942fe7a041072368b557d1388a31d397f
+asym_f99_top netlist byte-identical: True sha256 af42cdf6f15879663aca1ab9f71be3a358899e212ec6581ad0515a2731ec1cb8
+Fresh synthesis for both integrated designs reproduced the original exact JSON netlist bytes.
+sim_parallel_fullscale.log byte-identical to archive
+sim_parallel_impulse.log byte-identical to archive
+sim_parallel_lanes4.log byte-identical to archive
+sim_parallel_lanes5.log byte-identical to archive
+sim_parallel_noise.log byte-identical to archive
+sim_parallel_stall.log byte-identical to archive
+Six independent RD regression logs matched byte for byte.
+RD summary column count: 25 numeric data fields: 69
+
+Fresh Icarus 12.0 binaries compiled from the current RTL; all seven runs exit 0.
+sim_asym_f99_release.log: fresh Icarus exit=0, byte-identical, sha256=06059b7390cbc55483490486da92f5ca7a2c9cc06b29ba1665720dd892c59128
+sim_parallel_impulse.log: fresh Icarus exit=0, byte-identical, sha256=22c0655900b4d7b463776b04e6441926df7abb78609c59d7fdbedfa6cb023ccb
+sim_parallel_noise.log: fresh Icarus exit=0, byte-identical, sha256=22c0655900b4d7b463776b04e6441926df7abb78609c59d7fdbedfa6cb023ccb
+sim_parallel_stall.log: fresh Icarus exit=0, byte-identical, sha256=7f3bcbe977416f69b8ed22efcfc9b42de81969cba7450a37c71109c1cfbde185
+sim_parallel_fullscale.log: fresh Icarus exit=0, byte-identical, sha256=8fb37ae52fa83eed526fa645e378a6ad570d13b9c3d3ef43b662aa02e490a405
+sim_parallel_lanes4.log: fresh Icarus exit=0, byte-identical, sha256=0d79667caa82509ac234ad970c6f236aaf48260f0d85d2de50f44fccecba94f7
+sim_parallel_lanes5.log: fresh Icarus exit=0, byte-identical, sha256=95c01da4db98cf83b137b4cce14faf86bb014d5c352b70bae3460eb39fc69a1c
+All current Phase 7A/B/C source and artifact SHA-256 records agree; one explicitly documented historical Phase 7A entry hash refers to the superseded pre-7B shared script.
+Re-executed python -m unittest discover -s tests -v: 49/49 passed in 27.385 s, exit 0.
+Publication correction: Phase 7 Git attributes preserve raw bytes, work/ ignored, top-level README test index updated.
+Acceptance boundary: 100 MHz reference routed timing passed. 3.1 ms pressure timing, combined single-chip DSP capacity, actual hardware memory/link/scheduler and board measurements remain documented limitations.
+Independent evidence review completed; accepted for Phase 7 publication.

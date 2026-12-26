@@ -1,0 +1,2 @@
+power,gain_code,score,training_sum,training_required_bits,threshold_product,threshold_required_bits,clipped_32bit_sum,clipped_40bit_sum,nominal_flag,clipped_32bit_flag,clipped_40bit_flag
+34359738368,2097151,17179860992,1649266655232,41,2786218310815973376,62,4294967295,1099511627775,False,True,False

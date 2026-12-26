@@ -1,0 +1,2 @@
+RD_FRAME_PARALLEL lanes=6 lat=1 stall=0 cycles=288012 reads=262144 writes=262144 mismatches=0 overflow=0 saturation=0
+tb_rd_frame_parallel.sv:121: $finish called at 2880170000 (1ps)

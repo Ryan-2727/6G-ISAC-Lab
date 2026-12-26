@@ -1,0 +1,4 @@
+echo,frames,planned_frames,trajectories,complete,mean_rmse,max_rmse,max_complex_error,max_component_code_delta,component_code_flips,components,reference_local_flags,integer_rd_local_flags,local_flag_count_change_frames,reference_detected,integer_rd_detected,detection_flips,input_clips,output_clips,butterfly_peak,product_peak,history_index_flips,history_max_index_delta,history_gate_flips,csharp_exact_frames
+all,84480,84480,704,True,0.00019947153381514029,0.00020012953624355123,0.0003687993796820714,1,182845861,22145925120,28525,28524,1,21079,21079,0,0,0,11557718,428348229087468,64,47,3,16
+empty,42240,42240,352,True,0.00019947593835888442,0.00020012953624355123,0.00036833598237284276,1,91408640,11072962560,904,904,0,0,0,0,0,0,6608898,262069512821838,28,1,0,8
+walk,42240,42240,352,True,0.00019946712927139558,0.00020008906395654004,0.0003687993796820714,1,91437221,11072962560,27621,27620,1,21079,21079,0,0,0,11557718,428348229087468,36,47,3,8

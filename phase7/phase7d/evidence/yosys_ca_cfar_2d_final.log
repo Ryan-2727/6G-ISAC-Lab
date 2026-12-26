@@ -1,0 +1,2290 @@
+
+-- Running command `read_verilog -sv mul36x28_pipe.sv fft_vector.sv path_registration.sv history_ema_gate.sv gain_scorer.sv ca_cfar_2d.sv asym_f99_top.sv; synth_ecp5 -top ca_cfar_2d -json work/rtl/ca_cfar_2d_final.json; stat' --
+
+1. Executing Verilog-2005 frontend: mul36x28_pipe.sv
+Parsing SystemVerilog input from `mul36x28_pipe.sv' to AST representation.
+Generating RTLIL representation for module `\mul36x28_pipe'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: fft_vector.sv
+Parsing SystemVerilog input from `fft_vector.sv' to AST representation.
+Generating RTLIL representation for module `\fft_vector'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: path_registration.sv
+Parsing SystemVerilog input from `path_registration.sv' to AST representation.
+Generating RTLIL representation for module `\path_registration'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: history_ema_gate.sv
+Parsing SystemVerilog input from `history_ema_gate.sv' to AST representation.
+Generating RTLIL representation for module `\history_ema_gate'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: gain_scorer.sv
+Parsing SystemVerilog input from `gain_scorer.sv' to AST representation.
+Generating RTLIL representation for module `\gain_scorer'.
+Warning: Replacing memory \e_buf with list of registers. See gain_scorer.sv:93
+Warning: Replacing memory \k_buf with list of registers. See gain_scorer.sv:92
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: ca_cfar_2d.sv
+Parsing SystemVerilog input from `ca_cfar_2d.sv' to AST representation.
+Generating RTLIL representation for module `\ca_cfar_2d'.
+Warning: Replacing memory \win_g4 with list of registers. See ca_cfar_2d.sv:228
+Warning: Replacing memory \win_g3 with list of registers. See ca_cfar_2d.sv:227
+Warning: Replacing memory \win_g2 with list of registers. See ca_cfar_2d.sv:226
+Warning: Replacing memory \win_g1 with list of registers. See ca_cfar_2d.sv:225
+Warning: Replacing memory \win_g0 with list of registers. See ca_cfar_2d.sv:224
+Warning: Replacing memory \cs5_sr with list of registers. See ca_cfar_2d.sv:223
+Warning: Replacing memory \cs11_sr with list of registers. See ca_cfar_2d.sv:219
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: asym_f99_top.sv
+Parsing SystemVerilog input from `asym_f99_top.sv' to AST representation.
+Generating RTLIL representation for module `\asym_f99_top'.
+Successfully finished Verilog frontend.
+
+8. Executing SYNTH_LATTICE pass.
+
+8.1. Executing Verilog-2005 frontend: /share/lattice/cells_sim_ecp5.v
+Parsing Verilog input from `/share/lattice/cells_sim_ecp5.v' to AST representation.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\$__ABC9_LUT5'.
+Generating RTLIL representation for module `\$__ABC9_LUT6'.
+Generating RTLIL representation for module `\$__ABC9_LUT7'.
+Generating RTLIL representation for module `\L6MUX21'.
+Generating RTLIL representation for module `\TRELLIS_RAM16X2'.
+Generating RTLIL representation for module `\PFUMX'.
+Generating RTLIL representation for module `\TRELLIS_DPR16X4'.
+Generating RTLIL representation for module `\DPR16X4C'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\TRELLIS_FF'.
+Generating RTLIL representation for module `\TRELLIS_IO'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\TRELLIS_COMB'.
+Generating RTLIL representation for module `\VLO'.
+Generating RTLIL representation for module `\VHI'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Generating RTLIL representation for module `\CCU2C'.
+Generating RTLIL representation for module `\DP16KD'.
+Successfully finished Verilog frontend.
+
+8.2. Executing Verilog-2005 frontend: /share/lattice/cells_bb_ecp5.v
+Parsing Verilog input from `/share/lattice/cells_bb_ecp5.v' to AST representation.
+Generating RTLIL representation for module `\GSR'.
+Generating RTLIL representation for module `\PUR'.
+Generating RTLIL representation for module `\SGSR'.
+Generating RTLIL representation for module `\PDPW16KD'.
+Generating RTLIL representation for module `\MULT18X18D'.
+Generating RTLIL representation for module `\ALU54B'.
+Generating RTLIL representation for module `\CLKDIVF'.
+Generating RTLIL representation for module `\PCSCLKDIV'.
+Generating RTLIL representation for module `\DCSC'.
+Generating RTLIL representation for module `\DCCA'.
+Generating RTLIL representation for module `\ECLKSYNCB'.
+Generating RTLIL representation for module `\ECLKBRIDGECS'.
+Generating RTLIL representation for module `\DELAYF'.
+Generating RTLIL representation for module `\DELAYG'.
+Generating RTLIL representation for module `\USRMCLK'.
+Generating RTLIL representation for module `\DQSBUFM'.
+Generating RTLIL representation for module `\DDRDLLA'.
+Generating RTLIL representation for module `\DLLDELD'.
+Generating RTLIL representation for module `\IDDRX1F'.
+Generating RTLIL representation for module `\IDDRX2F'.
+Generating RTLIL representation for module `\IDDR71B'.
+Generating RTLIL representation for module `\IDDRX2DQA'.
+Generating RTLIL representation for module `\ODDRX1F'.
+Generating RTLIL representation for module `\ODDRX2F'.
+Generating RTLIL representation for module `\ODDR71B'.
+Generating RTLIL representation for module `\OSHX2A'.
+Generating RTLIL representation for module `\TSHX2DQA'.
+Generating RTLIL representation for module `\TSHX2DQSA'.
+Generating RTLIL representation for module `\ODDRX2DQA'.
+Generating RTLIL representation for module `\ODDRX2DQSB'.
+Generating RTLIL representation for module `\EHXPLLL'.
+Generating RTLIL representation for module `\DTR'.
+Generating RTLIL representation for module `\OSCG'.
+Generating RTLIL representation for module `\EXTREFB'.
+Generating RTLIL representation for module `\JTAGG'.
+Generating RTLIL representation for module `\DCUA'.
+Successfully finished Verilog frontend.
+
+8.3. Executing HIERARCHY pass (managing design hierarchy).
+
+8.3.1. Analyzing design hierarchy..
+Top module:  \ca_cfar_2d
+
+8.3.2. Analyzing design hierarchy..
+Top module:  \ca_cfar_2d
+Removing unused module `\asym_f99_top'.
+Removing unused module `\gain_scorer'.
+Removing unused module `\history_ema_gate'.
+Removing unused module `\path_registration'.
+Removing unused module `\fft_vector'.
+Removing unused module `\mul36x28_pipe'.
+Removed 6 unused modules.
+
+8.4. Executing PROC pass (convert processes to netlists).
+
+8.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $ca_cfar_2d.sv:169$proc$1516 in module ca_cfar_2d.
+Marked 25 switch rules as full_case in process $ca_cfar_2d.sv:152$proc$1486 in module ca_cfar_2d.
+Marked 1 switch rules as full_case in process $ca_cfar_2d.sv:68$proc$1401 in module ca_cfar_2d.
+Removed a total of 0 dead cases.
+
+8.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 12 redundant assignments.
+Promoted 39 assignments to connections.
+
+8.4.4. Executing PROC_INIT pass (extract init attributes).
+
+8.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~33 debug messages>
+
+8.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+     1/142: $2\idx[31:0]
+     2/142: $0\out_is_max[0:0]
+     3/142: $0\out_cfar_flag[0:0]
+     4/142: $0\out_valid[0:0]
+     5/142: $0\v_s5[0:0]
+     6/142: $0\v_s4b[0:0]
+     7/142: $0\v_s4[0:0]
+     8/142: $0\v_s3[0:0]
+     9/142: $0\v_a[0:0]
+    10/142: $0\v_w[0:0]
+    11/142: $0\v_s2b[0:0]
+    12/142: $0\v_s2[0:0]
+    13/142: $0\v_s1[0:0]
+    14/142: $1\idx[31:0]
+    15/142: $0\win_g4[7][34:0]
+    16/142: $0\win_g4[6][34:0]
+    17/142: $0\win_g4[5][34:0]
+    18/142: $0\win_g4[4][34:0]
+    19/142: $0\win_g4[3][34:0]
+    20/142: $0\win_g4[2][34:0]
+    21/142: $0\win_g4[1][34:0]
+    22/142: $0\win_g4[0][34:0]
+    23/142: $0\win_g3[7][34:0]
+    24/142: $0\win_g3[6][34:0]
+    25/142: $0\win_g3[5][34:0]
+    26/142: $0\win_g3[4][34:0]
+    27/142: $0\win_g3[3][34:0]
+    28/142: $0\win_g3[2][34:0]
+    29/142: $0\win_g3[1][34:0]
+    30/142: $0\win_g3[0][34:0]
+    31/142: $0\win_g2[7][34:0]
+    32/142: $0\win_g2[6][34:0]
+    33/142: $0\win_g2[5][34:0]
+    34/142: $0\win_g2[4][34:0]
+    35/142: $0\win_g2[3][34:0]
+    36/142: $0\win_g2[2][34:0]
+    37/142: $0\win_g2[1][34:0]
+    38/142: $0\win_g2[0][34:0]
+    39/142: $0\win_g1[7][34:0]
+    40/142: $0\win_g1[6][34:0]
+    41/142: $0\win_g1[5][34:0]
+    42/142: $0\win_g1[4][34:0]
+    43/142: $0\win_g1[3][34:0]
+    44/142: $0\win_g1[2][34:0]
+    45/142: $0\win_g1[1][34:0]
+    46/142: $0\win_g1[0][34:0]
+    47/142: $0\win_g0[7][34:0]
+    48/142: $0\win_g0[6][34:0]
+    49/142: $0\win_g0[5][34:0]
+    50/142: $0\win_g0[4][34:0]
+    51/142: $0\win_g0[3][34:0]
+    52/142: $0\win_g0[2][34:0]
+    53/142: $0\win_g0[1][34:0]
+    54/142: $0\win_g0[0][34:0]
+    55/142: $0\cs5_sr[7][37:0]
+    56/142: $0\cs5_sr[6][37:0]
+    57/142: $0\cs5_sr[5][37:0]
+    58/142: $0\cs5_sr[4][37:0]
+    59/142: $0\cs5_sr[3][37:0]
+    60/142: $0\cs5_sr[2][37:0]
+    61/142: $0\cs5_sr[1][37:0]
+    62/142: $0\cs5_sr[0][37:0]
+    63/142: $0\cs11_sr[10][38:0]
+    64/142: $0\cs11_sr[9][38:0]
+    65/142: $0\cs11_sr[8][38:0]
+    66/142: $0\cs11_sr[7][38:0]
+    67/142: $0\cs11_sr[6][38:0]
+    68/142: $0\cs11_sr[5][38:0]
+    69/142: $0\cs11_sr[4][38:0]
+    70/142: $0\cs11_sr[3][38:0]
+    71/142: $0\cs11_sr[2][38:0]
+    72/142: $0\cs11_sr[1][38:0]
+    73/142: $0\cs11_sr[0][38:0]
+    74/142: $0\thresh_s5[62:0]
+    75/142: $0\thresh_hi_s4b[62:0]
+    76/142: $0\thresh_lo_s4b[62:0]
+    77/142: $0\tp_hi_s4[44:0]
+    78/142: $0\tp2_s4[23:0]
+    79/142: $0\tp1_s4[35:0]
+    80/142: $0\tp0_s4[35:0]
+    81/142: $0\max_ok_s5[0:0]
+    82/142: $0\max_ok_s4b[0:0]
+    83/142: $0\max_ok_s4[0:0]
+    84/142: $0\cut_s5[34:0]
+    85/142: $0\cut_s4b[34:0]
+    86/142: $0\cut_s4[34:0]
+    87/142: $0\cut_c_s5[7:0]
+    88/142: $0\cut_c_s4b[7:0]
+    89/142: $0\cut_c_s4[7:0]
+    90/142: $0\cut_r_s5[8:0]
+    91/142: $0\cut_r_s4b[8:0]
+    92/142: $0\cut_r_s4[8:0]
+    93/142: $0\max_ok_s3[0:0]
+    94/142: $0\train_sum_s3[41:0]
+    95/142: $0\cut_s3[34:0]
+    96/142: $0\cut_c_s3[7:0]
+    97/142: $0\cut_r_s3[8:0]
+    98/142: $0\guard_a[40:0]
+    99/142: $0\guard_last_w[37:0]
+   100/142: $0\guard_pair1_w[39:0]
+   101/142: $0\guard_pair0_w[39:0]
+   102/142: $0\outer_a[41:0]
+   103/142: $0\delta_w[41:0]
+   104/142: $0\max_a[0:0]
+   105/142: $0\max_w[0:0]
+   106/142: $0\cut_a[34:0]
+   107/142: $0\cut_w[34:0]
+   108/142: $0\cut_c_a[7:0]
+   109/142: $0\c_w[7:0]
+   110/142: $0\cut_r_a[8:0]
+   111/142: $0\r_w[8:0]
+   112/142: $0\win11_acc[41:0]
+   113/142: $0\g4_s2b[34:0]
+   114/142: $0\g3_s2b[34:0]
+   115/142: $0\g2_s2b[34:0]
+   116/142: $0\g1_s2b[34:0]
+   117/142: $0\g0_s2b[34:0]
+   118/142: $0\col5_s2b[37:0]
+   119/142: $0\col11_s2b[38:0]
+   120/142: $0\c_s2b[7:0]
+   121/142: $0\r_s2b[8:0]
+   122/142: $0\g4_s2[34:0]
+   123/142: $0\g3_s2[34:0]
+   124/142: $0\g2_s2[34:0]
+   125/142: $0\g1_s2[34:0]
+   126/142: $0\g0_s2[34:0]
+   127/142: $0\col11_s2[38:0]
+   128/142: $0\c_s2[7:0]
+   129/142: $0\r_s2[8:0]
+   130/142: $0\din_s1[34:0]
+   131/142: $0\c_s1[7:0]
+   132/142: $0\r_s1[8:0]
+   133/142: $0\top1_score[34:0]
+   134/142: $0\top1_col[7:0]
+   135/142: $0\top1_row[8:0]
+   136/142: $0\top1_valid[0:0]
+   137/142: $0\top0_score[34:0]
+   138/142: $0\top0_col[7:0]
+   139/142: $0\top0_row[8:0]
+   140/142: $0\top0_valid[0:0]
+   141/142: $0\out_col[7:0]
+   142/142: $0\out_row[8:0]
+Creating decoders for process `\ca_cfar_2d.$ca_cfar_2d.sv:152$proc$1486'.
+     1/25: $25\is_max_comb[0:0]
+     2/25: $24\is_max_comb[0:0]
+     3/25: $23\is_max_comb[0:0]
+     4/25: $22\is_max_comb[0:0]
+     5/25: $21\is_max_comb[0:0]
+     6/25: $20\is_max_comb[0:0]
+     7/25: $19\is_max_comb[0:0]
+     8/25: $18\is_max_comb[0:0]
+     9/25: $17\is_max_comb[0:0]
+    10/25: $16\is_max_comb[0:0]
+    11/25: $15\is_max_comb[0:0]
+    12/25: $14\is_max_comb[0:0]
+    13/25: $13\is_max_comb[0:0]
+    14/25: $12\is_max_comb[0:0]
+    15/25: $11\is_max_comb[0:0]
+    16/25: $10\is_max_comb[0:0]
+    17/25: $9\is_max_comb[0:0]
+    18/25: $8\is_max_comb[0:0]
+    19/25: $7\is_max_comb[0:0]
+    20/25: $6\is_max_comb[0:0]
+    21/25: $5\is_max_comb[0:0]
+    22/25: $4\is_max_comb[0:0]
+    23/25: $3\is_max_comb[0:0]
+    24/25: $2\is_max_comb[0:0]
+    25/25: $1\is_max_comb[0:0]
+Creating decoders for process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+     1/48: $1$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1485
+     2/48: $1$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_DATA[38:0]$1484
+     3/48: $1$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_ADDR[7:0]$1483
+     4/48: $1$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1482
+     5/48: $1$memwr$\lb10$ca_cfar_2d.sv:94$1389_DATA[34:0]$1481
+     6/48: $1$memwr$\lb10$ca_cfar_2d.sv:94$1389_ADDR[7:0]$1480
+     7/48: $1$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1479
+     8/48: $1$memwr$\lb9$ca_cfar_2d.sv:93$1388_DATA[34:0]$1478
+     9/48: $1$memwr$\lb9$ca_cfar_2d.sv:93$1388_ADDR[7:0]$1477
+    10/48: $1$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1476
+    11/48: $1$memwr$\lb8$ca_cfar_2d.sv:92$1387_DATA[34:0]$1475
+    12/48: $1$memwr$\lb8$ca_cfar_2d.sv:92$1387_ADDR[7:0]$1474
+    13/48: $1$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1473
+    14/48: $1$memwr$\lb7$ca_cfar_2d.sv:91$1386_DATA[34:0]$1472
+    15/48: $1$memwr$\lb7$ca_cfar_2d.sv:91$1386_ADDR[7:0]$1471
+    16/48: $1$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1470
+    17/48: $1$memwr$\lb6$ca_cfar_2d.sv:90$1385_DATA[34:0]$1469
+    18/48: $1$memwr$\lb6$ca_cfar_2d.sv:90$1385_ADDR[7:0]$1468
+    19/48: $1$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1467
+    20/48: $1$memwr$\lb5$ca_cfar_2d.sv:89$1384_DATA[34:0]$1466
+    21/48: $1$memwr$\lb5$ca_cfar_2d.sv:89$1384_ADDR[7:0]$1465
+    22/48: $1$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1464
+    23/48: $1$memwr$\lb4$ca_cfar_2d.sv:88$1383_DATA[34:0]$1463
+    24/48: $1$memwr$\lb4$ca_cfar_2d.sv:88$1383_ADDR[7:0]$1462
+    25/48: $1$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1461
+    26/48: $1$memwr$\lb3$ca_cfar_2d.sv:87$1382_DATA[34:0]$1460
+    27/48: $1$memwr$\lb3$ca_cfar_2d.sv:87$1382_ADDR[7:0]$1459
+    28/48: $1$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1458
+    29/48: $1$memwr$\lb2$ca_cfar_2d.sv:86$1381_DATA[34:0]$1457
+    30/48: $1$memwr$\lb2$ca_cfar_2d.sv:86$1381_ADDR[7:0]$1456
+    31/48: $1$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1455
+    32/48: $1$memwr$\lb1$ca_cfar_2d.sv:85$1380_DATA[34:0]$1454
+    33/48: $1$memwr$\lb1$ca_cfar_2d.sv:85$1380_ADDR[7:0]$1453
+    34/48: $1$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1452
+    35/48: $1$memwr$\lb0$ca_cfar_2d.sv:84$1379_DATA[34:0]$1451
+    36/48: $1$memwr$\lb0$ca_cfar_2d.sv:84$1379_ADDR[7:0]$1450
+    37/48: $0\cs11_old[38:0]
+    38/48: $0\rd10[34:0]
+    39/48: $0\rd9[34:0]
+    40/48: $0\rd8[34:0]
+    41/48: $0\rd7[34:0]
+    42/48: $0\rd6[34:0]
+    43/48: $0\rd5[34:0]
+    44/48: $0\rd4[34:0]
+    45/48: $0\rd3[34:0]
+    46/48: $0\rd2[34:0]
+    47/48: $0\rd1[34:0]
+    48/48: $0\rd0[34:0]
+
+8.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\ca_cfar_2d.\is_max_comb' from process `\ca_cfar_2d.$ca_cfar_2d.sv:152$proc$1486'.
+No latch inferred for signal `\ca_cfar_2d.\col_i' from process `\ca_cfar_2d.$ca_cfar_2d.sv:152$proc$1486'.
+
+8.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ca_cfar_2d.\out_valid' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2681' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\out_row' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2682' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\out_col' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2683' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\out_cfar_flag' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2684' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\out_is_max' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2685' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\top0_valid' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2686' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\top0_row' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2687' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\top0_col' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2688' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\top0_score' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2689' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\top1_valid' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2690' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\top1_row' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2691' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\top1_col' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2692' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\top1_score' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2693' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\v_s1' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2694' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\r_s1' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2695' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\c_s1' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2696' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\din_s1' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2697' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\v_s2' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2698' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\r_s2' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2699' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\c_s2' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2700' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\col11_s2' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2701' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\g0_s2' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2702' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\g1_s2' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2703' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\g2_s2' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2704' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\g3_s2' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2705' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\g4_s2' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2706' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\v_s2b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2707' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\r_s2b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2708' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\c_s2b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2709' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\col11_s2b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2710' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\col5_s2b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2711' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\g0_s2b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2712' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\g1_s2b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2713' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\g2_s2b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2714' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\g3_s2b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2715' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\g4_s2b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2716' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win11_acc' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2717' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\v_w' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2718' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\v_a' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2719' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\r_w' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2720' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_r_a' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2721' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\c_w' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2722' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_c_a' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2723' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_w' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2724' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_a' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2725' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\max_w' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2726' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\max_a' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2727' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\delta_w' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2728' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\outer_a' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2729' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\guard_pair0_w' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2730' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\guard_pair1_w' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2731' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\guard_last_w' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2732' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\guard_a' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2733' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\v_s3' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2734' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_r_s3' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2735' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_c_s3' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2736' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_s3' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2737' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\train_sum_s3' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2738' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\max_ok_s3' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2739' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\v_s4' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2740' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\v_s4b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2741' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\v_s5' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2742' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_r_s4' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2743' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_r_s4b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2744' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_r_s5' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2745' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_c_s4' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2746' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_c_s4b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2747' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_c_s5' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2748' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_s4' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2749' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_s4b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2750' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cut_s5' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2751' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\max_ok_s4' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2752' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\max_ok_s4b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2753' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\max_ok_s5' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2754' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\tp0_s4' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2755' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\tp1_s4' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2756' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\tp2_s4' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2757' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\tp_hi_s4' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2758' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\thresh_lo_s4b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2759' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\thresh_hi_s4b' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2760' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\thresh_s5' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2761' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\idx' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2762' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs11_sr[0]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2763' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs11_sr[1]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2764' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs11_sr[2]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2765' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs11_sr[3]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2766' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs11_sr[4]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2767' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs11_sr[5]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2768' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs11_sr[6]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2769' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs11_sr[7]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2770' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs11_sr[8]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2771' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs11_sr[9]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2772' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs11_sr[10]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2773' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs5_sr[0]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2774' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs5_sr[1]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2775' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs5_sr[2]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2776' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs5_sr[3]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2777' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs5_sr[4]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2778' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs5_sr[5]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2779' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs5_sr[6]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2780' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs5_sr[7]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2781' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g0[0]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2782' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g0[1]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2783' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g0[2]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2784' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g0[3]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2785' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g0[4]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2786' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g0[5]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2787' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g0[6]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2788' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g0[7]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2789' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g1[0]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2790' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g1[1]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2791' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g1[2]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2792' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g1[3]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2793' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g1[4]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2794' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g1[5]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2795' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g1[6]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2796' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g1[7]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2797' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g2[0]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2798' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g2[1]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2799' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g2[2]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2800' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g2[3]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2801' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g2[4]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2802' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g2[5]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2803' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g2[6]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2804' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g2[7]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2805' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g3[0]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2806' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g3[1]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2807' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g3[2]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2808' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g3[3]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2809' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g3[4]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2810' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g3[5]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2811' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g3[6]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2812' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g3[7]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2813' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g4[0]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2814' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g4[1]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2815' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g4[2]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2816' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g4[3]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2817' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g4[4]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2818' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g4[5]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2819' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g4[6]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2820' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\win_g4[7]' using process `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+  created $dff cell `$procdff$2821' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\rd0' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2822' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\rd1' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2823' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\rd2' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2824' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\rd3' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2825' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\rd4' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2826' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\rd5' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2827' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\rd6' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2828' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\rd7' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2829' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\rd8' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2830' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\rd9' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2831' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\rd10' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2832' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.\cs11_old' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2833' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb0$ca_cfar_2d.sv:84$1379_ADDR' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2834' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb0$ca_cfar_2d.sv:84$1379_DATA' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2835' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2836' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb1$ca_cfar_2d.sv:85$1380_ADDR' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2837' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb1$ca_cfar_2d.sv:85$1380_DATA' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2838' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2839' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb2$ca_cfar_2d.sv:86$1381_ADDR' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2840' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb2$ca_cfar_2d.sv:86$1381_DATA' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2841' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2842' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb3$ca_cfar_2d.sv:87$1382_ADDR' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2843' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb3$ca_cfar_2d.sv:87$1382_DATA' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2844' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2845' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb4$ca_cfar_2d.sv:88$1383_ADDR' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2846' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb4$ca_cfar_2d.sv:88$1383_DATA' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2847' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2848' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb5$ca_cfar_2d.sv:89$1384_ADDR' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2849' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb5$ca_cfar_2d.sv:89$1384_DATA' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2850' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2851' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb6$ca_cfar_2d.sv:90$1385_ADDR' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2852' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb6$ca_cfar_2d.sv:90$1385_DATA' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2853' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2854' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb7$ca_cfar_2d.sv:91$1386_ADDR' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2855' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb7$ca_cfar_2d.sv:91$1386_DATA' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2856' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2857' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb8$ca_cfar_2d.sv:92$1387_ADDR' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2858' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb8$ca_cfar_2d.sv:92$1387_DATA' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2859' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2860' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb9$ca_cfar_2d.sv:93$1388_ADDR' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2861' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb9$ca_cfar_2d.sv:93$1388_DATA' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2862' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2863' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb10$ca_cfar_2d.sv:94$1389_ADDR' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2864' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb10$ca_cfar_2d.sv:94$1389_DATA' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2865' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2866' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_ADDR' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2867' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_DATA' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2868' with positive edge clock.
+Creating register for signal `\ca_cfar_2d.$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN' using process `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+  created $dff cell `$procdff$2869' with positive edge clock.
+
+8.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 6 empty switches in `\ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+Removing empty process `ca_cfar_2d.$ca_cfar_2d.sv:169$proc$1516'.
+Found and cleaned up 25 empty switches in `\ca_cfar_2d.$ca_cfar_2d.sv:152$proc$1486'.
+Removing empty process `ca_cfar_2d.$ca_cfar_2d.sv:152$proc$1486'.
+Found and cleaned up 2 empty switches in `\ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+Removing empty process `ca_cfar_2d.$ca_cfar_2d.sv:68$proc$1401'.
+Cleaned up 33 empty switches.
+
+8.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+<suppressed ~2 debug messages>
+
+8.5. Executing CHECK pass (checking for obvious problems).
+Checking module ca_cfar_2d...
+Found and reported 0 problems.
+
+8.6. Executing FLATTEN pass (flatten design).
+
+8.7. Executing TRIBUF pass.
+
+8.8. Executing DEMINOUT pass (demote inout ports to input or output).
+
+8.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+<suppressed ~3 debug messages>
+
+8.10. Executing CHECK pass (checking for obvious problems).
+Checking module ca_cfar_2d...
+Found and reported 0 problems.
+
+8.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+Removed 58 unused cells and 631 unused wires.
+<suppressed ~66 debug messages>
+
+8.12. Executing OPT pass (performing simple optimizations).
+
+8.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+
+8.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 536 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Computing hashes of 535 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+8.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ca_cfar_2d..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~485 debug messages>
+
+8.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ca_cfar_2d.
+    Consolidated identical input bits for $mux cell $procmux$2649:
+      Old ports: A=35'00000000000000000000000000000000000, B=35'11111111111111111111111111111111111, Y=$0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0]
+      New connections: $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [34:1] = { $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] $0$memwr$\lb0$ca_cfar_2d.sv:84$1379_EN[34:0]$1404 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2640:
+      Old ports: A=35'00000000000000000000000000000000000, B=35'11111111111111111111111111111111111, Y=$0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0]
+      New connections: $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [34:1] = { $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] $0$memwr$\lb1$ca_cfar_2d.sv:85$1380_EN[34:0]$1407 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2631:
+      Old ports: A=35'00000000000000000000000000000000000, B=35'11111111111111111111111111111111111, Y=$0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0]
+      New connections: $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [34:1] = { $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] $0$memwr$\lb2$ca_cfar_2d.sv:86$1381_EN[34:0]$1410 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2622:
+      Old ports: A=35'00000000000000000000000000000000000, B=35'11111111111111111111111111111111111, Y=$0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0]
+      New connections: $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [34:1] = { $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] $0$memwr$\lb3$ca_cfar_2d.sv:87$1382_EN[34:0]$1413 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2613:
+      Old ports: A=35'00000000000000000000000000000000000, B=35'11111111111111111111111111111111111, Y=$0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0]
+      New connections: $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [34:1] = { $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] $0$memwr$\lb4$ca_cfar_2d.sv:88$1383_EN[34:0]$1416 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2604:
+      Old ports: A=35'00000000000000000000000000000000000, B=35'11111111111111111111111111111111111, Y=$0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0]
+      New connections: $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [34:1] = { $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] $0$memwr$\lb5$ca_cfar_2d.sv:89$1384_EN[34:0]$1419 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2595:
+      Old ports: A=35'00000000000000000000000000000000000, B=35'11111111111111111111111111111111111, Y=$0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0]
+      New connections: $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [34:1] = { $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] $0$memwr$\lb6$ca_cfar_2d.sv:90$1385_EN[34:0]$1422 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2586:
+      Old ports: A=35'00000000000000000000000000000000000, B=35'11111111111111111111111111111111111, Y=$0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0]
+      New connections: $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [34:1] = { $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] $0$memwr$\lb7$ca_cfar_2d.sv:91$1386_EN[34:0]$1425 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2577:
+      Old ports: A=35'00000000000000000000000000000000000, B=35'11111111111111111111111111111111111, Y=$0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0]
+      New connections: $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [34:1] = { $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] $0$memwr$\lb8$ca_cfar_2d.sv:92$1387_EN[34:0]$1428 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2568:
+      Old ports: A=35'00000000000000000000000000000000000, B=35'11111111111111111111111111111111111, Y=$0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0]
+      New connections: $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [34:1] = { $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] $0$memwr$\lb9$ca_cfar_2d.sv:93$1388_EN[34:0]$1431 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2559:
+      Old ports: A=35'00000000000000000000000000000000000, B=35'11111111111111111111111111111111111, Y=$0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0]
+      New connections: $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [34:1] = { $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] $0$memwr$\lb10$ca_cfar_2d.sv:94$1389_EN[34:0]$1434 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2550:
+      Old ports: A=39'000000000000000000000000000000000000000, B=39'111111111111111111111111111111111111111, Y=$0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0]
+      New connections: $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [38:1] = { $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] $0$memwr$\cs11_ram$ca_cfar_2d.sv:95$1390_EN[38:0]$1437 [0] }
+  Optimizing cells in module \ca_cfar_2d.
+Performed a total of 12 changes.
+
+8.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 535 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Computing hashes of 513 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+<suppressed ~66 debug messages>
+Removed a total of 22 cells.
+
+8.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+Removed 0 unused cells and 23 unused wires.
+<suppressed ~1 debug messages>
+
+8.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+
+8.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ca_cfar_2d..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~441 debug messages>
+
+8.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ca_cfar_2d.
+Performed a total of 0 changes.
+
+8.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 513 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Removed a total of 0 cells.
+
+8.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+
+8.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+
+8.12.16. Finished fast OPT passes. (There is nothing left to do.)
+
+8.13. Executing FSM pass (extract and optimize FSM).
+
+8.13.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+8.13.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+8.13.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.13.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+
+8.13.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.13.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+8.13.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+8.13.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+8.14. Executing OPT pass (performing simple optimizations).
+
+8.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+
+8.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 513 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Removed a total of 0 cells.
+
+8.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ca_cfar_2d..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~441 debug messages>
+
+8.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ca_cfar_2d.
+Performed a total of 0 changes.
+
+8.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 513 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Removed a total of 0 cells.
+
+8.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$2823 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:71$memrd$1439$\lb1_DATA, Q = \rd1).
+Adding EN signal on $procdff$2824 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:72$memrd$1440$\lb2_DATA, Q = \rd2).
+Adding EN signal on $procdff$2825 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:73$memrd$1441$\lb3_DATA, Q = \rd3).
+Adding EN signal on $procdff$2826 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:74$memrd$1442$\lb4_DATA, Q = \rd4).
+Adding EN signal on $procdff$2801 ($dff) from module ca_cfar_2d (D = \win_g2[2], Q = \win_g2[3]).
+Adding EN signal on $procdff$2802 ($dff) from module ca_cfar_2d (D = \win_g2[3], Q = \win_g2[4]).
+Adding EN signal on $procdff$2803 ($dff) from module ca_cfar_2d (D = \win_g2[4], Q = \win_g2[5]).
+Adding EN signal on $procdff$2804 ($dff) from module ca_cfar_2d (D = \win_g2[5], Q = \win_g2[6]).
+Adding EN signal on $procdff$2831 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:79$memrd$1447$\lb9_DATA, Q = \rd9).
+Adding EN signal on $procdff$2806 ($dff) from module ca_cfar_2d (D = \g3_s2b, Q = \win_g3[0]).
+Adding EN signal on $procdff$2807 ($dff) from module ca_cfar_2d (D = \win_g3[0], Q = \win_g3[1]).
+Adding EN signal on $procdff$2808 ($dff) from module ca_cfar_2d (D = \win_g3[1], Q = \win_g3[2]).
+Adding EN signal on $procdff$2809 ($dff) from module ca_cfar_2d (D = \win_g3[2], Q = \win_g3[3]).
+Adding EN signal on $procdff$2810 ($dff) from module ca_cfar_2d (D = \win_g3[3], Q = \win_g3[4]).
+Adding EN signal on $procdff$2811 ($dff) from module ca_cfar_2d (D = \win_g3[4], Q = \win_g3[5]).
+Adding EN signal on $procdff$2812 ($dff) from module ca_cfar_2d (D = \win_g3[5], Q = \win_g3[6]).
+Adding EN signal on $procdff$2832 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:80$memrd$1448$\lb10_DATA, Q = \rd10).
+Adding EN signal on $procdff$2814 ($dff) from module ca_cfar_2d (D = \g4_s2b, Q = \win_g4[0]).
+Adding EN signal on $procdff$2815 ($dff) from module ca_cfar_2d (D = \win_g4[0], Q = \win_g4[1]).
+Adding EN signal on $procdff$2816 ($dff) from module ca_cfar_2d (D = \win_g4[1], Q = \win_g4[2]).
+Adding EN signal on $procdff$2817 ($dff) from module ca_cfar_2d (D = \win_g4[2], Q = \win_g4[3]).
+Adding EN signal on $procdff$2818 ($dff) from module ca_cfar_2d (D = \win_g4[3], Q = \win_g4[4]).
+Adding EN signal on $procdff$2819 ($dff) from module ca_cfar_2d (D = \win_g4[4], Q = \win_g4[5]).
+Adding EN signal on $procdff$2820 ($dff) from module ca_cfar_2d (D = \win_g4[5], Q = \win_g4[6]).
+Adding EN signal on $procdff$2833 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:81$memrd$1449$\cs11_ram_DATA, Q = \cs11_old).
+Adding EN signal on $procdff$2822 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:70$memrd$1438$\lb0_DATA, Q = \rd0).
+Adding SRST signal on $procdff$2681 ($dff) from module ca_cfar_2d (D = \v_s5, Q = \out_valid, rval = 1'0).
+Adding EN signal on $procdff$2682 ($dff) from module ca_cfar_2d (D = \cut_r_s5, Q = \out_row).
+Adding EN signal on $procdff$2683 ($dff) from module ca_cfar_2d (D = \cut_c_s5, Q = \out_col).
+Adding SRST signal on $procdff$2684 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:286$logic_and$1539_Y, Q = \out_cfar_flag, rval = 1'0).
+Adding SRST signal on $procdff$2685 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:287$logic_and$1540_Y, Q = \out_is_max, rval = 1'0).
+Adding SRST signal on $procdff$2686 ($dff) from module ca_cfar_2d (D = $procmux$2463_Y, Q = \top0_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2985 ($sdff) from module ca_cfar_2d (D = 1'1, Q = \top0_valid).
+Adding SRST signal on $procdff$2687 ($dff) from module ca_cfar_2d (D = $procmux$2455_Y, Q = \top0_row, rval = 9'000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2989 ($sdff) from module ca_cfar_2d (D = \cut_r_s5, Q = \top0_row).
+Adding SRST signal on $procdff$2688 ($dff) from module ca_cfar_2d (D = $procmux$2447_Y, Q = \top0_col, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$2993 ($sdff) from module ca_cfar_2d (D = \cut_c_s5, Q = \top0_col).
+Adding SRST signal on $procdff$2689 ($dff) from module ca_cfar_2d (D = $procmux$2439_Y, Q = \top0_score, rval = 35'00000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2997 ($sdff) from module ca_cfar_2d (D = \cut_s5, Q = \top0_score).
+Adding SRST signal on $procdff$2690 ($dff) from module ca_cfar_2d (D = $procmux$2431_Y, Q = \top1_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3001 ($sdff) from module ca_cfar_2d (D = $procmux$2429_Y, Q = \top1_valid).
+Adding SRST signal on $procdff$2691 ($dff) from module ca_cfar_2d (D = $procmux$2421_Y, Q = \top1_row, rval = 9'000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3007 ($sdff) from module ca_cfar_2d (D = $procmux$2419_Y, Q = \top1_row).
+Adding SRST signal on $procdff$2692 ($dff) from module ca_cfar_2d (D = $procmux$2411_Y, Q = \top1_col, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3013 ($sdff) from module ca_cfar_2d (D = $procmux$2409_Y, Q = \top1_col).
+Adding SRST signal on $procdff$2693 ($dff) from module ca_cfar_2d (D = $procmux$2401_Y, Q = \top1_score, rval = 35'00000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3019 ($sdff) from module ca_cfar_2d (D = $procmux$2399_Y, Q = \top1_score).
+Adding SRST signal on $procdff$2694 ($dff) from module ca_cfar_2d (D = \in_valid, Q = \v_s1, rval = 1'0).
+Adding EN signal on $procdff$2695 ($dff) from module ca_cfar_2d (D = \in_row, Q = \r_s1).
+Adding EN signal on $procdff$2696 ($dff) from module ca_cfar_2d (D = \in_col, Q = \c_s1).
+Adding EN signal on $procdff$2697 ($dff) from module ca_cfar_2d (D = \in_score, Q = \din_s1).
+Adding SRST signal on $procdff$2698 ($dff) from module ca_cfar_2d (D = \v_s1, Q = \v_s2, rval = 1'0).
+Adding EN signal on $procdff$2699 ($dff) from module ca_cfar_2d (D = \r_s1, Q = \r_s2).
+Adding EN signal on $procdff$2700 ($dff) from module ca_cfar_2d (D = \c_s1, Q = \c_s2).
+Adding EN signal on $procdff$2701 ($dff) from module ca_cfar_2d (D = \cs11_next, Q = \col11_s2).
+Adding EN signal on $procdff$2702 ($dff) from module ca_cfar_2d (D = \rd2, Q = \g0_s2).
+Adding EN signal on $procdff$2703 ($dff) from module ca_cfar_2d (D = \rd3, Q = \g1_s2).
+Adding EN signal on $procdff$2704 ($dff) from module ca_cfar_2d (D = \rd4, Q = \g2_s2).
+Adding EN signal on $procdff$2705 ($dff) from module ca_cfar_2d (D = \rd5, Q = \g3_s2).
+Adding EN signal on $procdff$2706 ($dff) from module ca_cfar_2d (D = \rd6, Q = \g4_s2).
+Adding SRST signal on $procdff$2707 ($dff) from module ca_cfar_2d (D = \v_s2, Q = \v_s2b, rval = 1'0).
+Adding EN signal on $procdff$2708 ($dff) from module ca_cfar_2d (D = \r_s2, Q = \r_s2b).
+Adding EN signal on $procdff$2709 ($dff) from module ca_cfar_2d (D = \c_s2, Q = \c_s2b).
+Adding EN signal on $procdff$2710 ($dff) from module ca_cfar_2d (D = \col11_s2, Q = \col11_s2b).
+Adding EN signal on $procdff$2711 ($dff) from module ca_cfar_2d (D = \col5_from_ff, Q = \col5_s2b).
+Adding EN signal on $procdff$2712 ($dff) from module ca_cfar_2d (D = \g0_s2, Q = \g0_s2b).
+Adding EN signal on $procdff$2713 ($dff) from module ca_cfar_2d (D = \g1_s2, Q = \g1_s2b).
+Adding EN signal on $procdff$2714 ($dff) from module ca_cfar_2d (D = \g2_s2, Q = \g2_s2b).
+Adding EN signal on $procdff$2715 ($dff) from module ca_cfar_2d (D = \g3_s2, Q = \g3_s2b).
+Adding EN signal on $procdff$2716 ($dff) from module ca_cfar_2d (D = \g4_s2, Q = \g4_s2b).
+Adding SRST signal on $procdff$2717 ($dff) from module ca_cfar_2d (D = $procmux$2331_Y, Q = \win11_acc, rval = 42'000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3048 ($sdff) from module ca_cfar_2d (D = \win11_next, Q = \win11_acc).
+Adding SRST signal on $procdff$2718 ($dff) from module ca_cfar_2d (D = \v_s2b, Q = \v_w, rval = 1'0).
+Adding SRST signal on $procdff$2719 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:239$logic_and$1526_Y, Q = \v_a, rval = 1'0).
+Adding EN signal on $procdff$2720 ($dff) from module ca_cfar_2d (D = \r_s2b, Q = \r_w).
+Adding EN signal on $procdff$2721 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:244$sub$1529_Y, Q = \cut_r_a).
+Adding EN signal on $procdff$2722 ($dff) from module ca_cfar_2d (D = \c_s2b, Q = \c_w).
+Adding EN signal on $procdff$2723 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:245$sub$1530_Y, Q = \cut_c_a).
+Adding EN signal on $procdff$2724 ($dff) from module ca_cfar_2d (D = \win_g2[4], Q = \cut_w).
+Adding EN signal on $procdff$2725 ($dff) from module ca_cfar_2d (D = \cut_w, Q = \cut_a).
+Adding EN signal on $procdff$2726 ($dff) from module ca_cfar_2d (D = \is_max_comb, Q = \max_w).
+Adding SRST signal on $auto$ff.cc:337:slice$3082 ($dffe) from module ca_cfar_2d (D = $1\is_max_comb[0:0], Q = \max_w, rval = 1'0).
+Adding EN signal on $procdff$2727 ($dff) from module ca_cfar_2d (D = \max_w, Q = \max_a).
+Adding EN signal on $procdff$2728 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:211$sub$1520_Y, Q = \delta_w).
+Adding EN signal on $procdff$2729 ($dff) from module ca_cfar_2d (D = \win11_next, Q = \outer_a).
+Adding EN signal on $procdff$2730 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:216$add$1521_Y, Q = \guard_pair0_w).
+Adding EN signal on $procdff$2731 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:217$add$1522_Y, Q = \guard_pair1_w).
+Adding EN signal on $procdff$2732 ($dff) from module ca_cfar_2d (D = \cs5_sr[6], Q = \guard_last_w).
+Adding EN signal on $procdff$2733 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:243$add$1528_Y, Q = \guard_a).
+Adding SRST signal on $procdff$2734 ($dff) from module ca_cfar_2d (D = \v_a, Q = \v_s3, rval = 1'0).
+Adding EN signal on $procdff$2735 ($dff) from module ca_cfar_2d (D = \cut_r_a, Q = \cut_r_s3).
+Adding EN signal on $procdff$2736 ($dff) from module ca_cfar_2d (D = \cut_c_a, Q = \cut_c_s3).
+Adding EN signal on $procdff$2737 ($dff) from module ca_cfar_2d (D = \cut_a, Q = \cut_s3).
+Adding EN signal on $procdff$2738 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:254$sub$1531_Y, Q = \train_sum_s3).
+Adding EN signal on $procdff$2739 ($dff) from module ca_cfar_2d (D = \max_a, Q = \max_ok_s3).
+Adding SRST signal on $procdff$2740 ($dff) from module ca_cfar_2d (D = \v_s3, Q = \v_s4, rval = 1'0).
+Adding SRST signal on $procdff$2741 ($dff) from module ca_cfar_2d (D = \v_s4, Q = \v_s4b, rval = 1'0).
+Adding SRST signal on $procdff$2742 ($dff) from module ca_cfar_2d (D = \v_s4b, Q = \v_s5, rval = 1'0).
+Adding EN signal on $procdff$2743 ($dff) from module ca_cfar_2d (D = \cut_r_s3, Q = \cut_r_s4).
+Adding EN signal on $procdff$2744 ($dff) from module ca_cfar_2d (D = \cut_r_s4, Q = \cut_r_s4b).
+Adding EN signal on $procdff$2745 ($dff) from module ca_cfar_2d (D = \cut_r_s4b, Q = \cut_r_s5).
+Adding EN signal on $procdff$2746 ($dff) from module ca_cfar_2d (D = \cut_c_s3, Q = \cut_c_s4).
+Adding EN signal on $procdff$2747 ($dff) from module ca_cfar_2d (D = \cut_c_s4, Q = \cut_c_s4b).
+Adding EN signal on $procdff$2748 ($dff) from module ca_cfar_2d (D = \cut_c_s4b, Q = \cut_c_s5).
+Adding EN signal on $procdff$2749 ($dff) from module ca_cfar_2d (D = \cut_s3, Q = \cut_s4).
+Adding EN signal on $procdff$2750 ($dff) from module ca_cfar_2d (D = \cut_s4, Q = \cut_s4b).
+Adding EN signal on $procdff$2751 ($dff) from module ca_cfar_2d (D = \cut_s4b, Q = \cut_s5).
+Adding EN signal on $procdff$2752 ($dff) from module ca_cfar_2d (D = \max_ok_s3, Q = \max_ok_s4).
+Adding EN signal on $procdff$2753 ($dff) from module ca_cfar_2d (D = \max_ok_s4, Q = \max_ok_s4b).
+Adding EN signal on $procdff$2754 ($dff) from module ca_cfar_2d (D = \max_ok_s4b, Q = \max_ok_s5).
+Adding EN signal on $procdff$2755 ($dff) from module ca_cfar_2d (D = { $ca_cfar_2d.sv:262$mul$1532_Y [35:3] 3'000 }, Q = \tp0_s4).
+Adding EN signal on $procdff$2756 ($dff) from module ca_cfar_2d (D = { $ca_cfar_2d.sv:263$mul$1533_Y [35:3] 3'000 }, Q = \tp1_s4).
+Adding EN signal on $procdff$2757 ($dff) from module ca_cfar_2d (D = { $ca_cfar_2d.sv:264$mul$1534_Y [23:3] 3'000 }, Q = \tp2_s4).
+Adding EN signal on $procdff$2758 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:265$add$1535_Y, Q = \tp_hi_s4).
+Adding EN signal on $procdff$2759 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:273$add$1536_Y, Q = \thresh_lo_s4b).
+Adding EN signal on $procdff$2760 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:274$add$1537_Y, Q = \thresh_hi_s4b).
+Adding EN signal on $procdff$2761 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:280$add$1538_Y, Q = \thresh_s5).
+Adding EN signal on $procdff$2827 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:75$memrd$1443$\lb5_DATA, Q = \rd5).
+Adding EN signal on $procdff$2763 ($dff) from module ca_cfar_2d (D = \col11_s2b, Q = \cs11_sr[0]).
+Adding EN signal on $procdff$2764 ($dff) from module ca_cfar_2d (D = \cs11_sr[0], Q = \cs11_sr[1]).
+Adding EN signal on $procdff$2765 ($dff) from module ca_cfar_2d (D = \cs11_sr[1], Q = \cs11_sr[2]).
+Adding EN signal on $procdff$2766 ($dff) from module ca_cfar_2d (D = \cs11_sr[2], Q = \cs11_sr[3]).
+Adding EN signal on $procdff$2767 ($dff) from module ca_cfar_2d (D = \cs11_sr[3], Q = \cs11_sr[4]).
+Adding EN signal on $procdff$2768 ($dff) from module ca_cfar_2d (D = \cs11_sr[4], Q = \cs11_sr[5]).
+Adding EN signal on $procdff$2769 ($dff) from module ca_cfar_2d (D = \cs11_sr[5], Q = \cs11_sr[6]).
+Adding EN signal on $procdff$2770 ($dff) from module ca_cfar_2d (D = \cs11_sr[6], Q = \cs11_sr[7]).
+Adding EN signal on $procdff$2771 ($dff) from module ca_cfar_2d (D = \cs11_sr[7], Q = \cs11_sr[8]).
+Adding EN signal on $procdff$2772 ($dff) from module ca_cfar_2d (D = \cs11_sr[8], Q = \cs11_sr[9]).
+Adding EN signal on $procdff$2773 ($dff) from module ca_cfar_2d (D = \cs11_sr[9], Q = \cs11_sr[10]).
+Adding EN signal on $procdff$2774 ($dff) from module ca_cfar_2d (D = \col5_s2b, Q = \cs5_sr[0]).
+Adding EN signal on $procdff$2775 ($dff) from module ca_cfar_2d (D = \cs5_sr[0], Q = \cs5_sr[1]).
+Adding EN signal on $procdff$2776 ($dff) from module ca_cfar_2d (D = \cs5_sr[1], Q = \cs5_sr[2]).
+Adding EN signal on $procdff$2777 ($dff) from module ca_cfar_2d (D = \cs5_sr[2], Q = \cs5_sr[3]).
+Adding EN signal on $procdff$2778 ($dff) from module ca_cfar_2d (D = \cs5_sr[3], Q = \cs5_sr[4]).
+Adding EN signal on $procdff$2779 ($dff) from module ca_cfar_2d (D = \cs5_sr[4], Q = \cs5_sr[5]).
+Adding EN signal on $procdff$2780 ($dff) from module ca_cfar_2d (D = \cs5_sr[5], Q = \cs5_sr[6]).
+Adding EN signal on $procdff$2828 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:76$memrd$1444$\lb6_DATA, Q = \rd6).
+Adding EN signal on $procdff$2782 ($dff) from module ca_cfar_2d (D = \g0_s2b, Q = \win_g0[0]).
+Adding EN signal on $procdff$2783 ($dff) from module ca_cfar_2d (D = \win_g0[0], Q = \win_g0[1]).
+Adding EN signal on $procdff$2784 ($dff) from module ca_cfar_2d (D = \win_g0[1], Q = \win_g0[2]).
+Adding EN signal on $procdff$2785 ($dff) from module ca_cfar_2d (D = \win_g0[2], Q = \win_g0[3]).
+Adding EN signal on $procdff$2786 ($dff) from module ca_cfar_2d (D = \win_g0[3], Q = \win_g0[4]).
+Adding EN signal on $procdff$2787 ($dff) from module ca_cfar_2d (D = \win_g0[4], Q = \win_g0[5]).
+Adding EN signal on $procdff$2788 ($dff) from module ca_cfar_2d (D = \win_g0[5], Q = \win_g0[6]).
+Adding EN signal on $procdff$2829 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:77$memrd$1445$\lb7_DATA, Q = \rd7).
+Adding EN signal on $procdff$2790 ($dff) from module ca_cfar_2d (D = \g1_s2b, Q = \win_g1[0]).
+Adding EN signal on $procdff$2791 ($dff) from module ca_cfar_2d (D = \win_g1[0], Q = \win_g1[1]).
+Adding EN signal on $procdff$2792 ($dff) from module ca_cfar_2d (D = \win_g1[1], Q = \win_g1[2]).
+Adding EN signal on $procdff$2793 ($dff) from module ca_cfar_2d (D = \win_g1[2], Q = \win_g1[3]).
+Adding EN signal on $procdff$2794 ($dff) from module ca_cfar_2d (D = \win_g1[3], Q = \win_g1[4]).
+Adding EN signal on $procdff$2795 ($dff) from module ca_cfar_2d (D = \win_g1[4], Q = \win_g1[5]).
+Adding EN signal on $procdff$2796 ($dff) from module ca_cfar_2d (D = \win_g1[5], Q = \win_g1[6]).
+Adding EN signal on $procdff$2830 ($dff) from module ca_cfar_2d (D = $ca_cfar_2d.sv:78$memrd$1446$\lb8_DATA, Q = \rd8).
+Adding EN signal on $procdff$2798 ($dff) from module ca_cfar_2d (D = \g2_s2b, Q = \win_g2[0]).
+Adding EN signal on $procdff$2799 ($dff) from module ca_cfar_2d (D = \win_g2[0], Q = \win_g2[1]).
+Adding EN signal on $procdff$2800 ($dff) from module ca_cfar_2d (D = \win_g2[1], Q = \win_g2[2]).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3148 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$3148 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$3148 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3147 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$3147 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$3147 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3146 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$3146 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$3146 ($dffe) from module ca_cfar_2d.
+
+8.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+Removed 250 unused cells and 250 unused wires.
+<suppressed ~252 debug messages>
+
+8.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+<suppressed ~4 debug messages>
+
+8.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ca_cfar_2d..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+8.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ca_cfar_2d.
+Performed a total of 0 changes.
+
+8.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 410 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Computing hashes of 338 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Computing hashes of 270 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Computing hashes of 269 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+<suppressed ~423 debug messages>
+Removed a total of 141 cells.
+
+8.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+Removed 0 unused cells and 140 unused wires.
+<suppressed ~1 debug messages>
+
+8.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+
+8.14.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.14.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ca_cfar_2d..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+8.14.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ca_cfar_2d.
+Performed a total of 0 changes.
+
+8.14.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 269 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Removed a total of 0 cells.
+
+8.14.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+
+8.14.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+
+8.14.23. Finished fast OPT passes. (There is nothing left to do.)
+
+8.15. Executing WREDUCE pass (reducing word size of cells).
+Removed top 5 bits (of 9) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:62$ge$1393 ($ge).
+Removed top 4 bits (of 39) from mux cell ca_cfar_2d.$ca_cfar_2d.sv:62$ternary$1394 ($mux).
+Removed top 4 bits (of 39) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:63$add$1395 ($add).
+Removed top 4 bits (of 39) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:63$sub$1396 ($sub).
+Removed top 2 bits (of 37) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:64$add$1397 ($add).
+Removed top 2 bits (of 37) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:64$add$1397 ($add).
+Removed top 1 bits (of 37) from port Y of cell ca_cfar_2d.$ca_cfar_2d.sv:64$add$1397 ($add).
+Removed top 2 bits (of 37) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:65$add$1398 ($add).
+Removed top 2 bits (of 37) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:65$add$1398 ($add).
+Removed top 1 bits (of 37) from port Y of cell ca_cfar_2d.$ca_cfar_2d.sv:65$add$1398 ($add).
+Removed top 2 bits (of 38) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:66$add$1399 ($add).
+Removed top 2 bits (of 38) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:66$add$1399 ($add).
+Removed top 1 bits (of 38) from port Y of cell ca_cfar_2d.$ca_cfar_2d.sv:66$add$1399 ($add).
+Removed top 1 bits (of 38) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:66$add$1400 ($add).
+Removed top 3 bits (of 38) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:66$add$1400 ($add).
+Removed top 4 bits (of 63) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:166$gt$1515 ($gt).
+Removed top 4 bits (of 8) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:211$ge$1518 ($ge).
+Removed top 3 bits (of 42) from mux cell ca_cfar_2d.$ca_cfar_2d.sv:211$ternary$1519 ($mux).
+Removed top 3 bits (of 42) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:211$sub$1520 ($sub).
+Removed top 3 bits (of 42) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:211$sub$1520 ($sub).
+Removed top 2 bits (of 42) from port Y of cell ca_cfar_2d.$ca_cfar_2d.sv:211$sub$1520 ($sub).
+Removed top 2 bits (of 40) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:216$add$1521 ($add).
+Removed top 2 bits (of 40) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:216$add$1521 ($add).
+Removed top 1 bits (of 40) from port Y of cell ca_cfar_2d.$ca_cfar_2d.sv:216$add$1521 ($add).
+Removed top 2 bits (of 40) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:217$add$1522 ($add).
+Removed top 2 bits (of 40) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:217$add$1522 ($add).
+Removed top 1 bits (of 40) from port Y of cell ca_cfar_2d.$ca_cfar_2d.sv:217$add$1522 ($add).
+Removed top 5 bits (of 9) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:239$ge$1523 ($ge).
+Removed top 4 bits (of 8) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:239$ge$1525 ($ge).
+Removed top 1 bits (of 41) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:243$add$1527 ($add).
+Removed top 1 bits (of 41) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:243$add$1527 ($add).
+Removed top 3 bits (of 41) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:243$add$1528 ($add).
+Removed top 6 bits (of 9) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:244$sub$1529 ($sub).
+Removed top 5 bits (of 8) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:245$sub$1530 ($sub).
+Removed top 1 bits (of 42) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:254$sub$1531 ($sub).
+Removed top 1 bits (of 15) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:262$mul$1532 ($mul).
+Removed top 1 bits (of 33) from port Y of cell ca_cfar_2d.$ca_cfar_2d.sv:262$mul$1532 ($mul).
+Removed top 1 bits (of 15) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:263$mul$1533 ($mul).
+Removed top 1 bits (of 33) from port Y of cell ca_cfar_2d.$ca_cfar_2d.sv:263$mul$1533 ($mul).
+Removed top 1 bits (of 15) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:264$mul$1534 ($mul).
+Removed top 1 bits (of 21) from port Y of cell ca_cfar_2d.$ca_cfar_2d.sv:264$mul$1534 ($mul).
+Removed top 1 bits (of 45) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:265$add$1535 ($add).
+Removed top 2 bits (of 45) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:265$add$1535 ($add).
+Removed top 27 bits (of 63) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:273$add$1536 ($add).
+Removed top 9 bits (of 63) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:273$add$1536 ($add).
+Removed top 8 bits (of 63) from port Y of cell ca_cfar_2d.$ca_cfar_2d.sv:273$add$1536 ($add).
+Removed top 3 bits (of 63) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:274$add$1537 ($add).
+Removed top 2 bits (of 42) from FF cell ca_cfar_2d.$auto$ff.cc:337:slice$3095 ($dffe).
+Removed top 1 bits (of 40) from FF cell ca_cfar_2d.$auto$ff.cc:337:slice$3105 ($dffe).
+Removed top 1 bits (of 40) from FF cell ca_cfar_2d.$auto$ff.cc:337:slice$3110 ($dffe).
+Removed top 8 bits (of 63) from FF cell ca_cfar_2d.$auto$ff.cc:337:slice$3150 ($dffe).
+Removed top 1 bits (of 33) from FF cell ca_cfar_2d.$auto$ff.cc:337:slice$3332 ($dffe).
+Removed top 1 bits (of 33) from FF cell ca_cfar_2d.$auto$ff.cc:337:slice$3333 ($dffe).
+Removed top 1 bits (of 21) from FF cell ca_cfar_2d.$auto$ff.cc:337:slice$3334 ($dffe).
+Removed top 1 bits (of 40) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:243$add$1527 ($add).
+Removed top 1 bits (of 40) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:243$add$1527 ($add).
+Removed top 1 bits (of 41) from port Y of cell ca_cfar_2d.$ca_cfar_2d.sv:243$add$1527 ($add).
+Removed top 1 bits (of 36) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:273$add$1536 ($add).
+Removed top 1 bits (of 54) from port B of cell ca_cfar_2d.$ca_cfar_2d.sv:273$add$1536 ($add).
+Removed top 1 bits (of 55) from port Y of cell ca_cfar_2d.$ca_cfar_2d.sv:273$add$1536 ($add).
+Removed top 1 bits (of 60) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:274$add$1537 ($add).
+Removed top 8 bits (of 63) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:280$add$1538 ($add).
+Removed top 1 bits (of 55) from FF cell ca_cfar_2d.$auto$ff.cc:337:slice$3150 ($dffe).
+Removed top 1 bits (of 55) from port A of cell ca_cfar_2d.$ca_cfar_2d.sv:280$add$1538 ($add).
+Removed top 3 bits (of 42) from wire ca_cfar_2d.$ca_cfar_2d.sv:211$ternary$1519_Y.
+Removed top 1 bits (of 40) from wire ca_cfar_2d.$ca_cfar_2d.sv:216$add$1521_Y.
+Removed top 1 bits (of 40) from wire ca_cfar_2d.$ca_cfar_2d.sv:217$add$1522_Y.
+Removed top 1 bits (of 41) from wire ca_cfar_2d.$ca_cfar_2d.sv:243$add$1527_Y.
+Removed top 1 bits (of 36) from wire ca_cfar_2d.$ca_cfar_2d.sv:262$mul$1532_Y.
+Removed top 1 bits (of 36) from wire ca_cfar_2d.$ca_cfar_2d.sv:263$mul$1533_Y.
+Removed top 1 bits (of 24) from wire ca_cfar_2d.$ca_cfar_2d.sv:264$mul$1534_Y.
+Removed top 9 bits (of 63) from wire ca_cfar_2d.$ca_cfar_2d.sv:273$add$1536_Y.
+Removed top 1 bits (of 38) from wire ca_cfar_2d.$ca_cfar_2d.sv:66$add$1399_Y.
+Removed top 9 bits (of 63) from wire ca_cfar_2d.thresh_lo_s4b.
+Removed top 1 bits (of 24) from wire ca_cfar_2d.tp2_s4.
+Removed top 1 bits (of 36) from wire ca_cfar_2d.tp1_s4.
+Removed top 1 bits (of 36) from wire ca_cfar_2d.tp0_s4.
+Removed top 1 bits (of 40) from wire ca_cfar_2d.guard_pair1_w.
+Removed top 1 bits (of 40) from wire ca_cfar_2d.guard_pair0_w.
+Removed top 1 bits (of 37) from wire ca_cfar_2d.g_sum_b.
+Removed top 1 bits (of 37) from wire ca_cfar_2d.g_sum_a.
+Removed top 4 bits (of 39) from wire ca_cfar_2d.cs11_evict.
+
+8.16. Executing PEEPOPT pass (run peephole optimizers).
+
+8.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+Removed 0 unused cells and 18 unused wires.
+<suppressed ~1 debug messages>
+
+8.18. Executing SHARE pass (SAT-based resource sharing).
+
+8.19. Executing TECHMAP pass (map to technology primitives).
+
+8.19.1. Executing Verilog-2005 frontend: /share/cmp2lut.v
+Parsing Verilog input from `/share/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+8.19.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~159 debug messages>
+
+8.20. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+
+8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+
+8.22. Executing TECHMAP pass (map to technology primitives).
+
+8.22.1. Executing Verilog-2005 frontend: /share/mul2dsp.v
+Parsing Verilog input from `/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+8.22.2. Continuing TECHMAP pass.
+Using template $paramod$d8d9961b9f1b22d11baade952d636750ad279cd4\_80_mul for cells of type $mul.
+Using template $paramod$04d2fcf5125b8e91ae33525f414977358c8a5131\_80_mul for cells of type $mul.
+Using template $paramod$74bcd2edae33e1ee0891fd04fd3088aba7539f9e\_80_mul for cells of type $mul.
+No more expansions possible.
+<suppressed ~157 debug messages>
+
+8.23. Executing TECHMAP pass (map to technology primitives).
+
+8.23.1. Executing Verilog-2005 frontend: /share/lattice/dsp_map_18x18.v
+Parsing Verilog input from `/share/lattice/dsp_map_18x18.v' to AST representation.
+Generating RTLIL representation for module `$__MUL18X18'.
+Successfully finished Verilog frontend.
+
+8.23.2. Continuing TECHMAP pass.
+Using template $paramod$29a2b67a2b54420d5e2298caa46863d0f9b0653d$__MUL18X18 for cells of type $__MUL18X18.
+Using template $paramod$e2221a8e1c62487f5036e26a39a075aafac8168d$__MUL18X18 for cells of type $__MUL18X18.
+No more expansions possible.
+<suppressed ~40 debug messages>
+
+8.24. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module ca_cfar_2d:
+  creating $macc model for $ca_cfar_2d.sv:280$add$1538 ($add).
+  creating $macc model for $ca_cfar_2d.sv:274$add$1537 ($add).
+  creating $macc model for $ca_cfar_2d.sv:273$add$1536 ($add).
+  creating $macc model for $ca_cfar_2d.sv:265$add$1535 ($add).
+  creating $macc model for $ca_cfar_2d.sv:254$sub$1531 ($sub).
+  creating $macc model for $ca_cfar_2d.sv:245$sub$1530 ($sub).
+  creating $macc model for $ca_cfar_2d.sv:244$sub$1529 ($sub).
+  creating $macc model for $ca_cfar_2d.sv:243$add$1528 ($add).
+  creating $macc model for $ca_cfar_2d.sv:243$add$1527 ($add).
+  creating $macc model for $ca_cfar_2d.sv:217$add$1522 ($add).
+  creating $macc model for $ca_cfar_2d.sv:216$add$1521 ($add).
+  creating $macc model for $ca_cfar_2d.sv:211$sub$1520 ($sub).
+  creating $macc model for $ca_cfar_2d.sv:163$add$1514 ($add).
+  creating $macc model for $ca_cfar_2d.sv:66$add$1400 ($add).
+  creating $macc model for $ca_cfar_2d.sv:66$add$1399 ($add).
+  creating $macc model for $ca_cfar_2d.sv:65$add$1398 ($add).
+  creating $macc model for $ca_cfar_2d.sv:64$add$1397 ($add).
+  creating $macc model for $ca_cfar_2d.sv:63$sub$1396 ($sub).
+  creating $macc model for $ca_cfar_2d.sv:63$add$1395 ($add).
+  merging $macc model for $ca_cfar_2d.sv:63$add$1395 into $ca_cfar_2d.sv:63$sub$1396.
+  merging $macc model for $ca_cfar_2d.sv:64$add$1397 into $ca_cfar_2d.sv:66$add$1399.
+  merging $macc model for $ca_cfar_2d.sv:65$add$1398 into $ca_cfar_2d.sv:66$add$1399.
+  merging $macc model for $ca_cfar_2d.sv:66$add$1399 into $ca_cfar_2d.sv:66$add$1400.
+  creating $alu model for $macc $ca_cfar_2d.sv:163$add$1514.
+  creating $alu model for $macc $ca_cfar_2d.sv:211$sub$1520.
+  creating $alu model for $macc $ca_cfar_2d.sv:216$add$1521.
+  creating $alu model for $macc $ca_cfar_2d.sv:217$add$1522.
+  creating $alu model for $macc $ca_cfar_2d.sv:243$add$1527.
+  creating $alu model for $macc $ca_cfar_2d.sv:243$add$1528.
+  creating $alu model for $macc $ca_cfar_2d.sv:244$sub$1529.
+  creating $alu model for $macc $ca_cfar_2d.sv:245$sub$1530.
+  creating $alu model for $macc $ca_cfar_2d.sv:254$sub$1531.
+  creating $alu model for $macc $ca_cfar_2d.sv:265$add$1535.
+  creating $alu model for $macc $ca_cfar_2d.sv:273$add$1536.
+  creating $alu model for $macc $ca_cfar_2d.sv:274$add$1537.
+  creating $alu model for $macc $ca_cfar_2d.sv:280$add$1538.
+  creating $macc cell for $ca_cfar_2d.sv:66$add$1400: $auto$alumacc.cc:427:replace_macc$3360
+  creating $macc cell for $ca_cfar_2d.sv:63$sub$1396: $auto$alumacc.cc:427:replace_macc$3361
+  creating $alu model for $ca_cfar_2d.sv:299$gt$1547 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:290$gt$1544 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:239$ge$1525 ($ge): new $alu
+  creating $alu model for $ca_cfar_2d.sv:239$ge$1523 ($ge): new $alu
+  creating $alu model for $ca_cfar_2d.sv:211$ge$1518 ($ge): new $alu
+  creating $alu model for $ca_cfar_2d.sv:166$gt$1515 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:159$gt$1511 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:158$gt$1510 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:157$gt$1509 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:156$gt$1508 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:155$gt$1507 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:159$gt$1506 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:158$gt$1505 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:157$gt$1504 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:156$gt$1503 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:155$gt$1502 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:159$gt$1501 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:158$gt$1500 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:157$gt$1499 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:156$gt$1498 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:155$gt$1497 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:159$gt$1496 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:158$gt$1495 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:157$gt$1494 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:156$gt$1493 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:155$gt$1492 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:159$gt$1491 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:158$gt$1490 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:157$gt$1489 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:156$gt$1488 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:155$gt$1487 ($gt): new $alu
+  creating $alu model for $ca_cfar_2d.sv:62$ge$1393 ($ge): new $alu
+  creating $alu cell for $ca_cfar_2d.sv:62$ge$1393: $auto$alumacc.cc:578:replace_alu$3394
+  creating $alu cell for $ca_cfar_2d.sv:155$gt$1487: $auto$alumacc.cc:578:replace_alu$3407
+  creating $alu cell for $ca_cfar_2d.sv:156$gt$1488: $auto$alumacc.cc:578:replace_alu$3418
+  creating $alu cell for $ca_cfar_2d.sv:157$gt$1489: $auto$alumacc.cc:578:replace_alu$3429
+  creating $alu cell for $ca_cfar_2d.sv:158$gt$1490: $auto$alumacc.cc:578:replace_alu$3440
+  creating $alu cell for $ca_cfar_2d.sv:159$gt$1491: $auto$alumacc.cc:578:replace_alu$3451
+  creating $alu cell for $ca_cfar_2d.sv:155$gt$1492: $auto$alumacc.cc:578:replace_alu$3462
+  creating $alu cell for $ca_cfar_2d.sv:156$gt$1493: $auto$alumacc.cc:578:replace_alu$3473
+  creating $alu cell for $ca_cfar_2d.sv:157$gt$1494: $auto$alumacc.cc:578:replace_alu$3484
+  creating $alu cell for $ca_cfar_2d.sv:158$gt$1495: $auto$alumacc.cc:578:replace_alu$3495
+  creating $alu cell for $ca_cfar_2d.sv:159$gt$1496: $auto$alumacc.cc:578:replace_alu$3506
+  creating $alu cell for $ca_cfar_2d.sv:155$gt$1497: $auto$alumacc.cc:578:replace_alu$3517
+  creating $alu cell for $ca_cfar_2d.sv:156$gt$1498: $auto$alumacc.cc:578:replace_alu$3528
+  creating $alu cell for $ca_cfar_2d.sv:157$gt$1499: $auto$alumacc.cc:578:replace_alu$3539
+  creating $alu cell for $ca_cfar_2d.sv:158$gt$1500: $auto$alumacc.cc:578:replace_alu$3550
+  creating $alu cell for $ca_cfar_2d.sv:159$gt$1501: $auto$alumacc.cc:578:replace_alu$3561
+  creating $alu cell for $ca_cfar_2d.sv:155$gt$1502: $auto$alumacc.cc:578:replace_alu$3572
+  creating $alu cell for $ca_cfar_2d.sv:156$gt$1503: $auto$alumacc.cc:578:replace_alu$3583
+  creating $alu cell for $ca_cfar_2d.sv:157$gt$1504: $auto$alumacc.cc:578:replace_alu$3594
+  creating $alu cell for $ca_cfar_2d.sv:158$gt$1505: $auto$alumacc.cc:578:replace_alu$3605
+  creating $alu cell for $ca_cfar_2d.sv:159$gt$1506: $auto$alumacc.cc:578:replace_alu$3616
+  creating $alu cell for $ca_cfar_2d.sv:155$gt$1507: $auto$alumacc.cc:578:replace_alu$3627
+  creating $alu cell for $ca_cfar_2d.sv:156$gt$1508: $auto$alumacc.cc:578:replace_alu$3638
+  creating $alu cell for $ca_cfar_2d.sv:157$gt$1509: $auto$alumacc.cc:578:replace_alu$3649
+  creating $alu cell for $ca_cfar_2d.sv:158$gt$1510: $auto$alumacc.cc:578:replace_alu$3660
+  creating $alu cell for $ca_cfar_2d.sv:159$gt$1511: $auto$alumacc.cc:578:replace_alu$3671
+  creating $alu cell for $ca_cfar_2d.sv:166$gt$1515: $auto$alumacc.cc:578:replace_alu$3682
+  creating $alu cell for $ca_cfar_2d.sv:211$ge$1518: $auto$alumacc.cc:578:replace_alu$3693
+  creating $alu cell for $ca_cfar_2d.sv:239$ge$1523: $auto$alumacc.cc:578:replace_alu$3706
+  creating $alu cell for $ca_cfar_2d.sv:239$ge$1525: $auto$alumacc.cc:578:replace_alu$3719
+  creating $alu cell for $ca_cfar_2d.sv:290$gt$1544: $auto$alumacc.cc:578:replace_alu$3732
+  creating $alu cell for $ca_cfar_2d.sv:299$gt$1547: $auto$alumacc.cc:578:replace_alu$3743
+  creating $alu cell for $ca_cfar_2d.sv:280$add$1538: $auto$alumacc.cc:578:replace_alu$3754
+  creating $alu cell for $ca_cfar_2d.sv:274$add$1537: $auto$alumacc.cc:578:replace_alu$3757
+  creating $alu cell for $ca_cfar_2d.sv:273$add$1536: $auto$alumacc.cc:578:replace_alu$3760
+  creating $alu cell for $ca_cfar_2d.sv:265$add$1535: $auto$alumacc.cc:578:replace_alu$3763
+  creating $alu cell for $ca_cfar_2d.sv:254$sub$1531: $auto$alumacc.cc:578:replace_alu$3766
+  creating $alu cell for $ca_cfar_2d.sv:245$sub$1530: $auto$alumacc.cc:578:replace_alu$3769
+  creating $alu cell for $ca_cfar_2d.sv:244$sub$1529: $auto$alumacc.cc:578:replace_alu$3772
+  creating $alu cell for $ca_cfar_2d.sv:243$add$1528: $auto$alumacc.cc:578:replace_alu$3775
+  creating $alu cell for $ca_cfar_2d.sv:243$add$1527: $auto$alumacc.cc:578:replace_alu$3778
+  creating $alu cell for $ca_cfar_2d.sv:217$add$1522: $auto$alumacc.cc:578:replace_alu$3781
+  creating $alu cell for $ca_cfar_2d.sv:216$add$1521: $auto$alumacc.cc:578:replace_alu$3784
+  creating $alu cell for $ca_cfar_2d.sv:211$sub$1520: $auto$alumacc.cc:578:replace_alu$3787
+  creating $alu cell for $ca_cfar_2d.sv:163$add$1514: $auto$alumacc.cc:578:replace_alu$3790
+  created 45 $alu and 2 $macc cells.
+
+8.25. Executing OPT pass (performing simple optimizations).
+
+8.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+<suppressed ~1 debug messages>
+
+8.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 401 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Removed a total of 0 cells.
+
+8.25.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ca_cfar_2d..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+8.25.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ca_cfar_2d.
+Performed a total of 0 changes.
+
+8.25.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 401 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Removed a total of 0 cells.
+
+8.25.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.25.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+Removed 5 unused cells and 64 unused wires.
+<suppressed ~8 debug messages>
+
+8.25.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+
+8.25.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.25.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ca_cfar_2d..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+8.25.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ca_cfar_2d.
+Performed a total of 0 changes.
+
+8.25.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 396 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Removed a total of 0 cells.
+
+8.25.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.25.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+
+8.25.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+
+8.25.16. Finished fast OPT passes. (There is nothing left to do.)
+
+8.26. Executing MEMORY pass.
+
+8.26.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+8.26.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+8.26.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing ca_cfar_2d.cs11_ram write port 0.
+  Analyzing ca_cfar_2d.lb10 write port 0.
+  Analyzing ca_cfar_2d.lb9 write port 0.
+  Analyzing ca_cfar_2d.lb8 write port 0.
+  Analyzing ca_cfar_2d.lb7 write port 0.
+  Analyzing ca_cfar_2d.lb6 write port 0.
+  Analyzing ca_cfar_2d.lb5 write port 0.
+  Analyzing ca_cfar_2d.lb4 write port 0.
+  Analyzing ca_cfar_2d.lb3 write port 0.
+  Analyzing ca_cfar_2d.lb2 write port 0.
+  Analyzing ca_cfar_2d.lb1 write port 0.
+  Analyzing ca_cfar_2d.lb0 write port 0.
+
+8.26.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.26.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\cs11_ram'[0] in module `\ca_cfar_2d':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\lb10'[0] in module `\ca_cfar_2d':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\lb9'[0] in module `\ca_cfar_2d':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\lb8'[0] in module `\ca_cfar_2d':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\lb7'[0] in module `\ca_cfar_2d':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\lb6'[0] in module `\ca_cfar_2d':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\lb5'[0] in module `\ca_cfar_2d':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\lb4'[0] in module `\ca_cfar_2d':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\lb3'[0] in module `\ca_cfar_2d':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\lb2'[0] in module `\ca_cfar_2d':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\lb1'[0] in module `\ca_cfar_2d':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\lb0'[0] in module `\ca_cfar_2d':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+
+8.26.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+Removed 12 unused cells and 436 unused wires.
+<suppressed ~13 debug messages>
+
+8.26.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+8.26.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.26.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+
+8.26.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.27. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+
+8.28. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+mapping memory ca_cfar_2d.cs11_ram via $__PDPW16KD_
+mapping memory ca_cfar_2d.lb10 via $__PDPW16KD_
+mapping memory ca_cfar_2d.lb9 via $__PDPW16KD_
+mapping memory ca_cfar_2d.lb8 via $__PDPW16KD_
+mapping memory ca_cfar_2d.lb7 via $__PDPW16KD_
+mapping memory ca_cfar_2d.lb6 via $__PDPW16KD_
+mapping memory ca_cfar_2d.lb5 via $__PDPW16KD_
+mapping memory ca_cfar_2d.lb4 via $__PDPW16KD_
+mapping memory ca_cfar_2d.lb3 via $__PDPW16KD_
+mapping memory ca_cfar_2d.lb2 via $__PDPW16KD_
+mapping memory ca_cfar_2d.lb1 via $__PDPW16KD_
+mapping memory ca_cfar_2d.lb0 via $__PDPW16KD_
+<suppressed ~5748 debug messages>
+
+8.29. Executing TECHMAP pass (map to technology primitives).
+
+8.29.1. Executing Verilog-2005 frontend: /share/lattice/lutrams_map_trellis.v
+Parsing Verilog input from `/share/lattice/lutrams_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$__TRELLIS_DPR16X4_'.
+Successfully finished Verilog frontend.
+
+8.29.2. Executing Verilog-2005 frontend: /share/lattice/brams_map_16kd.v
+Parsing Verilog input from `/share/lattice/brams_map_16kd.v' to AST representation.
+Generating RTLIL representation for module `$__DP16KD_'.
+Generating RTLIL representation for module `$__PDPW16KD_'.
+Successfully finished Verilog frontend.
+
+8.29.3. Continuing TECHMAP pass.
+Using template $paramod$02d10cc8049219b734b94ed56325542341e7b150$__PDPW16KD_ for cells of type $__PDPW16KD_.
+No more expansions possible.
+<suppressed ~39 debug messages>
+
+8.30. Executing OPT pass (performing simple optimizations).
+
+8.30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+<suppressed ~24 debug messages>
+
+8.30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 452 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Computing hashes of 430 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Computing hashes of 419 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Computing hashes of 408 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Computing hashes of 397 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+<suppressed ~165 debug messages>
+Removed a total of 55 cells.
+
+8.30.3. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3149 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3150 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$3150 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$3150 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$3151 ($dffe) from module ca_cfar_2d.
+
+8.30.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+Removed 0 unused cells and 246 unused wires.
+<suppressed ~1 debug messages>
+
+8.30.5. Rerunning OPT passes. (Removed registers in this run.)
+
+8.30.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+<suppressed ~1 debug messages>
+
+8.30.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 397 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Removed a total of 0 cells.
+
+8.30.8. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$4514 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3152 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$3152 ($dffe) from module ca_cfar_2d.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$3152 ($dffe) from module ca_cfar_2d.
+
+8.30.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+
+8.30.10. Rerunning OPT passes. (Removed registers in this run.)
+
+8.30.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+<suppressed ~6 debug messages>
+
+8.30.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 397 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Removed a total of 0 cells.
+
+8.30.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.30.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+8.30.15. Finished fast OPT passes.
+
+8.31. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+8.32. Executing OPT pass (performing simple optimizations).
+
+8.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+
+8.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 397 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Removed a total of 0 cells.
+
+8.32.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ca_cfar_2d..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+8.32.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ca_cfar_2d.
+Performed a total of 0 changes.
+
+8.32.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 397 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Removed a total of 0 cells.
+
+8.32.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.32.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+
+8.32.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+
+8.32.9. Finished fast OPT passes. (There is nothing left to do.)
+
+8.33. Executing TECHMAP pass (map to technology primitives).
+
+8.33.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+8.33.2. Executing Verilog-2005 frontend: /share/lattice/arith_map_ccu2c.v
+Parsing Verilog input from `/share/lattice/arith_map_ccu2c.v' to AST representation.
+Generating RTLIL representation for module `\_80_ccu2c_alu'.
+Successfully finished Verilog frontend.
+
+8.33.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $sdffce.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \g0_s2 (35 bits, unsigned)
+  add \g1_s2 (35 bits, unsigned)
+  add \g2_s2 (35 bits, unsigned)
+  add \g3_s2 (35 bits, unsigned)
+  add \g4_s2 (35 bits, unsigned)
+  add \cs11_base (39 bits, unsigned)
+  add \din_s1 (35 bits, unsigned)
+  sub \cs11_evict (35 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+Using template $paramod$8f00ca5ffae7aacb4fd127c662dabcdb3ad72531\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$46bb7404051772a584cf91a8bfdc4832ffc1d8ba\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$12cf59d475946f00df6c83b6f768ffa986aed024\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$50421b562f8eb1318d93ca56f0d931d9bef85d75\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$4504179771182265d0fe43701f70377fc04ca361\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$df9553132937e7736c5a38f2f1f29abeed1637af\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$dc25f53d5a0c2c72a3fc48c57593f5a43f8722b4\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$23bf7b4da73a6b21d7966067020c5e6907dc9377\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$be85cc51613695328399f627efcf19ff5451479e\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$4119822c346f394eb5ebabe0320abf182cf5c016\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$af4b93b8f4072e9c5d0964153a10bb7ccf613bda\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$9aa1dd3e3f148818dd239a30b44938d8d4bd6da1\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$93d3f3bf63737d8891f9e5edb7865442c9a51c58\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$5e70145c6dec318166f13396cbe59d11dc5b8522\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$18f39ac1a520ef7962733dd2be5c8131376f0b74\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$7ad0a2715cbe7438acc372ec84186a7c022b6ee1\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100011 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100100 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100101 for cells of type $fa.
+Using template $paramod$c7f685413b22256ea2bbbfc71a16a94e0ecdf3fb\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100111 for cells of type $fa.
+Using template $paramod$9c7d13c1edbd4d27a85edb6208279a64037aa7b0\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~4322 debug messages>
+
+8.34. Executing OPT pass (performing simple optimizations).
+
+8.34.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+<suppressed ~2289 debug messages>
+
+8.34.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 13557 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Computing hashes of 12705 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+<suppressed ~2556 debug messages>
+Removed a total of 852 cells.
+
+8.34.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.34.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+Removed 3749 unused cells and 4187 unused wires.
+<suppressed ~3750 debug messages>
+
+8.34.5. Finished fast OPT passes.
+
+8.35. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+
+8.36. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+8.37. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 8957 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Removed a total of 0 cells.
+
+8.38. Executing TECHMAP pass (map to technology primitives).
+
+8.38.1. Executing Verilog-2005 frontend: /share/lattice/cells_map_trellis.v
+Parsing Verilog input from `/share/lattice/cells_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NN_'.
+Generating RTLIL representation for module `$_DFFE_PN_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP0N_'.
+Generating RTLIL representation for module `$_DFFE_NP1N_'.
+Generating RTLIL representation for module `$_DFFE_PP0N_'.
+Generating RTLIL representation for module `$_DFFE_PP1N_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0N_'.
+Generating RTLIL representation for module `$_SDFFE_NP1N_'.
+Generating RTLIL representation for module `$_SDFFE_PP0N_'.
+Generating RTLIL representation for module `$_SDFFE_PP1N_'.
+Generating RTLIL representation for module `$_ALDFF_NP_'.
+Generating RTLIL representation for module `$_ALDFF_PP_'.
+Generating RTLIL representation for module `$_ALDFFE_NPN_'.
+Generating RTLIL representation for module `$_ALDFFE_NPP_'.
+Generating RTLIL representation for module `$_ALDFFE_PPN_'.
+Generating RTLIL representation for module `$_ALDFFE_PPP_'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Successfully finished Verilog frontend.
+
+8.38.2. Continuing TECHMAP pass.
+Using template $paramod$_DFFE_PN_\_TECHMAP_WIREINIT_Q_=1'x for cells of type $_DFFE_PN_.
+Using template $paramod$_DFFE_PP_\_TECHMAP_WIREINIT_Q_=1'x for cells of type $_DFFE_PP_.
+Using template $_SDFF_PP0_ for cells of type $_SDFF_PP0_.
+Using template $_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
+Using template $paramod$_DFF_P_\_TECHMAP_WIREINIT_Q_=1'x for cells of type $_DFF_P_.
+No more expansions possible.
+<suppressed ~4452 debug messages>
+
+8.39. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+
+8.40. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+8.41. Executing LATTICE_GSR pass (implement FF init values).
+Handling GSR in ca_cfar_2d.
+
+8.42. Executing ATTRMVCP pass (move or copy attributes).
+
+8.43. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+Removed 0 unused cells and 21486 unused wires.
+<suppressed ~1 debug messages>
+
+8.44. Executing CHECK pass (checking for obvious problems).
+Checking module ca_cfar_2d...
+Found and reported 0 problems.
+
+8.45. Executing TECHMAP pass (map to technology primitives).
+
+8.45.1. Executing Verilog-2005 frontend: /share/lattice/latches_map.v
+Parsing Verilog input from `/share/lattice/latches_map.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Successfully finished Verilog frontend.
+
+8.45.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+8.46. Executing ABC9 pass.
+
+8.46.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+8.46.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+8.46.3. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module ca_cfar_2d.
+Found 0 SCCs.
+
+8.46.4. Executing ABC9_OPS pass (helper functions for ABC9).
+
+8.46.5. Executing TECHMAP pass (map to technology primitives).
+
+8.46.5.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+8.46.5.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~166 debug messages>
+
+8.46.6. Executing OPT pass (performing simple optimizations).
+
+8.46.6.1. Executing OPT_EXPR pass (perform const folding).
+
+8.46.6.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+8.46.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+8.46.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+8.46.6.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+8.46.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.46.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+8.46.6.8. Executing OPT_EXPR pass (perform const folding).
+
+8.46.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+8.46.7. Executing TECHMAP pass (map to technology primitives).
+
+8.46.7.1. Executing Verilog-2005 frontend: /share/abc9_map.v
+Parsing Verilog input from `/share/abc9_map.v' to AST representation.
+Lexer warning: The SystemVerilog keyword `bit' (at /share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
+Successfully finished Verilog frontend.
+
+8.46.7.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+8.46.8. Executing Verilog-2005 frontend: /share/abc9_model.v
+Parsing Verilog input from `/share/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+8.46.9. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+8.46.10. Executing ABC9_OPS pass (helper functions for ABC9).
+
+8.46.11. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+8.46.12. Executing TECHMAP pass (map to technology primitives).
+
+8.46.12.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+8.46.12.2. Continuing TECHMAP pass.
+Using template $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C for cells of type $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\LUT2\INIT=4'1010 for cells of type LUT2.
+Using template $paramod\LUT4\INIT=16'1001011010101010 for cells of type LUT4.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~204 debug messages>
+
+8.46.13. Executing OPT pass (performing simple optimizations).
+
+8.46.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+<suppressed ~18 debug messages>
+
+8.46.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 59 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Computing hashes of 57 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+8.46.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ca_cfar_2d..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.46.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ca_cfar_2d.
+Performed a total of 0 changes.
+
+8.46.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 57 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Removed a total of 0 cells.
+
+8.46.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.46.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+Removed 0 unused cells and 55 unused wires.
+<suppressed ~1 debug messages>
+
+8.46.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+
+8.46.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.46.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ca_cfar_2d..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.46.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ca_cfar_2d.
+Performed a total of 0 changes.
+
+8.46.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ca_cfar_2d'.
+Computing hashes of 57 cells of `\ca_cfar_2d'.
+Finding duplicate cells in `\ca_cfar_2d'.
+Removed a total of 0 cells.
+
+8.46.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.46.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ca_cfar_2d..
+
+8.46.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ca_cfar_2d.
+
+8.46.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+8.46.14. Executing AIGMAP pass (map logic to AIG).
+Module ca_cfar_2d: replaced 2175 cells with 14394 new cells, skipped 6782 cells.
+  replaced 3 cell types:
+     632 $_MUX_
+     277 $_OR_
+    1266 $_XOR_
+  not replaced 6 cell types:
+    1348 $_AND_
+     296 $_NOT_
+    4354 TRELLIS_FF
+      13 DP16KD
+       3 MULT18X18D
+     768 $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C
+
+8.46.14.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+8.46.14.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+8.46.14.3. Executing XAIGER2 backend.
+<suppressed ~5320 debug messages>
+Extracted 14299 AND gates and 0 wires from module `ca_cfar_2d' to a netlist network with 7290 inputs and 20921 outputs.
+
+8.46.14.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+8.46.14.5. Executing ABC9.
+Running ABC command: "/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1

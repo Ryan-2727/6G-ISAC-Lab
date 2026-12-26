@@ -1,0 +1,2546 @@
+
+-- Running command `read_verilog -sv mul36x28_pipe.sv fft_vector.sv path_registration.sv history_ema_gate.sv gain_scorer.sv ca_cfar_2d.sv asym_f99_top.sv; synth_ecp5 -top path_registration -json work/rtl/path_registration_final.json; stat' --
+
+1. Executing Verilog-2005 frontend: mul36x28_pipe.sv
+Parsing SystemVerilog input from `mul36x28_pipe.sv' to AST representation.
+Generating RTLIL representation for module `\mul36x28_pipe'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: fft_vector.sv
+Parsing SystemVerilog input from `fft_vector.sv' to AST representation.
+Generating RTLIL representation for module `\fft_vector'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: path_registration.sv
+Parsing SystemVerilog input from `path_registration.sv' to AST representation.
+Generating RTLIL representation for module `\path_registration'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: history_ema_gate.sv
+Parsing SystemVerilog input from `history_ema_gate.sv' to AST representation.
+Generating RTLIL representation for module `\history_ema_gate'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: gain_scorer.sv
+Parsing SystemVerilog input from `gain_scorer.sv' to AST representation.
+Generating RTLIL representation for module `\gain_scorer'.
+Warning: Replacing memory \e_buf with list of registers. See gain_scorer.sv:93
+Warning: Replacing memory \k_buf with list of registers. See gain_scorer.sv:92
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: ca_cfar_2d.sv
+Parsing SystemVerilog input from `ca_cfar_2d.sv' to AST representation.
+Generating RTLIL representation for module `\ca_cfar_2d'.
+Warning: Replacing memory \win_g4 with list of registers. See ca_cfar_2d.sv:228
+Warning: Replacing memory \win_g3 with list of registers. See ca_cfar_2d.sv:227
+Warning: Replacing memory \win_g2 with list of registers. See ca_cfar_2d.sv:226
+Warning: Replacing memory \win_g1 with list of registers. See ca_cfar_2d.sv:225
+Warning: Replacing memory \win_g0 with list of registers. See ca_cfar_2d.sv:224
+Warning: Replacing memory \cs5_sr with list of registers. See ca_cfar_2d.sv:223
+Warning: Replacing memory \cs11_sr with list of registers. See ca_cfar_2d.sv:219
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: asym_f99_top.sv
+Parsing SystemVerilog input from `asym_f99_top.sv' to AST representation.
+Generating RTLIL representation for module `\asym_f99_top'.
+Successfully finished Verilog frontend.
+
+8. Executing SYNTH_LATTICE pass.
+
+8.1. Executing Verilog-2005 frontend: /share/lattice/cells_sim_ecp5.v
+Parsing Verilog input from `/share/lattice/cells_sim_ecp5.v' to AST representation.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\$__ABC9_LUT5'.
+Generating RTLIL representation for module `\$__ABC9_LUT6'.
+Generating RTLIL representation for module `\$__ABC9_LUT7'.
+Generating RTLIL representation for module `\L6MUX21'.
+Generating RTLIL representation for module `\TRELLIS_RAM16X2'.
+Generating RTLIL representation for module `\PFUMX'.
+Generating RTLIL representation for module `\TRELLIS_DPR16X4'.
+Generating RTLIL representation for module `\DPR16X4C'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\TRELLIS_FF'.
+Generating RTLIL representation for module `\TRELLIS_IO'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\TRELLIS_COMB'.
+Generating RTLIL representation for module `\VLO'.
+Generating RTLIL representation for module `\VHI'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Generating RTLIL representation for module `\CCU2C'.
+Generating RTLIL representation for module `\DP16KD'.
+Successfully finished Verilog frontend.
+
+8.2. Executing Verilog-2005 frontend: /share/lattice/cells_bb_ecp5.v
+Parsing Verilog input from `/share/lattice/cells_bb_ecp5.v' to AST representation.
+Generating RTLIL representation for module `\GSR'.
+Generating RTLIL representation for module `\PUR'.
+Generating RTLIL representation for module `\SGSR'.
+Generating RTLIL representation for module `\PDPW16KD'.
+Generating RTLIL representation for module `\MULT18X18D'.
+Generating RTLIL representation for module `\ALU54B'.
+Generating RTLIL representation for module `\CLKDIVF'.
+Generating RTLIL representation for module `\PCSCLKDIV'.
+Generating RTLIL representation for module `\DCSC'.
+Generating RTLIL representation for module `\DCCA'.
+Generating RTLIL representation for module `\ECLKSYNCB'.
+Generating RTLIL representation for module `\ECLKBRIDGECS'.
+Generating RTLIL representation for module `\DELAYF'.
+Generating RTLIL representation for module `\DELAYG'.
+Generating RTLIL representation for module `\USRMCLK'.
+Generating RTLIL representation for module `\DQSBUFM'.
+Generating RTLIL representation for module `\DDRDLLA'.
+Generating RTLIL representation for module `\DLLDELD'.
+Generating RTLIL representation for module `\IDDRX1F'.
+Generating RTLIL representation for module `\IDDRX2F'.
+Generating RTLIL representation for module `\IDDR71B'.
+Generating RTLIL representation for module `\IDDRX2DQA'.
+Generating RTLIL representation for module `\ODDRX1F'.
+Generating RTLIL representation for module `\ODDRX2F'.
+Generating RTLIL representation for module `\ODDR71B'.
+Generating RTLIL representation for module `\OSHX2A'.
+Generating RTLIL representation for module `\TSHX2DQA'.
+Generating RTLIL representation for module `\TSHX2DQSA'.
+Generating RTLIL representation for module `\ODDRX2DQA'.
+Generating RTLIL representation for module `\ODDRX2DQSB'.
+Generating RTLIL representation for module `\EHXPLLL'.
+Generating RTLIL representation for module `\DTR'.
+Generating RTLIL representation for module `\OSCG'.
+Generating RTLIL representation for module `\EXTREFB'.
+Generating RTLIL representation for module `\JTAGG'.
+Generating RTLIL representation for module `\DCUA'.
+Successfully finished Verilog frontend.
+
+8.3. Executing HIERARCHY pass (managing design hierarchy).
+
+8.3.1. Analyzing design hierarchy..
+Top module:  \path_registration
+
+8.3.2. Analyzing design hierarchy..
+Top module:  \path_registration
+Removing unused module `\asym_f99_top'.
+Removing unused module `\ca_cfar_2d'.
+Removing unused module `\gain_scorer'.
+Removing unused module `\history_ema_gate'.
+Removing unused module `\fft_vector'.
+Removing unused module `\mul36x28_pipe'.
+Removed 6 unused modules.
+
+8.4. Executing PROC pass (convert processes to netlists).
+
+8.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `path_registration.$path_registration.sv:40$proc$703'.
+Cleaned up 0 empty switches.
+
+8.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 33 switch rules as full_case in process $path_registration.sv:169$proc$460 in module path_registration.
+Removed a total of 0 dead cases.
+
+8.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 36 assignments to connections.
+
+8.4.4. Executing PROC_INIT pass (extract init attributes).
+
+8.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~34 debug messages>
+
+8.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\path_registration.$path_registration.sv:169$proc$460'.
+     1/163: $4$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$693
+     2/163: $4$memwr$\prev_h$path_registration.sv:143$412_DATA[6:0]$692
+     3/163: $4$memwr$\prev_h$path_registration.sv:143$412_ADDR[1:0]$691
+     4/163: $4$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$683
+     5/163: $4$memwr$\prev_h$path_registration.sv:143$411_DATA[6:0]$682
+     6/163: $4$memwr$\prev_h$path_registration.sv:143$411_ADDR[1:0]$681
+     7/163: $3$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$676
+     8/163: $3$memwr$\prev_h$path_registration.sv:143$411_DATA[6:0]$675
+     9/163: $3$memwr$\prev_h$path_registration.sv:143$411_ADDR[1:0]$674
+    10/163: $3\advance_candidate$func$path_registration.sv:360$402.winner_k[6:0]$672
+    11/163: $3$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$679
+    12/163: $3$memwr$\prev_h$path_registration.sv:143$412_DATA[6:0]$678
+    13/163: $3$memwr$\prev_h$path_registration.sv:143$412_ADDR[1:0]$677
+    14/163: $3\advance_candidate$func$path_registration.sv:362$403.winner_k[6:0]$673
+    15/163: $3\get_limb48$func$path_registration.sv:313$401.$result[15:0]$658
+    16/163: $3\get_limb96$func$path_registration.sv:313$400.$result[15:0]$657
+    17/163: $3\get_limb48$func$path_registration.sv:289$399.$result[15:0]$649
+    18/163: $3\get_limb48$func$path_registration.sv:289$398.$result[15:0]$648
+    19/163: $6$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$641
+    20/163: $6$memwr$\prev_h$path_registration.sv:143$410_DATA[6:0]$640
+    21/163: $6$memwr$\prev_h$path_registration.sv:143$410_ADDR[1:0]$639
+    22/163: $5$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$637
+    23/163: $5$memwr$\prev_h$path_registration.sv:143$410_DATA[6:0]$636
+    24/163: $5$memwr$\prev_h$path_registration.sv:143$410_ADDR[1:0]$635
+    25/163: $5\advance_candidate$func$path_registration.sv:276$397.winner_k[6:0]$634
+    26/163: $5$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$625
+    27/163: $5$memwr$\prev_h$path_registration.sv:143$409_DATA[6:0]$624
+    28/163: $5$memwr$\prev_h$path_registration.sv:143$409_ADDR[1:0]$623
+    29/163: $4$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$618
+    30/163: $4$memwr$\prev_h$path_registration.sv:143$409_DATA[6:0]$617
+    31/163: $4$memwr$\prev_h$path_registration.sv:143$409_ADDR[1:0]$616
+    32/163: $4\advance_candidate$func$path_registration.sv:274$396.winner_k[6:0]$614
+    33/163: $4$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$621
+    34/163: $4$memwr$\prev_h$path_registration.sv:143$410_DATA[6:0]$620
+    35/163: $4$memwr$\prev_h$path_registration.sv:143$410_ADDR[1:0]$619
+    36/163: $4\advance_candidate$func$path_registration.sv:276$397.winner_k[6:0]$615
+    37/163: $4$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$605
+    38/163: $4$memwr$\prev_h$path_registration.sv:143$408_ADDR[1:0]$604
+    39/163: $3$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$596
+    40/163: $3$memwr$\prev_h$path_registration.sv:143$408_ADDR[1:0]$595
+    41/163: $3$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$602
+    42/163: $3$memwr$\prev_h$path_registration.sv:143$410_DATA[6:0]$601
+    43/163: $3$memwr$\prev_h$path_registration.sv:143$410_ADDR[1:0]$600
+    44/163: $3$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$599
+    45/163: $3$memwr$\prev_h$path_registration.sv:143$409_DATA[6:0]$598
+    46/163: $3$memwr$\prev_h$path_registration.sv:143$409_ADDR[1:0]$597
+    47/163: $3\advance_candidate$func$path_registration.sv:276$397.winner_k[6:0]$594
+    48/163: $3\advance_candidate$func$path_registration.sv:274$396.winner_k[6:0]$593
+    49/163: $2$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$566
+    50/163: $2$memwr$\prev_h$path_registration.sv:143$412_DATA[6:0]$565
+    51/163: $2$memwr$\prev_h$path_registration.sv:143$412_ADDR[1:0]$564
+    52/163: $2$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$563
+    53/163: $2$memwr$\prev_h$path_registration.sv:143$411_DATA[6:0]$562
+    54/163: $2$memwr$\prev_h$path_registration.sv:143$411_ADDR[1:0]$561
+    55/163: $2$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$560
+    56/163: $2$memwr$\prev_h$path_registration.sv:143$410_DATA[6:0]$559
+    57/163: $2$memwr$\prev_h$path_registration.sv:143$410_ADDR[1:0]$558
+    58/163: $2$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$557
+    59/163: $2$memwr$\prev_h$path_registration.sv:143$409_DATA[6:0]$556
+    60/163: $2$memwr$\prev_h$path_registration.sv:143$409_ADDR[1:0]$555
+    61/163: $2$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$554
+    62/163: $2$memwr$\prev_h$path_registration.sv:143$408_ADDR[1:0]$553
+    63/163: $2$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$552
+    64/163: $2$memwr$\min_prof$path_registration.sv:212$407_DATA[19:0]$551
+    65/163: $2$memwr$\min_prof$path_registration.sv:212$407_ADDR[3:0]$550
+    66/163: $2\advance_candidate$func$path_registration.sv:362$403.winner_k[6:0]$549
+    67/163: $2\advance_candidate$func$path_registration.sv:360$402.winner_k[6:0]$548
+    68/163: $2\get_limb48$func$path_registration.sv:313$401.idx[1:0]$547
+    69/163: $2\get_limb48$func$path_registration.sv:313$401.v[47:0]$546
+    70/163: $2\get_limb48$func$path_registration.sv:313$401.$result[15:0]$545
+    71/163: $2\get_limb96$func$path_registration.sv:313$400.idx[2:0]$544
+    72/163: $2\get_limb96$func$path_registration.sv:313$400.v[95:0]$543
+    73/163: $2\get_limb96$func$path_registration.sv:313$400.$result[15:0]$542
+    74/163: $2\get_limb48$func$path_registration.sv:289$399.idx[1:0]$541
+    75/163: $2\get_limb48$func$path_registration.sv:289$399.v[47:0]$540
+    76/163: $2\get_limb48$func$path_registration.sv:289$399.$result[15:0]$539
+    77/163: $2\get_limb48$func$path_registration.sv:289$398.idx[1:0]$538
+    78/163: $2\get_limb48$func$path_registration.sv:289$398.v[47:0]$537
+    79/163: $2\get_limb48$func$path_registration.sv:289$398.$result[15:0]$536
+    80/163: $2\advance_candidate$func$path_registration.sv:276$397.winner_k[6:0]$535
+    81/163: $2\advance_candidate$func$path_registration.sv:274$396.winner_k[6:0]$534
+    82/163: $1$memwr$\prev_h$path_registration.sv:175$406_EN[6:0]$516
+    83/163: $1$memwr$\prev_h$path_registration.sv:175$405_EN[6:0]$515
+    84/163: $1$memwr$\prev_h$path_registration.sv:175$404_EN[6:0]$514
+    85/163: $0\done[0:0]
+    86/163: $1$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$533
+    87/163: $1$memwr$\prev_h$path_registration.sv:143$412_DATA[6:0]$532
+    88/163: $1$memwr$\prev_h$path_registration.sv:143$412_ADDR[1:0]$531
+    89/163: $1$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$530
+    90/163: $1$memwr$\prev_h$path_registration.sv:143$411_DATA[6:0]$529
+    91/163: $1$memwr$\prev_h$path_registration.sv:143$411_ADDR[1:0]$528
+    92/163: $1$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$527
+    93/163: $1$memwr$\prev_h$path_registration.sv:143$410_DATA[6:0]$526
+    94/163: $1$memwr$\prev_h$path_registration.sv:143$410_ADDR[1:0]$525
+    95/163: $1$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$524
+    96/163: $1$memwr$\prev_h$path_registration.sv:143$409_DATA[6:0]$523
+    97/163: $1$memwr$\prev_h$path_registration.sv:143$409_ADDR[1:0]$522
+    98/163: $1$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$521
+    99/163: $1$memwr$\prev_h$path_registration.sv:143$408_ADDR[1:0]$520
+   100/163: $1$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$519
+   101/163: $1$memwr$\min_prof$path_registration.sv:212$407_DATA[19:0]$518
+   102/163: $1$memwr$\min_prof$path_registration.sv:212$407_ADDR[3:0]$517
+   103/163: $1\advance_candidate$func$path_registration.sv:362$403.winner_k[6:0]$513
+   104/163: $1\advance_candidate$func$path_registration.sv:360$402.winner_k[6:0]$512
+   105/163: $1\get_limb48$func$path_registration.sv:313$401.idx[1:0]$511
+   106/163: $1\get_limb48$func$path_registration.sv:313$401.v[47:0]$510
+   107/163: $1\get_limb48$func$path_registration.sv:313$401.$result[15:0]$509
+   108/163: $1\get_limb96$func$path_registration.sv:313$400.idx[2:0]$508
+   109/163: $1\get_limb96$func$path_registration.sv:313$400.v[95:0]$507
+   110/163: $1\get_limb96$func$path_registration.sv:313$400.$result[15:0]$506
+   111/163: $1\get_limb48$func$path_registration.sv:289$399.idx[1:0]$505
+   112/163: $1\get_limb48$func$path_registration.sv:289$399.v[47:0]$504
+   113/163: $1\get_limb48$func$path_registration.sv:289$399.$result[15:0]$503
+   114/163: $1\get_limb48$func$path_registration.sv:289$398.idx[1:0]$502
+   115/163: $1\get_limb48$func$path_registration.sv:289$398.v[47:0]$501
+   116/163: $1\get_limb48$func$path_registration.sv:289$398.$result[15:0]$500
+   117/163: $1\advance_candidate$func$path_registration.sv:276$397.winner_k[6:0]$499
+   118/163: $1\advance_candidate$func$path_registration.sv:274$396.winner_k[6:0]$498
+   119/163: $0\a_lo_eq[0:0]
+   120/163: $0\a_lo_gt[0:0]
+   121/163: $0\a_md_eq[0:0]
+   122/163: $0\a_md_gt[0:0]
+   123/163: $0\a_hi_eq[0:0]
+   124/163: $0\a_hi_gt[0:0]
+   125/163: $0\limb_shift[3:0]
+   126/163: $0\limb_p[31:0]
+   127/163: $0\limb_b[1:0]
+   128/163: $0\limb_a[2:0]
+   129/163: $0\prod_a[143:0]
+   130/163: $0\prod_acc[143:0]
+   131/163: $0\sq_acc[95:0]
+   132/163: $0\op_n[47:0]
+   133/163: $0\op_d[47:0]
+   134/163: $0\cmp_phase[0:0]
+   135/163: $0\best_n[47:0]
+   136/163: $0\n_acc[47:0]
+   137/163: $0\best_d[45:0]
+   138/163: $0\d_acc[45:0]
+   139/163: $0\norm_hh[9:0]
+   140/163: $0\dot_hh[9:0]
+   141/163: $0\norm_hl[23:0]
+   142/163: $0\dot_lh[23:0]
+   143/163: $0\dot_hl[23:0]
+   144/163: $0\norm_ll[35:0]
+   145/163: $0\dot_ll[35:0]
+   146/163: $0\mp_d[19:0]
+   147/163: $0\cx_r[21:0]
+   148/163: $0\mp_r[19:0]
+   149/163: $0\t2_r[19:0]
+   150/163: $0\t1_r[19:0]
+   151/163: $0\t0_r[19:0]
+   152/163: $0\row_x[3:0]
+   153/163: $0\best_k[6:0]
+   154/163: $0\cand_k[6:0]
+   155/163: $0\path_idx[1:0]
+   156/163: $0\pass_idx[0:0]
+   157/163: $0\p_even_r[19:0]
+   158/163: $0\h2[6:0]
+   159/163: $0\h1[6:0]
+   160/163: $0\h0[6:0]
+   161/163: $0\busy[0:0]
+   162/163: $0\prof_addr[4:0]
+   163/163: $0\state[4:0]
+
+8.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+8.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\path_registration.\done' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4207' with positive edge clock.
+Creating register for signal `\path_registration.\state' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4208' with positive edge clock.
+Creating register for signal `\path_registration.\prof_addr' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4209' with positive edge clock.
+Creating register for signal `\path_registration.\busy' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4210' with positive edge clock.
+Creating register for signal `\path_registration.\h0' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4211' with positive edge clock.
+Creating register for signal `\path_registration.\h1' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4212' with positive edge clock.
+Creating register for signal `\path_registration.\h2' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4213' with positive edge clock.
+Creating register for signal `\path_registration.\p_even_r' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4214' with positive edge clock.
+Creating register for signal `\path_registration.\pass_idx' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4215' with positive edge clock.
+Creating register for signal `\path_registration.\path_idx' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4216' with positive edge clock.
+Creating register for signal `\path_registration.\cand_k' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4217' with positive edge clock.
+Creating register for signal `\path_registration.\best_k' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4218' with positive edge clock.
+Creating register for signal `\path_registration.\row_x' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4219' with positive edge clock.
+Creating register for signal `\path_registration.\t0_r' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4220' with positive edge clock.
+Creating register for signal `\path_registration.\t1_r' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4221' with positive edge clock.
+Creating register for signal `\path_registration.\t2_r' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4222' with positive edge clock.
+Creating register for signal `\path_registration.\mp_r' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4223' with positive edge clock.
+Creating register for signal `\path_registration.\cx_r' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4224' with positive edge clock.
+Creating register for signal `\path_registration.\mp_d' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4225' with positive edge clock.
+Creating register for signal `\path_registration.\dot_ll' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4226' with positive edge clock.
+Creating register for signal `\path_registration.\norm_ll' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4227' with positive edge clock.
+Creating register for signal `\path_registration.\dot_hl' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4228' with positive edge clock.
+Creating register for signal `\path_registration.\dot_lh' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4229' with positive edge clock.
+Creating register for signal `\path_registration.\norm_hl' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4230' with positive edge clock.
+Creating register for signal `\path_registration.\dot_hh' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4231' with positive edge clock.
+Creating register for signal `\path_registration.\norm_hh' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4232' with positive edge clock.
+Creating register for signal `\path_registration.\d_acc' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4233' with positive edge clock.
+Creating register for signal `\path_registration.\best_d' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4234' with positive edge clock.
+Creating register for signal `\path_registration.\n_acc' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4235' with positive edge clock.
+Creating register for signal `\path_registration.\best_n' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4236' with positive edge clock.
+Creating register for signal `\path_registration.\cmp_phase' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4237' with positive edge clock.
+Creating register for signal `\path_registration.\op_d' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4238' with positive edge clock.
+Creating register for signal `\path_registration.\op_n' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4239' with positive edge clock.
+Creating register for signal `\path_registration.\sq_acc' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4240' with positive edge clock.
+Creating register for signal `\path_registration.\prod_acc' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4241' with positive edge clock.
+Creating register for signal `\path_registration.\prod_a' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4242' with positive edge clock.
+Creating register for signal `\path_registration.\limb_a' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4243' with positive edge clock.
+Creating register for signal `\path_registration.\limb_b' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4244' with positive edge clock.
+Creating register for signal `\path_registration.\limb_p' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4245' with positive edge clock.
+Creating register for signal `\path_registration.\limb_shift' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4246' with positive edge clock.
+Creating register for signal `\path_registration.\a_hi_gt' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4247' with positive edge clock.
+Creating register for signal `\path_registration.\a_hi_eq' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4248' with positive edge clock.
+Creating register for signal `\path_registration.\a_md_gt' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4249' with positive edge clock.
+Creating register for signal `\path_registration.\a_md_eq' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4250' with positive edge clock.
+Creating register for signal `\path_registration.\a_lo_gt' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4251' with positive edge clock.
+Creating register for signal `\path_registration.\a_lo_eq' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4252' with positive edge clock.
+Creating register for signal `\path_registration.\advance_candidate$func$path_registration.sv:274$396.winner_k' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4253' with positive edge clock.
+Creating register for signal `\path_registration.\advance_candidate$func$path_registration.sv:276$397.winner_k' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4254' with positive edge clock.
+Creating register for signal `\path_registration.\get_limb48$func$path_registration.sv:289$398.$result' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4255' with positive edge clock.
+Creating register for signal `\path_registration.\get_limb48$func$path_registration.sv:289$398.v' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4256' with positive edge clock.
+Creating register for signal `\path_registration.\get_limb48$func$path_registration.sv:289$398.idx' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4257' with positive edge clock.
+Creating register for signal `\path_registration.\get_limb48$func$path_registration.sv:289$399.$result' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4258' with positive edge clock.
+Creating register for signal `\path_registration.\get_limb48$func$path_registration.sv:289$399.v' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4259' with positive edge clock.
+Creating register for signal `\path_registration.\get_limb48$func$path_registration.sv:289$399.idx' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4260' with positive edge clock.
+Creating register for signal `\path_registration.\get_limb96$func$path_registration.sv:313$400.$result' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4261' with positive edge clock.
+Creating register for signal `\path_registration.\get_limb96$func$path_registration.sv:313$400.v' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4262' with positive edge clock.
+Creating register for signal `\path_registration.\get_limb96$func$path_registration.sv:313$400.idx' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4263' with positive edge clock.
+Creating register for signal `\path_registration.\get_limb48$func$path_registration.sv:313$401.$result' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4264' with positive edge clock.
+Creating register for signal `\path_registration.\get_limb48$func$path_registration.sv:313$401.v' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4265' with positive edge clock.
+Creating register for signal `\path_registration.\get_limb48$func$path_registration.sv:313$401.idx' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4266' with positive edge clock.
+Creating register for signal `\path_registration.\advance_candidate$func$path_registration.sv:360$402.winner_k' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4267' with positive edge clock.
+Creating register for signal `\path_registration.\advance_candidate$func$path_registration.sv:362$403.winner_k' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4268' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:175$404_EN' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4269' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:175$405_EN' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4270' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:175$406_EN' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4271' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\min_prof$path_registration.sv:212$407_ADDR' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4272' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\min_prof$path_registration.sv:212$407_DATA' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4273' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\min_prof$path_registration.sv:212$407_EN' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4274' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:143$408_ADDR' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4275' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:143$408_EN' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4276' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:143$409_ADDR' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4277' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:143$409_DATA' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4278' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:143$409_EN' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4279' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:143$410_ADDR' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4280' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:143$410_DATA' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4281' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:143$410_EN' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4282' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:143$411_ADDR' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4283' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:143$411_DATA' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4284' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:143$411_EN' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4285' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:143$412_ADDR' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4286' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:143$412_DATA' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4287' with positive edge clock.
+Creating register for signal `\path_registration.$memwr$\prev_h$path_registration.sv:143$412_EN' using process `\path_registration.$path_registration.sv:169$proc$460'.
+  created $dff cell `$procdff$4288' with positive edge clock.
+
+8.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 34 empty switches in `\path_registration.$path_registration.sv:169$proc$460'.
+Removing empty process `path_registration.$path_registration.sv:169$proc$460'.
+Cleaned up 34 empty switches.
+
+8.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+<suppressed ~32 debug messages>
+
+8.5. Executing CHECK pass (checking for obvious problems).
+Checking module path_registration...
+Found and reported 0 problems.
+
+8.6. Executing FLATTEN pass (flatten design).
+
+8.7. Executing TRIBUF pass.
+
+8.8. Executing DEMINOUT pass (demote inout ports to input or output).
+
+8.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.10. Executing CHECK pass (checking for obvious problems).
+Checking module path_registration...
+Found and reported 0 problems.
+
+8.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 133 unused cells and 845 unused wires.
+<suppressed ~146 debug messages>
+
+8.12. Executing OPT pass (performing simple optimizations).
+
+8.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 888 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 705 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+<suppressed ~549 debug messages>
+Removed a total of 183 cells.
+
+8.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \path_registration..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$3299: \cmp_phase -> 1'1
+      Replacing known input bits on port A of cell $path_registration.sv:119$ternary$442: { 2'00 \best_d } -> { 3'000 \best_d [44:0] }
+      Replacing known input bits on port A of cell $path_registration.sv:118$ternary$440: { 2'00 \d_acc } -> { 3'000 \d_acc [44:0] }
+      Replacing known input bits on port B of cell $procmux$3720: \pass_idx -> 1'1
+      Replacing known input bits on port B of cell $procmux$3710: \pass_idx -> 1'1
+      Replacing known input bits on port B of cell $procmux$3758: \pass_idx -> 1'1
+      Replacing known input bits on port B of cell $procmux$3746: \pass_idx -> 1'1
+      Replacing known input bits on port B of cell $procmux$3734: \pass_idx -> 1'1
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$2718.
+    dead port 1/2 on $mux $procmux$2700.
+    dead port 1/2 on $mux $procmux$2682.
+    dead port 1/2 on $mux $procmux$2664.
+    dead port 1/2 on $mux $procmux$2652.
+    dead port 1/2 on $mux $procmux$2640.
+    dead port 1/2 on $mux $procmux$2628.
+    dead port 1/2 on $mux $procmux$2616.
+    dead port 1/2 on $mux $procmux$2604.
+    dead port 1/2 on $mux $procmux$2592.
+    dead port 1/2 on $mux $procmux$2580.
+    dead port 1/2 on $mux $procmux$2568.
+    dead port 1/2 on $mux $procmux$2562.
+    dead port 1/2 on $mux $procmux$2556.
+    dead port 1/2 on $mux $procmux$2550.
+    dead port 1/2 on $mux $procmux$2544.
+    dead port 1/2 on $mux $procmux$2538.
+    dead port 1/2 on $mux $procmux$2502.
+    dead port 2/2 on $mux $procmux$2499.
+    dead port 1/2 on $mux $procmux$2487.
+    dead port 2/2 on $mux $procmux$2484.
+    dead port 1/2 on $mux $procmux$2472.
+    dead port 2/2 on $mux $procmux$2469.
+    dead port 1/2 on $mux $procmux$2457.
+    dead port 2/2 on $mux $procmux$2454.
+    dead port 1/2 on $mux $procmux$2442.
+    dead port 2/2 on $mux $procmux$2439.
+    dead port 1/2 on $mux $procmux$2427.
+    dead port 2/2 on $mux $procmux$2424.
+    dead port 1/2 on $mux $procmux$2412.
+    dead port 2/2 on $mux $procmux$2409.
+    dead port 1/2 on $mux $procmux$2397.
+    dead port 2/2 on $mux $procmux$2394.
+    dead port 1/2 on $mux $procmux$2382.
+    dead port 2/2 on $mux $procmux$2379.
+    dead port 2/2 on $mux $procmux$2377.
+    dead port 1/2 on $mux $procmux$2364.
+    dead port 2/2 on $mux $procmux$2361.
+    dead port 2/2 on $mux $procmux$2359.
+    dead port 1/2 on $mux $procmux$2328.
+    dead port 2/2 on $mux $procmux$2325.
+    dead port 1/2 on $mux $procmux$2323.
+    dead port 1/2 on $mux $procmux$2310.
+    dead port 2/2 on $mux $procmux$2307.
+    dead port 1/2 on $mux $procmux$2305.
+    dead port 1/2 on $mux $procmux$2292.
+    dead port 2/2 on $mux $procmux$2289.
+    dead port 1/2 on $mux $procmux$2287.
+    dead port 1/2 on $mux $procmux$2256.
+    dead port 2/2 on $mux $procmux$2253.
+    dead port 1/2 on $mux $procmux$2251.
+    dead port 1/2 on $mux $procmux$2238.
+    dead port 2/2 on $mux $procmux$2235.
+    dead port 1/2 on $mux $procmux$2233.
+    dead port 1/2 on $mux $procmux$2220.
+    dead port 2/2 on $mux $procmux$2217.
+    dead port 1/2 on $mux $procmux$2215.
+    dead port 1/2 on $mux $procmux$2202.
+    dead port 2/2 on $mux $procmux$2199.
+    dead port 1/2 on $mux $procmux$2197.
+    dead port 2/2 on $mux $procmux$2194.
+    dead port 1/2 on $mux $procmux$2181.
+    dead port 2/2 on $mux $procmux$2178.
+    dead port 1/2 on $mux $procmux$2176.
+    dead port 2/2 on $mux $procmux$2173.
+    dead port 1/2 on $mux $procmux$2160.
+    dead port 2/2 on $mux $procmux$2157.
+    dead port 1/2 on $mux $procmux$2155.
+    dead port 2/2 on $mux $procmux$2152.
+    dead port 1/2 on $mux $procmux$2118.
+    dead port 2/2 on $mux $procmux$2115.
+    dead port 1/2 on $mux $procmux$2113.
+    dead port 1/2 on $mux $procmux$2110.
+    dead port 1/2 on $mux $procmux$2097.
+    dead port 2/2 on $mux $procmux$2094.
+    dead port 1/2 on $mux $procmux$2092.
+    dead port 1/2 on $mux $procmux$2089.
+    dead port 1/2 on $mux $procmux$2076.
+    dead port 2/2 on $mux $procmux$2073.
+    dead port 1/2 on $mux $procmux$2071.
+    dead port 1/2 on $mux $procmux$2068.
+    dead port 1/2 on $mux $procmux$2055.
+    dead port 2/2 on $mux $procmux$2052.
+    dead port 1/2 on $mux $procmux$2050.
+    dead port 1/2 on $mux $procmux$2047.
+    dead port 2/2 on $mux $procmux$2044.
+    dead port 1/2 on $mux $procmux$2031.
+    dead port 2/2 on $mux $procmux$2028.
+    dead port 1/2 on $mux $procmux$2026.
+    dead port 1/2 on $mux $procmux$2023.
+    dead port 2/2 on $mux $procmux$2020.
+    dead port 1/2 on $mux $procmux$2007.
+    dead port 2/2 on $mux $procmux$2004.
+    dead port 1/2 on $mux $procmux$2002.
+    dead port 1/2 on $mux $procmux$1999.
+    dead port 2/2 on $mux $procmux$1996.
+    dead port 1/2 on $mux $procmux$1915.
+    dead port 2/2 on $mux $procmux$1912.
+    dead port 1/2 on $mux $procmux$1906.
+    dead port 2/2 on $mux $procmux$1903.
+    dead port 1/2 on $mux $procmux$1897.
+    dead port 2/2 on $mux $procmux$1894.
+    dead port 1/2 on $mux $procmux$1879.
+    dead port 2/2 on $mux $procmux$1876.
+    dead port 1/2 on $mux $procmux$1870.
+    dead port 2/2 on $mux $procmux$1867.
+    dead port 1/2 on $mux $procmux$1861.
+    dead port 2/2 on $mux $procmux$1858.
+    dead port 1/2 on $mux $procmux$1852.
+    dead port 2/2 on $mux $procmux$1849.
+    dead port 2/2 on $mux $procmux$1847.
+    dead port 1/2 on $mux $procmux$1840.
+    dead port 2/2 on $mux $procmux$1837.
+    dead port 2/2 on $mux $procmux$1835.
+    dead port 1/2 on $mux $procmux$1828.
+    dead port 2/2 on $mux $procmux$1825.
+    dead port 2/2 on $mux $procmux$1823.
+    dead port 1/2 on $mux $procmux$1816.
+    dead port 2/2 on $mux $procmux$1813.
+    dead port 1/2 on $mux $procmux$1811.
+    dead port 1/2 on $mux $procmux$1804.
+    dead port 2/2 on $mux $procmux$1801.
+    dead port 1/2 on $mux $procmux$1799.
+    dead port 1/2 on $mux $procmux$1792.
+    dead port 2/2 on $mux $procmux$1789.
+    dead port 1/2 on $mux $procmux$1787.
+Removed 126 multiplexer ports.
+<suppressed ~619 debug messages>
+
+8.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \path_registration.
+    New ctrl vector for $pmux cell $procmux$3100: $auto$opt_reduce.cc:137:opt_pmux$4299
+    Consolidated identical input bits for $mux cell $procmux$2883:
+      Old ports: A=7'0000000, B=7'1111111, Y=$0$memwr$\prev_h$path_registration.sv:175$404_EN[6:0]$477
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\prev_h$path_registration.sv:175$404_EN[6:0]$477 [0]
+      New connections: $0$memwr$\prev_h$path_registration.sv:175$404_EN[6:0]$477 [6:1] = { $0$memwr$\prev_h$path_registration.sv:175$404_EN[6:0]$477 [0] $0$memwr$\prev_h$path_registration.sv:175$404_EN[6:0]$477 [0] $0$memwr$\prev_h$path_registration.sv:175$404_EN[6:0]$477 [0] $0$memwr$\prev_h$path_registration.sv:175$404_EN[6:0]$477 [0] $0$memwr$\prev_h$path_registration.sv:175$404_EN[6:0]$477 [0] $0$memwr$\prev_h$path_registration.sv:175$404_EN[6:0]$477 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2880:
+      Old ports: A=7'0000000, B=7'1111111, Y=$0$memwr$\prev_h$path_registration.sv:175$405_EN[6:0]$478
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\prev_h$path_registration.sv:175$405_EN[6:0]$478 [0]
+      New connections: $0$memwr$\prev_h$path_registration.sv:175$405_EN[6:0]$478 [6:1] = { $0$memwr$\prev_h$path_registration.sv:175$405_EN[6:0]$478 [0] $0$memwr$\prev_h$path_registration.sv:175$405_EN[6:0]$478 [0] $0$memwr$\prev_h$path_registration.sv:175$405_EN[6:0]$478 [0] $0$memwr$\prev_h$path_registration.sv:175$405_EN[6:0]$478 [0] $0$memwr$\prev_h$path_registration.sv:175$405_EN[6:0]$478 [0] $0$memwr$\prev_h$path_registration.sv:175$405_EN[6:0]$478 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2877:
+      Old ports: A=7'0000000, B=7'1111111, Y=$0$memwr$\prev_h$path_registration.sv:175$406_EN[6:0]$479
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\prev_h$path_registration.sv:175$406_EN[6:0]$479 [0]
+      New connections: $0$memwr$\prev_h$path_registration.sv:175$406_EN[6:0]$479 [6:1] = { $0$memwr$\prev_h$path_registration.sv:175$406_EN[6:0]$479 [0] $0$memwr$\prev_h$path_registration.sv:175$406_EN[6:0]$479 [0] $0$memwr$\prev_h$path_registration.sv:175$406_EN[6:0]$479 [0] $0$memwr$\prev_h$path_registration.sv:175$406_EN[6:0]$479 [0] $0$memwr$\prev_h$path_registration.sv:175$406_EN[6:0]$479 [0] $0$memwr$\prev_h$path_registration.sv:175$406_EN[6:0]$479 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2679:
+      Old ports: A=20'00000000000000000000, B=20'11111111111111111111, Y=$procmux$2679_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$2679_Y [0]
+      New connections: $procmux$2679_Y [19:1] = { $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] $procmux$2679_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$2357:
+      Old ports: A=7'0000000, B=7'1111111, Y=$procmux$2357_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$2357_Y [0]
+      New connections: $procmux$2357_Y [6:1] = { $procmux$2357_Y [0] $procmux$2357_Y [0] $procmux$2357_Y [0] $procmux$2357_Y [0] $procmux$2357_Y [0] $procmux$2357_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$2150:
+      Old ports: A=7'0000000, B=7'1111111, Y=$procmux$2150_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$2150_Y [0]
+      New connections: $procmux$2150_Y [6:1] = { $procmux$2150_Y [0] $procmux$2150_Y [0] $procmux$2150_Y [0] $procmux$2150_Y [0] $procmux$2150_Y [0] $procmux$2150_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1994:
+      Old ports: A=7'0000000, B=7'1111111, Y=$procmux$1994_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1994_Y [0]
+      New connections: $procmux$1994_Y [6:1] = { $procmux$1994_Y [0] $procmux$1994_Y [0] $procmux$1994_Y [0] $procmux$1994_Y [0] $procmux$1994_Y [0] $procmux$1994_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1821:
+      Old ports: A=7'0000000, B=7'1111111, Y=$procmux$1821_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1821_Y [0]
+      New connections: $procmux$1821_Y [6:1] = { $procmux$1821_Y [0] $procmux$1821_Y [0] $procmux$1821_Y [0] $procmux$1821_Y [0] $procmux$1821_Y [0] $procmux$1821_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1784:
+      Old ports: A=7'0000000, B=7'1111111, Y=$procmux$1784_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1784_Y [0]
+      New connections: $procmux$1784_Y [6:1] = { $procmux$1784_Y [0] $procmux$1784_Y [0] $procmux$1784_Y [0] $procmux$1784_Y [0] $procmux$1784_Y [0] $procmux$1784_Y [0] }
+  Optimizing cells in module \path_registration.
+    Consolidated identical input bits for $mux cell $procmux$2998:
+      Old ports: A=$2$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$552, B=20'00000000000000000000, Y=$0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482
+      New ports: A=$procmux$2679_Y [0], B=1'0, Y=$0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0]
+      New connections: $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [19:1] = { $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] $0$memwr$\min_prof$path_registration.sv:212$407_EN[19:0]$482 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2392:
+      Old ports: A=7'0000000, B=$4$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$605, Y=$procmux$2392_Y
+      New ports: A=1'0, B=$procmux$2357_Y [0], Y=$procmux$2392_Y [0]
+      New connections: $procmux$2392_Y [6:1] = { $procmux$2392_Y [0] $procmux$2392_Y [0] $procmux$2392_Y [0] $procmux$2392_Y [0] $procmux$2392_Y [0] $procmux$2392_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$2212:
+      Old ports: A=7'0000000, B=$5$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$625, Y=$procmux$2212_Y
+      New ports: A=1'0, B=$procmux$2150_Y [0], Y=$procmux$2212_Y [0]
+      New connections: $procmux$2212_Y [6:1] = { $procmux$2212_Y [0] $procmux$2212_Y [0] $procmux$2212_Y [0] $procmux$2212_Y [0] $procmux$2212_Y [0] $procmux$2212_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$2065:
+      Old ports: A=7'0000000, B=$6$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$641, Y=$procmux$2065_Y
+      New ports: A=1'0, B=$procmux$1994_Y [0], Y=$procmux$2065_Y [0]
+      New connections: $procmux$2065_Y [6:1] = { $procmux$2065_Y [0] $procmux$2065_Y [0] $procmux$2065_Y [0] $procmux$2065_Y [0] $procmux$2065_Y [0] $procmux$2065_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1892:
+      Old ports: A=$4$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$693, B=7'0000000, Y=$procmux$1892_Y
+      New ports: A=$procmux$1784_Y [0], B=1'0, Y=$procmux$1892_Y [0]
+      New connections: $procmux$1892_Y [6:1] = { $procmux$1892_Y [0] $procmux$1892_Y [0] $procmux$1892_Y [0] $procmux$1892_Y [0] $procmux$1892_Y [0] $procmux$1892_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1856:
+      Old ports: A=7'0000000, B=$4$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$683, Y=$procmux$1856_Y
+      New ports: A=1'0, B=$procmux$1821_Y [0], Y=$procmux$1856_Y [0]
+      New connections: $procmux$1856_Y [6:1] = { $procmux$1856_Y [0] $procmux$1856_Y [0] $procmux$1856_Y [0] $procmux$1856_Y [0] $procmux$1856_Y [0] $procmux$1856_Y [0] }
+  Optimizing cells in module \path_registration.
+    Consolidated identical input bits for $mux cell $procmux$2649:
+      Old ports: A=7'0000000, B=$3$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$596, Y=$procmux$2649_Y
+      New ports: A=1'0, B=$procmux$2392_Y [0], Y=$procmux$2649_Y [0]
+      New connections: $procmux$2649_Y [6:1] = { $procmux$2649_Y [0] $procmux$2649_Y [0] $procmux$2649_Y [0] $procmux$2649_Y [0] $procmux$2649_Y [0] $procmux$2649_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$2553:
+      Old ports: A=7'0000000, B=$3$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$676, Y=$procmux$2553_Y
+      New ports: A=1'0, B=$procmux$1856_Y [0], Y=$procmux$2553_Y [0]
+      New connections: $procmux$2553_Y [6:1] = { $procmux$2553_Y [0] $procmux$2553_Y [0] $procmux$2553_Y [0] $procmux$2553_Y [0] $procmux$2553_Y [0] $procmux$2553_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$2535:
+      Old ports: A=7'0000000, B=$3$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$679, Y=$procmux$2535_Y
+      New ports: A=1'0, B=$procmux$1892_Y [0], Y=$procmux$2535_Y [0]
+      New connections: $procmux$2535_Y [6:1] = { $procmux$2535_Y [0] $procmux$2535_Y [0] $procmux$2535_Y [0] $procmux$2535_Y [0] $procmux$2535_Y [0] $procmux$2535_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$2467:
+      Old ports: A=$4$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$618, B=7'0000000, Y=$procmux$2467_Y
+      New ports: A=$procmux$2212_Y [0], B=1'0, Y=$procmux$2467_Y [0]
+      New connections: $procmux$2467_Y [6:1] = { $procmux$2467_Y [0] $procmux$2467_Y [0] $procmux$2467_Y [0] $procmux$2467_Y [0] $procmux$2467_Y [0] $procmux$2467_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$2284:
+      Old ports: A=$5$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$637, B=7'0000000, Y=$procmux$2284_Y
+      New ports: A=$procmux$2065_Y [0], B=1'0, Y=$procmux$2284_Y [0]
+      New connections: $procmux$2284_Y [6:1] = { $procmux$2284_Y [0] $procmux$2284_Y [0] $procmux$2284_Y [0] $procmux$2284_Y [0] $procmux$2284_Y [0] $procmux$2284_Y [0] }
+  Optimizing cells in module \path_registration.
+    Consolidated identical input bits for $mux cell $procmux$2992:
+      Old ports: A=$2$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$554, B=7'0000000, Y=$0$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$484
+      New ports: A=$procmux$2649_Y [0], B=1'0, Y=$0$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$484 [0]
+      New connections: $0$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$484 [6:1] = { $0$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$484 [0] $0$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$484 [0] $0$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$484 [0] $0$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$484 [0] $0$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$484 [0] $0$memwr$\prev_h$path_registration.sv:143$408_EN[6:0]$484 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2965:
+      Old ports: A=$2$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$563, B=7'0000000, Y=$0$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$493
+      New ports: A=$procmux$2553_Y [0], B=1'0, Y=$0$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$493 [0]
+      New connections: $0$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$493 [6:1] = { $0$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$493 [0] $0$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$493 [0] $0$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$493 [0] $0$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$493 [0] $0$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$493 [0] $0$memwr$\prev_h$path_registration.sv:143$411_EN[6:0]$493 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2956:
+      Old ports: A=$2$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$566, B=7'0000000, Y=$0$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$496
+      New ports: A=$procmux$2535_Y [0], B=1'0, Y=$0$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$496 [0]
+      New connections: $0$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$496 [6:1] = { $0$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$496 [0] $0$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$496 [0] $0$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$496 [0] $0$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$496 [0] $0$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$496 [0] $0$memwr$\prev_h$path_registration.sv:143$412_EN[6:0]$496 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2613:
+      Old ports: A=7'0000000, B=$3$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$599, Y=$procmux$2613_Y
+      New ports: A=1'0, B=$procmux$2467_Y [0], Y=$procmux$2613_Y [0]
+      New connections: $procmux$2613_Y [6:1] = { $procmux$2613_Y [0] $procmux$2613_Y [0] $procmux$2613_Y [0] $procmux$2613_Y [0] $procmux$2613_Y [0] $procmux$2613_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$2422:
+      Old ports: A=$4$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$621, B=7'0000000, Y=$procmux$2422_Y
+      New ports: A=$procmux$2284_Y [0], B=1'0, Y=$procmux$2422_Y [0]
+      New connections: $procmux$2422_Y [6:1] = { $procmux$2422_Y [0] $procmux$2422_Y [0] $procmux$2422_Y [0] $procmux$2422_Y [0] $procmux$2422_Y [0] $procmux$2422_Y [0] }
+  Optimizing cells in module \path_registration.
+    Consolidated identical input bits for $mux cell $procmux$2983:
+      Old ports: A=$2$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$557, B=7'0000000, Y=$0$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$487
+      New ports: A=$procmux$2613_Y [0], B=1'0, Y=$0$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$487 [0]
+      New connections: $0$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$487 [6:1] = { $0$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$487 [0] $0$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$487 [0] $0$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$487 [0] $0$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$487 [0] $0$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$487 [0] $0$memwr$\prev_h$path_registration.sv:143$409_EN[6:0]$487 [0] }
+    Consolidated identical input bits for $mux cell $procmux$2577:
+      Old ports: A=7'0000000, B=$3$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$602, Y=$procmux$2577_Y
+      New ports: A=1'0, B=$procmux$2422_Y [0], Y=$procmux$2577_Y [0]
+      New connections: $procmux$2577_Y [6:1] = { $procmux$2577_Y [0] $procmux$2577_Y [0] $procmux$2577_Y [0] $procmux$2577_Y [0] $procmux$2577_Y [0] $procmux$2577_Y [0] }
+  Optimizing cells in module \path_registration.
+    Consolidated identical input bits for $mux cell $procmux$2974:
+      Old ports: A=$2$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$560, B=7'0000000, Y=$0$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$490
+      New ports: A=$procmux$2577_Y [0], B=1'0, Y=$0$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$490 [0]
+      New connections: $0$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$490 [6:1] = { $0$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$490 [0] $0$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$490 [0] $0$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$490 [0] $0$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$490 [0] $0$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$490 [0] $0$memwr$\prev_h$path_registration.sv:143$410_EN[6:0]$490 [0] }
+  Optimizing cells in module \path_registration.
+Performed a total of 35 changes.
+
+8.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 574 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 526 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 496 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 474 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+<suppressed ~300 debug messages>
+Removed a total of 100 cells.
+
+8.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 0 unused cells and 415 unused wires.
+<suppressed ~1 debug messages>
+
+8.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+<suppressed ~8 debug messages>
+
+8.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \path_registration..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~503 debug messages>
+
+8.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \path_registration.
+    New ctrl vector for $pmux cell $procmux$3583: { $auto$opt_reduce.cc:137:opt_pmux$4301 $procmux$3346_CMP $procmux$2951_CMP }
+    New ctrl vector for $pmux cell $procmux$3126: { $auto$opt_reduce.cc:137:opt_pmux$4303 $procmux$2005_CMP }
+  Optimizing cells in module \path_registration.
+Performed a total of 2 changes.
+
+8.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 468 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+8.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.12.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.12.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \path_registration..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~497 debug messages>
+
+8.12.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \path_registration.
+Performed a total of 0 changes.
+
+8.12.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 468 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.12.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.12.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+
+8.12.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.12.23. Finished fast OPT passes. (There is nothing left to do.)
+
+8.13. Executing FSM pass (extract and optimize FSM).
+
+8.13.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+8.13.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+8.13.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.13.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+
+8.13.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.13.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+8.13.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+8.13.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+8.14. Executing OPT pass (performing simple optimizations).
+
+8.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 468 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \path_registration..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~497 debug messages>
+
+8.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \path_registration.
+Performed a total of 0 changes.
+
+8.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 468 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$4215 ($dff) from module path_registration (D = $procmux$3728_Y, Q = \pass_idx).
+Adding SRST signal on $procdff$4210 ($dff) from module path_registration (D = $procmux$4026_Y, Q = \busy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4315 ($sdff) from module path_registration (D = $procmux$4026_Y, Q = \busy).
+Adding SRST signal on $procdff$4208 ($dff) from module path_registration (D = $procmux$4124_Y, Q = \state, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$4327 ($sdff) from module path_registration (D = $procmux$4124_Y, Q = \state).
+Adding SRST signal on $procdff$4207 ($dff) from module path_registration (D = $procmux$2907_Y, Q = \done, rval = 1'0).
+Adding SRST signal on $procdff$4211 ($dff) from module path_registration (D = $procmux$3956_Y, Q = \h0, rval = 7'0101000).
+Adding EN signal on $auto$ff.cc:337:slice$4336 ($sdff) from module path_registration (D = $procmux$3956_Y, Q = \h0).
+Adding SRST signal on $procdff$4213 ($dff) from module path_registration (D = $procmux$3816_Y, Q = \h2, rval = 7'0101000).
+Adding EN signal on $auto$ff.cc:337:slice$4348 ($sdff) from module path_registration (D = $procmux$3816_Y, Q = \h2).
+Adding EN signal on $procdff$4214 ($dff) from module path_registration (D = \prof_data, Q = \p_even_r).
+Adding SRST signal on $procdff$4212 ($dff) from module path_registration (D = $procmux$3886_Y, Q = \h1, rval = 7'0101000).
+Adding EN signal on $auto$ff.cc:337:slice$4371 ($sdff) from module path_registration (D = $procmux$3886_Y, Q = \h1).
+Adding EN signal on $procdff$4216 ($dff) from module path_registration (D = $procmux$3669_Y, Q = \path_idx).
+Adding SRST signal on $procdff$4209 ($dff) from module path_registration (D = $procmux$4090_Y, Q = \prof_addr, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$4394 ($sdff) from module path_registration (D = $procmux$4090_Y, Q = \prof_addr).
+Adding EN signal on $procdff$4252 ($dff) from module path_registration (D = \next_lo_eq, Q = \a_lo_eq).
+Adding EN signal on $procdff$4251 ($dff) from module path_registration (D = \next_lo_gt, Q = \a_lo_gt).
+Adding EN signal on $procdff$4250 ($dff) from module path_registration (D = \next_md_eq, Q = \a_md_eq).
+Adding EN signal on $procdff$4249 ($dff) from module path_registration (D = \next_md_gt, Q = \a_md_gt).
+Adding EN signal on $procdff$4248 ($dff) from module path_registration (D = \next_hi_eq, Q = \a_hi_eq).
+Adding EN signal on $procdff$4247 ($dff) from module path_registration (D = \next_hi_gt, Q = \a_hi_gt).
+Adding EN signal on $procdff$4246 ($dff) from module path_registration (D = $path_registration.sv:290$add$651_Y, Q = \limb_shift).
+Adding EN signal on $procdff$4245 ($dff) from module path_registration (D = $procmux$3110_Y, Q = \limb_p).
+Adding EN signal on $procdff$4244 ($dff) from module path_registration (D = $procmux$3126_Y, Q = \limb_b).
+Adding EN signal on $procdff$4243 ($dff) from module path_registration (D = $procmux$3157_Y, Q = \limb_a).
+Adding EN signal on $procdff$4242 ($dff) from module path_registration (D = $path_registration.sv:319$add$661_Y, Q = \prod_a).
+Adding EN signal on $procdff$4241 ($dff) from module path_registration (D = $procmux$3199_Y, Q = \prod_acc).
+Adding EN signal on $procdff$4240 ($dff) from module path_registration (D = $procmux$3223_Y, Q = \sq_acc).
+Adding EN signal on $procdff$4239 ($dff) from module path_registration (D = $procmux$3251_Y, Q = \op_n).
+Adding EN signal on $procdff$4238 ($dff) from module path_registration (D = $procmux$3278_Y, Q = \op_d).
+Adding EN signal on $procdff$4237 ($dff) from module path_registration (D = $procmux$3305_Y, Q = \cmp_phase).
+Adding EN signal on $procdff$4236 ($dff) from module path_registration (D = $procmux$3324_Y, Q = \best_n).
+Adding EN signal on $procdff$4235 ($dff) from module path_registration (D = $procmux$3344_Y, Q = \n_acc).
+Adding EN signal on $procdff$4234 ($dff) from module path_registration (D = $procmux$3354_Y, Q = \best_d).
+Adding EN signal on $procdff$4233 ($dff) from module path_registration (D = $procmux$3374_Y, Q = \d_acc).
+Adding EN signal on $procdff$4232 ($dff) from module path_registration (D = $path_registration.sv:253$mul$587_Y, Q = \norm_hh).
+Adding EN signal on $procdff$4231 ($dff) from module path_registration (D = $path_registration.sv:250$mul$584_Y, Q = \dot_hh).
+Adding EN signal on $procdff$4230 ($dff) from module path_registration (D = $path_registration.sv:252$mul$586_Y, Q = \norm_hl).
+Adding EN signal on $procdff$4229 ($dff) from module path_registration (D = $path_registration.sv:249$mul$583_Y, Q = \dot_lh).
+Adding EN signal on $procdff$4228 ($dff) from module path_registration (D = $path_registration.sv:248$mul$582_Y, Q = \dot_hl).
+Adding EN signal on $procdff$4227 ($dff) from module path_registration (D = $path_registration.sv:251$mul$585_Y, Q = \norm_ll).
+Adding EN signal on $procdff$4226 ($dff) from module path_registration (D = $path_registration.sv:247$mul$581_Y, Q = \dot_ll).
+Adding EN signal on $procdff$4225 ($dff) from module path_registration (D = \mp_r, Q = \mp_d).
+Adding EN signal on $procdff$4224 ($dff) from module path_registration (D = $path_registration.sv:241$add$580_Y, Q = \cx_r).
+Adding EN signal on $procdff$4223 ($dff) from module path_registration (D = $path_registration.sv:236$memrd$578$\min_prof_DATA, Q = \mp_r).
+Adding EN signal on $procdff$4222 ($dff) from module path_registration (D = $path_registration.sv:235$memrd$577$\tpl2_DATA, Q = \t2_r).
+Adding EN signal on $procdff$4221 ($dff) from module path_registration (D = $path_registration.sv:234$memrd$576$\tpl1_DATA, Q = \t1_r).
+Adding EN signal on $procdff$4220 ($dff) from module path_registration (D = $path_registration.sv:233$memrd$575$\tpl0_DATA, Q = \t0_r).
+Adding EN signal on $procdff$4219 ($dff) from module path_registration (D = $procmux$3583_Y, Q = \row_x).
+Adding EN signal on $procdff$4218 ($dff) from module path_registration (D = $procmux$3603_Y, Q = \best_k).
+Adding EN signal on $procdff$4217 ($dff) from module path_registration (D = $procmux$3625_Y, Q = \cand_k).
+
+8.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 71 unused cells and 71 unused wires.
+<suppressed ~72 debug messages>
+
+8.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+<suppressed ~22 debug messages>
+
+8.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \path_registration..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~404 debug messages>
+
+8.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \path_registration.
+Performed a total of 0 changes.
+
+8.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 573 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 476 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 454 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+<suppressed ~357 debug messages>
+Removed a total of 119 cells.
+
+8.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 0 unused cells and 119 unused wires.
+<suppressed ~1 debug messages>
+
+8.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.14.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.14.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \path_registration..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~404 debug messages>
+
+8.14.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \path_registration.
+Performed a total of 0 changes.
+
+8.14.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 454 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.14.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+
+8.14.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.14.23. Finished fast OPT passes. (There is nothing left to do.)
+
+8.15. Executing WREDUCE pass (reducing word size of cells).
+Removed top 22 address bits (of 32) from memory init port path_registration.$path_registration.sv:43$meminit$702$\tpl2 (tpl2).
+Removed top 22 address bits (of 32) from memory init port path_registration.$path_registration.sv:42$meminit$701$\tpl1 (tpl1).
+Removed top 22 address bits (of 32) from memory init port path_registration.$path_registration.sv:41$meminit$700$\tpl0 (tpl0).
+Removed top 30 address bits (of 32) from memory read port path_registration.$path_registration.sv:149$memrd$697$\prev_h (prev_h).
+Removed top 30 address bits (of 32) from memory read port path_registration.$path_registration.sv:148$memrd$696$\prev_h (prev_h).
+Removed top 30 address bits (of 32) from memory init port path_registration.$auto$proc_memwr.cc:46:proc_memwr$4289 (prev_h).
+Removed top 30 address bits (of 32) from memory init port path_registration.$auto$proc_memwr.cc:46:proc_memwr$4290 (prev_h).
+Removed top 30 address bits (of 32) from memory init port path_registration.$auto$proc_memwr.cc:46:proc_memwr$4291 (prev_h).
+Removed top 30 address bits (of 32) from memory read port path_registration.$path_registration.sv:183$memrd$569$\prev_h (prev_h).
+Removed top 1 bits (of 2) from port B of cell path_registration.$path_registration.sv:56$eq$416 ($eq).
+Removed top 1 bits (of 10) from port B of cell path_registration.$path_registration.sv:59$add$424 ($add).
+Removed top 6 bits (of 10) from port B of cell path_registration.$path_registration.sv:59$add$425 ($add).
+Removed top 1 bits (of 10) from port B of cell path_registration.$path_registration.sv:60$add$428 ($add).
+Removed top 6 bits (of 10) from port B of cell path_registration.$path_registration.sv:60$add$429 ($add).
+Removed top 1 bits (of 10) from port B of cell path_registration.$path_registration.sv:61$add$432 ($add).
+Removed top 6 bits (of 10) from port B of cell path_registration.$path_registration.sv:61$add$433 ($add).
+Converting cell path_registration.$path_registration.sv:82$add$434 ($add) from unsigned to signed.
+Removed top 5 bits (of 46) from port A of cell path_registration.$path_registration.sv:82$add$434 ($add).
+Removed top 5 bits (of 46) from port B of cell path_registration.$path_registration.sv:82$add$434 ($add).
+Removed top 4 bits (of 46) from port Y of cell path_registration.$path_registration.sv:82$add$434 ($add).
+Converting cell path_registration.$path_registration.sv:81$add$435 ($add) from unsigned to signed.
+Removed top 10 bits (of 46) from port A of cell path_registration.$path_registration.sv:81$add$435 ($add).
+Removed top 4 bits (of 46) from port B of cell path_registration.$path_registration.sv:81$add$435 ($add).
+Removed top 3 bits (of 46) from port Y of cell path_registration.$path_registration.sv:81$add$435 ($add).
+Converting cell path_registration.$path_registration.sv:81$add$436 ($add) from unsigned to signed.
+Removed top 3 bits (of 46) from port A of cell path_registration.$path_registration.sv:81$add$436 ($add).
+Removed top 2 bits (of 46) from port B of cell path_registration.$path_registration.sv:81$add$436 ($add).
+Removed top 1 bits (of 46) from port Y of cell path_registration.$path_registration.sv:81$add$436 ($add).
+Converting cell path_registration.$path_registration.sv:84$add$437 ($add) from unsigned to signed.
+Removed top 12 bits (of 48) from port A of cell path_registration.$path_registration.sv:84$add$437 ($add).
+Removed top 6 bits (of 48) from port B of cell path_registration.$path_registration.sv:84$add$437 ($add).
+Removed top 5 bits (of 48) from port Y of cell path_registration.$path_registration.sv:84$add$437 ($add).
+Converting cell path_registration.$path_registration.sv:84$add$438 ($add) from unsigned to signed.
+Removed top 5 bits (of 48) from port A of cell path_registration.$path_registration.sv:84$add$438 ($add).
+Removed top 4 bits (of 48) from port B of cell path_registration.$path_registration.sv:84$add$438 ($add).
+Removed top 3 bits (of 48) from port Y of cell path_registration.$path_registration.sv:84$add$438 ($add).
+Removed top 2 bits (of 48) from mux cell path_registration.$path_registration.sv:118$ternary$440 ($mux).
+Removed top 2 bits (of 48) from mux cell path_registration.$path_registration.sv:119$ternary$442 ($mux).
+Removed top 64 bits (of 96) from port A of cell path_registration.$path_registration.sv:121$shl$443 ($shl).
+Removed top 112 bits (of 144) from port A of cell path_registration.$path_registration.sv:122$shl$444 ($shl).
+Converting cell path_registration.$path_registration.sv:241$add$579 ($add) from unsigned to signed.
+Removed top 2 bits (of 22) from port A of cell path_registration.$path_registration.sv:241$add$579 ($add).
+Removed top 2 bits (of 22) from port B of cell path_registration.$path_registration.sv:241$add$579 ($add).
+Removed top 1 bits (of 22) from port Y of cell path_registration.$path_registration.sv:241$add$579 ($add).
+Converting cell path_registration.$path_registration.sv:241$add$580 ($add) from unsigned to signed.
+Removed top 1 bits (of 22) from port A of cell path_registration.$path_registration.sv:241$add$580 ($add).
+Removed top 2 bits (of 22) from port B of cell path_registration.$path_registration.sv:241$add$580 ($add).
+Converting cell path_registration.$path_registration.sv:247$mul$581 ($mul) from signed to unsigned.
+Removed top 1 bits (of 18) from port A of cell path_registration.$path_registration.sv:247$mul$581 ($mul).
+Removed top 1 bits (of 18) from port B of cell path_registration.$path_registration.sv:247$mul$581 ($mul).
+Removed top 2 bits (of 36) from port Y of cell path_registration.$path_registration.sv:247$mul$581 ($mul).
+Removed top 1 bits (of 24) from port Y of cell path_registration.$path_registration.sv:248$mul$582 ($mul).
+Removed top 3 bits (of 24) from port Y of cell path_registration.$path_registration.sv:249$mul$583 ($mul).
+Removed top 2 bits (of 10) from port Y of cell path_registration.$path_registration.sv:250$mul$584 ($mul).
+Converting cell path_registration.$path_registration.sv:251$mul$585 ($mul) from signed to unsigned.
+Removed top 1 bits (of 18) from port A of cell path_registration.$path_registration.sv:251$mul$585 ($mul).
+Removed top 1 bits (of 18) from port B of cell path_registration.$path_registration.sv:251$mul$585 ($mul).
+Removed top 2 bits (of 36) from port Y of cell path_registration.$path_registration.sv:251$mul$585 ($mul).
+Removed top 1 bits (of 24) from port Y of cell path_registration.$path_registration.sv:252$mul$586 ($mul).
+Removed top 1 bits (of 46) from port B of cell path_registration.$path_registration.sv:258$add$588 ($add).
+Removed top 3 bits (of 4) from port B of cell path_registration.$path_registration.sv:263$add$591 ($add).
+Removed top 1 bits (of 4) from port A of cell path_registration.$path_registration.sv:314$add$660 ($add).
+Removed top 2 bits (of 4) from port B of cell path_registration.$path_registration.sv:314$add$660 ($add).
+Removed top 2 bits (of 3) from port B of cell path_registration.$path_registration.sv:336$add$666 ($add).
+Removed top 1 bits (of 2) from port B of cell path_registration.$path_registration.sv:340$add$667 ($add).
+Removed top 1 bits (of 2) from port B of cell path_registration.$path_registration.sv:159$add$698 ($add).
+Removed top 6 bits (of 7) from port B of cell path_registration.$path_registration.sv:163$add$699 ($add).
+Removed top 1 bits (of 3) from port B of cell path_registration.$procmux$1946_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell path_registration.$procmux$1947_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell path_registration.$procmux$1948_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell path_registration.$procmux$1963_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell path_registration.$procmux$1978_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell path_registration.$procmux$3092_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell path_registration.$procmux$3111_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell path_registration.$procmux$3112_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell path_registration.$procmux$3225_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell path_registration.$procmux$3306_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell path_registration.$procmux$3474_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell path_registration.$procmux$3504_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell path_registration.$procmux$3568_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell path_registration.$procmux$3584_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell path_registration.$procmux$3585_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell path_registration.$procmux$3790_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell path_registration.$procmux$4064_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell path_registration.$procmux$4091_CMP0 ($eq).
+Removed top 2 bits (of 5) from mux cell path_registration.$procmux$4130 ($mux).
+Removed top 2 bits (of 5) from mux cell path_registration.$procmux$4132 ($mux).
+Removed top 2 bits (of 5) from mux cell path_registration.$procmux$4134 ($mux).
+Removed top 2 bits (of 5) from mux cell path_registration.$procmux$4140 ($mux).
+Removed top 2 bits (of 5) from mux cell path_registration.$procmux$4142 ($mux).
+Removed top 2 bits (of 5) from mux cell path_registration.$procmux$4174 ($mux).
+Removed top 2 bits (of 5) from mux cell path_registration.$procmux$4176 ($mux).
+Removed top 2 bits (of 5) from mux cell path_registration.$procmux$4178 ($mux).
+Removed top 1 bits (of 5) from mux cell path_registration.$procmux$4184 ($mux).
+Removed top 2 bits (of 5) from mux cell path_registration.$procmux$4192 ($mux).
+Removed top 3 bits (of 5) from port B of cell path_registration.$procmux$4195_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell path_registration.$procmux$4197_CMP0 ($eq).
+Removed top 2 bits (of 10) from FF cell path_registration.$auto$ff.cc:337:slice$4613 ($dffe).
+Removed top 1 bits (of 24) from FF cell path_registration.$auto$ff.cc:337:slice$4618 ($dffe).
+Removed top 3 bits (of 24) from FF cell path_registration.$auto$ff.cc:337:slice$4623 ($dffe).
+Removed top 1 bits (of 24) from FF cell path_registration.$auto$ff.cc:337:slice$4628 ($dffe).
+Removed top 2 bits (of 36) from FF cell path_registration.$auto$ff.cc:337:slice$4633 ($dffe).
+Removed top 2 bits (of 36) from FF cell path_registration.$auto$ff.cc:337:slice$4638 ($dffe).
+Removed top 1 bits (of 41) from port A of cell path_registration.$path_registration.sv:82$add$434 ($add).
+Removed top 3 bits (of 41) from port B of cell path_registration.$path_registration.sv:82$add$434 ($add).
+Removed top 1 bits (of 42) from port Y of cell path_registration.$path_registration.sv:82$add$434 ($add).
+Removed top 1 bits (of 36) from port A of cell path_registration.$path_registration.sv:81$add$435 ($add).
+Removed top 1 bits (of 42) from port B of cell path_registration.$path_registration.sv:81$add$435 ($add).
+Removed top 1 bits (of 43) from port Y of cell path_registration.$path_registration.sv:81$add$435 ($add).
+Removed top 1 bits (of 43) from port A of cell path_registration.$path_registration.sv:81$add$436 ($add).
+Removed top 2 bits (of 44) from port B of cell path_registration.$path_registration.sv:81$add$436 ($add).
+Removed top 2 bits (of 45) from port Y of cell path_registration.$path_registration.sv:81$add$436 ($add).
+Removed top 1 bits (of 36) from port A of cell path_registration.$path_registration.sv:84$add$437 ($add).
+Removed top 1 bits (of 42) from port B of cell path_registration.$path_registration.sv:84$add$437 ($add).
+Removed top 1 bits (of 43) from port Y of cell path_registration.$path_registration.sv:84$add$437 ($add).
+Removed top 1 bits (of 43) from port A of cell path_registration.$path_registration.sv:84$add$438 ($add).
+Removed top 2 bits (of 45) from port B of cell path_registration.$path_registration.sv:258$add$588 ($add).
+Removed top 2 bits (of 36) from wire path_registration.$path_registration.sv:251$mul$585_Y.
+Removed top 2 bits (of 36) from wire path_registration.$path_registration.sv:247$mul$581_Y.
+Removed top 2 bits (of 5) from wire path_registration.$procmux$4106_Y.
+Removed top 2 bits (of 5) from wire path_registration.$procmux$4108_Y.
+Removed top 2 bits (of 5) from wire path_registration.$procmux$4110_Y.
+Removed top 2 bits (of 5) from wire path_registration.$procmux$4130_Y.
+Removed top 2 bits (of 5) from wire path_registration.$procmux$4132_Y.
+Removed top 2 bits (of 5) from wire path_registration.$procmux$4134_Y.
+Removed top 2 bits (of 5) from wire path_registration.$procmux$4140_Y.
+Removed top 2 bits (of 5) from wire path_registration.$procmux$4142_Y.
+Removed top 1 bits (of 5) from wire path_registration.$procmux$4184_Y.
+Removed top 2 bits (of 5) from wire path_registration.$procmux$4192_Y.
+Removed top 2 bits (of 48) from wire path_registration.mag_bd.
+Removed top 2 bits (of 48) from wire path_registration.mag_d.
+Removed top 2 bits (of 36) from wire path_registration.norm_ll.
+Removed top 2 bits (of 36) from wire path_registration.dot_ll.
+Removed top 1 bits (of 18) from wire path_registration.mp_lo.
+Removed top 1 bits (of 18) from wire path_registration.cx_lo.
+
+8.16. Executing PEEPOPT pass (run peephole optimizers).
+
+8.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 0 unused cells and 18 unused wires.
+<suppressed ~1 debug messages>
+
+8.18. Executing SHARE pass (SAT-based resource sharing).
+Found 3 cells in module path_registration that may be considered for resource sharing.
+  Analyzing resource sharing options for $path_registration.sv:121$shl$443 ($shl):
+    Found 1 activation_patterns using ctrl signal $procmux$3131_CMP.
+    No candidates found.
+  Analyzing resource sharing options for $path_registration.sv:289$mul$650 ($mul):
+    Found 1 activation_patterns using ctrl signal $procmux$1966_CMP.
+    Found 1 candidates: $path_registration.sv:313$mul$659
+    Analyzing resource sharing with $path_registration.sv:313$mul$659 ($mul):
+      Found 1 activation_patterns using ctrl signal $procmux$1935_CMP.
+      Activation pattern for cell $path_registration.sv:289$mul$650: $procmux$1966_CMP = 1'1
+      Activation pattern for cell $path_registration.sv:313$mul$659: $procmux$1935_CMP = 1'1
+      Size of SAT problem: 2 cells, 39 variables, 101 clauses
+      According to the SAT solver this pair of cells can be shared.
+      Activation signal for $path_registration.sv:289$mul$650: $auto$share.cc:1113:make_cell_activation_logic$4726
+      New cell: $auto$share.cc:673:make_supercell$4733 ($mul)
+  Analyzing resource sharing options for $auto$share.cc:673:make_supercell$4733 ($mul):
+    Found 2 activation_patterns using ctrl signal { $procmux$1966_CMP $procmux$1935_CMP }.
+    No candidates found.
+Removing 2 cells in module path_registration:
+  Removing cell $path_registration.sv:313$mul$659 ($mul).
+  Removing cell $path_registration.sv:289$mul$650 ($mul).
+
+8.19. Executing TECHMAP pass (map to technology primitives).
+
+8.19.1. Executing Verilog-2005 frontend: /share/cmp2lut.v
+Parsing Verilog input from `/share/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+8.19.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~59 debug messages>
+
+8.20. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+<suppressed ~1 debug messages>
+
+8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~3 debug messages>
+
+8.22. Executing TECHMAP pass (map to technology primitives).
+
+8.22.1. Executing Verilog-2005 frontend: /share/mul2dsp.v
+Parsing Verilog input from `/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+8.22.2. Continuing TECHMAP pass.
+Using template $paramod$7a98f083359b885efc1897e0bf5d514e2ac0c897\_80_mul for cells of type $mul.
+Using template $paramod$3eb334222ba9c5654e664d7ec45f309d946fd588\_80_mul for cells of type $mul.
+Using template $paramod$0438aa1281a82777cb4e673ca89ead1c4fc4e3e2\_80_mul for cells of type $mul.
+Using template $paramod$39f246b621a3eade00d1301c08ce1d6ae64c7279\_80_mul for cells of type $mul.
+Using template $paramod$d16b4f12936e6803cc99f66c25fd0804ee5aa9fc\_80_mul for cells of type $mul.
+Using template $paramod$0918209bb5c6f08b2ecd7ae36d3d7f82c80ec9f5\_80_mul for cells of type $mul.
+Using template $paramod$72bf8e3575cf4155b7d8695ac961bfd018d8fd67\_80_mul for cells of type $mul.
+Using template $paramod$82e3915cc44b762dde1677e2eae2a68e68279f3b\_80_mul for cells of type $mul.
+No more expansions possible.
+<suppressed ~443 debug messages>
+
+8.23. Executing TECHMAP pass (map to technology primitives).
+
+8.23.1. Executing Verilog-2005 frontend: /share/lattice/dsp_map_18x18.v
+Parsing Verilog input from `/share/lattice/dsp_map_18x18.v' to AST representation.
+Generating RTLIL representation for module `$__MUL18X18'.
+Successfully finished Verilog frontend.
+
+8.23.2. Continuing TECHMAP pass.
+Using template $paramod$6bc8e9bb48cc7e2f91730b566c6459d34048f09d$__MUL18X18 for cells of type $__MUL18X18.
+Using template $paramod$09fa1509844455ecf6ed96dad3d8c6dfa181a87b$__MUL18X18 for cells of type $__MUL18X18.
+Using template $paramod$ff3c30580dd20790a013fa80125f932766c32941$__MUL18X18 for cells of type $__MUL18X18.
+Using template $paramod$87bddce608e3c78332f1daa01c24088e73c2e20c$__MUL18X18 for cells of type $__MUL18X18.
+Using template $paramod$2a6169b4c4d3faf5caa704e56162efa49f48377e$__MUL18X18 for cells of type $__MUL18X18.
+Using template $paramod$29a2b67a2b54420d5e2298caa46863d0f9b0653d$__MUL18X18 for cells of type $__MUL18X18.
+No more expansions possible.
+<suppressed ~113 debug messages>
+
+8.24. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module path_registration:
+  creating $macc model for $path_registration.sv:163$add$699 ($add).
+  creating $macc model for $path_registration.sv:159$add$698 ($add).
+  creating $macc model for $path_registration.sv:340$add$667 ($add).
+  creating $macc model for $path_registration.sv:336$add$666 ($add).
+  creating $macc model for $path_registration.sv:324$add$665 ($add).
+  creating $macc model for $path_registration.sv:314$add$660 ($add).
+  creating $macc model for $path_registration.sv:295$add$652 ($add).
+  creating $macc model for $path_registration.sv:263$add$591 ($add).
+  creating $macc model for $path_registration.sv:259$add$589 ($add).
+  creating $macc model for $path_registration.sv:258$add$588 ($add).
+  creating $macc model for $path_registration.sv:241$add$580 ($add).
+  creating $macc model for $path_registration.sv:241$add$579 ($add).
+  creating $macc model for $path_registration.sv:119$neg$441 ($neg).
+  creating $macc model for $path_registration.sv:118$neg$439 ($neg).
+  creating $macc model for $path_registration.sv:84$add$438 ($add).
+  creating $macc model for $path_registration.sv:84$add$437 ($add).
+  creating $macc model for $path_registration.sv:81$add$436 ($add).
+  creating $macc model for $path_registration.sv:81$add$435 ($add).
+  creating $macc model for $path_registration.sv:82$add$434 ($add).
+  creating $macc model for $path_registration.sv:61$add$433 ($add).
+  creating $macc model for $path_registration.sv:61$add$432 ($add).
+  creating $macc model for $path_registration.sv:60$add$429 ($add).
+  creating $macc model for $path_registration.sv:60$add$428 ($add).
+  creating $macc model for $path_registration.sv:59$add$425 ($add).
+  creating $macc model for $path_registration.sv:59$add$424 ($add).
+  merging $macc model for $path_registration.sv:59$add$424 into $path_registration.sv:59$add$425.
+  merging $macc model for $path_registration.sv:60$add$428 into $path_registration.sv:60$add$429.
+  merging $macc model for $path_registration.sv:61$add$432 into $path_registration.sv:61$add$433.
+  merging $macc model for $path_registration.sv:82$add$434 into $path_registration.sv:81$add$435.
+  merging $macc model for $path_registration.sv:81$add$435 into $path_registration.sv:81$add$436.
+  merging $macc model for $path_registration.sv:84$add$437 into $path_registration.sv:84$add$438.
+  merging $macc model for $path_registration.sv:241$add$579 into $path_registration.sv:241$add$580.
+  merging $macc model for $path_registration.sv:81$add$436 into $path_registration.sv:258$add$588.
+  creating $alu model for $macc $path_registration.sv:118$neg$439.
+  creating $alu model for $macc $path_registration.sv:119$neg$441.
+  creating $alu model for $macc $path_registration.sv:259$add$589.
+  creating $alu model for $macc $path_registration.sv:263$add$591.
+  creating $alu model for $macc $path_registration.sv:295$add$652.
+  creating $alu model for $macc $path_registration.sv:314$add$660.
+  creating $alu model for $macc $path_registration.sv:324$add$665.
+  creating $alu model for $macc $path_registration.sv:336$add$666.
+  creating $alu model for $macc $path_registration.sv:340$add$667.
+  creating $alu model for $macc $path_registration.sv:159$add$698.
+  creating $alu model for $macc $path_registration.sv:163$add$699.
+  creating $macc cell for $path_registration.sv:59$add$425: $auto$alumacc.cc:427:replace_macc$4755
+  creating $macc cell for $path_registration.sv:258$add$588: $auto$alumacc.cc:427:replace_macc$4756
+  creating $macc cell for $path_registration.sv:241$add$580: $auto$alumacc.cc:427:replace_macc$4757
+  creating $macc cell for $path_registration.sv:84$add$438: $auto$alumacc.cc:427:replace_macc$4758
+  creating $macc cell for $path_registration.sv:61$add$433: $auto$alumacc.cc:427:replace_macc$4759
+  creating $macc cell for $path_registration.sv:60$add$429: $auto$alumacc.cc:427:replace_macc$4760
+  creating $alu model for $path_registration.sv:212$lt$570 ($lt): new $alu
+  creating $alu model for $path_registration.sv:134$gt$449 ($gt): new $alu
+  creating $alu model for $path_registration.sv:130$gt$447 ($gt): new $alu
+  creating $alu model for $path_registration.sv:126$gt$445 ($gt): new $alu
+  creating $alu model for $path_registration.sv:136$eq$450 ($eq): merged with $path_registration.sv:134$gt$449.
+  creating $alu model for $path_registration.sv:132$eq$448 ($eq): merged with $path_registration.sv:130$gt$447.
+  creating $alu model for $path_registration.sv:128$eq$446 ($eq): merged with $path_registration.sv:126$gt$445.
+  creating $alu cell for $path_registration.sv:126$gt$445, $path_registration.sv:128$eq$446: $auto$alumacc.cc:578:replace_alu$4765
+  creating $alu cell for $path_registration.sv:130$gt$447, $path_registration.sv:132$eq$448: $auto$alumacc.cc:578:replace_alu$4776
+  creating $alu cell for $path_registration.sv:134$gt$449, $path_registration.sv:136$eq$450: $auto$alumacc.cc:578:replace_alu$4787
+  creating $alu cell for $path_registration.sv:212$lt$570: $auto$alumacc.cc:578:replace_alu$4798
+  creating $alu cell for $path_registration.sv:163$add$699: $auto$alumacc.cc:578:replace_alu$4805
+  creating $alu cell for $path_registration.sv:159$add$698: $auto$alumacc.cc:578:replace_alu$4808
+  creating $alu cell for $path_registration.sv:340$add$667: $auto$alumacc.cc:578:replace_alu$4811
+  creating $alu cell for $path_registration.sv:336$add$666: $auto$alumacc.cc:578:replace_alu$4814
+  creating $alu cell for $path_registration.sv:324$add$665: $auto$alumacc.cc:578:replace_alu$4817
+  creating $alu cell for $path_registration.sv:314$add$660: $auto$alumacc.cc:578:replace_alu$4820
+  creating $alu cell for $path_registration.sv:295$add$652: $auto$alumacc.cc:578:replace_alu$4823
+  creating $alu cell for $path_registration.sv:263$add$591: $auto$alumacc.cc:578:replace_alu$4826
+  creating $alu cell for $path_registration.sv:259$add$589: $auto$alumacc.cc:578:replace_alu$4829
+  creating $alu cell for $path_registration.sv:119$neg$441: $auto$alumacc.cc:578:replace_alu$4832
+  creating $alu cell for $path_registration.sv:118$neg$439: $auto$alumacc.cc:578:replace_alu$4835
+  created 15 $alu and 6 $macc cells.
+
+8.25. Executing OPT pass (performing simple optimizations).
+
+8.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 466 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.25.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \path_registration..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$1980.
+    dead port 2/2 on $mux $procmux$1965.
+Removed 2 multiplexer ports.
+<suppressed ~404 debug messages>
+
+8.25.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \path_registration.
+    New ctrl vector for $pmux cell $procmux$3110: $auto$opt_reduce.cc:137:opt_pmux$4839
+  Optimizing cells in module \path_registration.
+Performed a total of 1 changes.
+
+8.25.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 465 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 464 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+8.25.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.25.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 8 unused cells and 90 unused wires.
+<suppressed ~9 debug messages>
+
+8.25.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.25.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.25.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \path_registration..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~402 debug messages>
+
+8.25.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \path_registration.
+Performed a total of 0 changes.
+
+8.25.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 456 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.25.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.25.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+
+8.25.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.25.16. Finished fast OPT passes. (There is nothing left to do.)
+
+8.26. Executing MEMORY pass.
+
+8.26.1. Executing OPT_MEM pass (optimize memories).
+path_registration.tpl2: removing const-0 lane 16
+path_registration.tpl2: removing const-0 lane 17
+path_registration.tpl2: removing const-0 lane 18
+path_registration.tpl2: removing const-0 lane 19
+path_registration.tpl1: removing const-0 lane 17
+path_registration.tpl1: removing const-0 lane 18
+path_registration.tpl1: removing const-0 lane 19
+path_registration.tpl0: removing const-0 lane 18
+path_registration.tpl0: removing const-0 lane 19
+Performed a total of 3 transformations.
+
+8.26.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 3 transformations.
+
+8.26.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing path_registration.prev_h write port 0.
+  Analyzing path_registration.prev_h write port 1.
+  Analyzing path_registration.prev_h write port 2.
+  Analyzing path_registration.prev_h write port 3.
+  Analyzing path_registration.prev_h write port 4.
+  Analyzing path_registration.prev_h write port 5.
+  Analyzing path_registration.prev_h write port 6.
+  Analyzing path_registration.prev_h write port 7.
+  Analyzing path_registration.min_prof write port 0.
+
+8.26.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.26.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\prev_h'[0] in module `\path_registration':
+    no output FF found.
+Checking read port `\prev_h'[1] in module `\path_registration':
+    no output FF found.
+Checking read port `\prev_h'[2] in module `\path_registration':
+    no output FF found.
+Checking read port `\min_prof'[0] in module `\path_registration':
+    merging output FF to cell.
+    Write port 0: don't care on collision.
+Checking read port `\tpl2'[0] in module `\path_registration':
+    merging output FF to cell.
+Checking read port `\tpl1'[0] in module `\path_registration':
+    merging output FF to cell.
+Checking read port `\tpl0'[0] in module `\path_registration':
+    merging output FF to cell.
+Checking read port address `\prev_h'[0] in module `\path_registration':
+    no address FF found.
+Checking read port address `\prev_h'[1] in module `\path_registration':
+    no address FF found.
+Checking read port address `\prev_h'[2] in module `\path_registration':
+    no address FF found.
+
+8.26.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 1 unused cells and 21 unused wires.
+<suppressed ~2 debug messages>
+
+8.26.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory path_registration.prev_h by address:
+  Merging ports 1, 2 (address 2'00).
+Consolidating read ports of memory path_registration.prev_h by address:
+  Merging ports 0, 1 (address 2'10).
+Consolidating write ports of memory path_registration.prev_h by address:
+  Merging ports 0, 1 (address 2'00).
+  Merging ports 0, 2 (address 2'00).
+  Merging ports 3, 4 (address \path_idx).
+  Merging ports 3, 5 (address \path_idx).
+  Merging ports 3, 6 (address \path_idx).
+  Merging ports 3, 7 (address \path_idx).
+Consolidating write ports of memory path_registration.prev_h by address:
+Consolidating write ports of memory path_registration.prev_h using sat-based resource sharing:
+
+8.26.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.26.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 19 unused cells and 22 unused wires.
+<suppressed ~20 debug messages>
+
+8.26.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.27. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+
+8.28. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+mapping memory path_registration.min_prof via $__TRELLIS_DPR16X4_
+Extracted data FF from read port 0 of path_registration.min_prof: $\min_prof$rdreg[0]
+mapping memory path_registration.tpl2 via $__DP16KD_
+mapping memory path_registration.tpl1 via $__DP16KD_
+mapping memory path_registration.tpl0 via $__DP16KD_
+using FF mapping for memory path_registration.prev_h
+<suppressed ~1035 debug messages>
+
+8.29. Executing TECHMAP pass (map to technology primitives).
+
+8.29.1. Executing Verilog-2005 frontend: /share/lattice/lutrams_map_trellis.v
+Parsing Verilog input from `/share/lattice/lutrams_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$__TRELLIS_DPR16X4_'.
+Successfully finished Verilog frontend.
+
+8.29.2. Executing Verilog-2005 frontend: /share/lattice/brams_map_16kd.v
+Parsing Verilog input from `/share/lattice/brams_map_16kd.v' to AST representation.
+Generating RTLIL representation for module `$__DP16KD_'.
+Generating RTLIL representation for module `$__PDPW16KD_'.
+Successfully finished Verilog frontend.
+
+8.29.3. Continuing TECHMAP pass.
+Using template $paramod$04778961cc1285a5efea28f98f28381eb2862208$__TRELLIS_DPR16X4_ for cells of type $__TRELLIS_DPR16X4_.
+Using template $paramod$3bb5a1cec8d37bb59609e2f6303527295068fc99$__DP16KD_ for cells of type $__DP16KD_.
+Using template $paramod$f980a9e827935a4de8f771f900d43ad74f8e05af$__DP16KD_ for cells of type $__DP16KD_.
+Using template $paramod$b97e12c4fb72ed72c86488523a539af3df8d21da$__DP16KD_ for cells of type $__DP16KD_.
+No more expansions possible.
+<suppressed ~105 debug messages>
+
+8.30. Executing OPT pass (performing simple optimizations).
+
+8.30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+<suppressed ~230 debug messages>
+
+8.30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 319 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.30.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$4583 ($dffe) from module path_registration (D = $path_registration.sv:259$add$589_Y, Q = \n_acc, rval = 48'000000000000000000000000000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$4487 ($dffe) from module path_registration (D = $path_registration.sv:319$add$661_Y, Q = \prod_acc, rval = 144'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$4448 ($dffe) from module path_registration (D = $path_registration.sv:307$add$656_Y, Q = \limb_b, rval = 2'00).
+Adding SRST signal on $auto$ff.cc:337:slice$4601 ($dffe) from module path_registration (D = $path_registration.sv:258$add$588_Y, Q = \d_acc, rval = 46'0000000000000000000000000000000000000000000000).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$4668 ($dffe) from module path_registration.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$4663 ($dffe) from module path_registration.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$4658 ($dffe) from module path_registration.
+
+8.30.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 7 unused cells and 282 unused wires.
+<suppressed ~8 debug messages>
+
+8.30.5. Rerunning OPT passes. (Removed registers in this run.)
+
+8.30.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+<suppressed ~1 debug messages>
+
+8.30.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 309 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.30.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.30.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+8.30.10. Finished fast OPT passes.
+
+8.31. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \prev_h in module \path_registration:
+  created 4 $dff cells and 0 static cells of width 7.
+  read interface: 0 $dff and 0 $mux cells.
+  write interface: 8 write mux blocks.
+
+8.32. Executing OPT pass (performing simple optimizations).
+
+8.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+<suppressed ~10 debug messages>
+
+8.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 329 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.32.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \path_registration..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~222 debug messages>
+
+8.32.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \path_registration.
+    Consolidated identical input bits for $mux cell $procmux$4140:
+      Old ports: A=3'011, B=3'101, Y=$auto$wreduce.cc:514:run$4716 [2:0]
+      New ports: A=2'01, B=2'10, Y=$auto$wreduce.cc:514:run$4716 [2:1]
+      New connections: $auto$wreduce.cc:514:run$4716 [0] = 1'1
+    Consolidated identical input bits for $mux cell $procmux$4156:
+      Old ports: A=5'01011, B={ 2'00 $auto$wreduce.cc:514:run$4712 [2:0] }, Y=$procmux$4156_Y
+      New ports: A=4'1011, B={ 1'0 $auto$wreduce.cc:514:run$4712 [2:0] }, Y=$procmux$4156_Y [3:0]
+      New connections: $procmux$4156_Y [4] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$4130:
+      Old ports: A=3'011, B=3'111, Y=$auto$wreduce.cc:514:run$4713 [2:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$4713 [2]
+      New connections: $auto$wreduce.cc:514:run$4713 [1:0] = 2'11
+    New ctrl vector for $pmux cell $procmux$3886: $auto$opt_reduce.cc:137:opt_pmux$5218
+    Consolidated identical input bits for $mux cell $procmux$4174:
+      Old ports: A=3'101, B=3'000, Y=$auto$wreduce.cc:514:run$4710 [2:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:514:run$4710 [0]
+      New connections: $auto$wreduce.cc:514:run$4710 [2:1] = { $auto$wreduce.cc:514:run$4710 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $procmux$3278:
+      Old ports: A={ 2'00 \mag_d }, B={ 2'00 \mag_bd }, Y=$procmux$3278_Y
+      New ports: A=\mag_d, B=\mag_bd, Y=$procmux$3278_Y [45:0]
+      New connections: $procmux$3278_Y [47:46] = 2'00
+    New ctrl vector for $pmux cell $procmux$3956: $auto$opt_reduce.cc:137:opt_pmux$5220
+    New ctrl vector for $pmux cell $procmux$3583: $auto$opt_reduce.cc:137:opt_pmux$5222
+    New ctrl vector for $pmux cell $procmux$3728: $auto$opt_reduce.cc:137:opt_pmux$5224
+    New ctrl vector for $pmux cell $procmux$3223: $procmux$3131_CMP
+    Consolidated identical input bits for $mux cell $procmux$4184:
+      Old ports: A=4'0110, B=4'1010, Y=$auto$wreduce.cc:514:run$4718 [3:0]
+      New ports: A=2'01, B=2'10, Y=$auto$wreduce.cc:514:run$4718 [3:2]
+      New connections: $auto$wreduce.cc:514:run$4718 [1:0] = 2'10
+    New ctrl vector for $pmux cell $procmux$3669: $auto$opt_reduce.cc:137:opt_pmux$5226
+    Consolidated identical input bits for $mux cell $procmux$4192:
+      Old ports: A=3'001, B=3'101, Y=$auto$wreduce.cc:514:run$4719 [2:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$4719 [2]
+      New connections: $auto$wreduce.cc:514:run$4719 [1:0] = 2'01
+    New ctrl vector for $pmux cell $procmux$3625: $auto$opt_reduce.cc:137:opt_pmux$5228
+    New ctrl vector for $pmux cell $procmux$4026: $auto$opt_reduce.cc:137:opt_pmux$5230
+  Optimizing cells in module \path_registration.
+    Consolidated identical input bits for $mux cell $procmux$4132:
+      Old ports: A=3'101, B=$auto$wreduce.cc:514:run$4713 [2:0], Y=$auto$wreduce.cc:514:run$4714 [2:0]
+      New ports: A=2'10, B={ $auto$wreduce.cc:514:run$4713 [2] 1'1 }, Y=$auto$wreduce.cc:514:run$4714 [2:1]
+      New connections: $auto$wreduce.cc:514:run$4714 [0] = 1'1
+    Consolidated identical input bits for $mux cell $procmux$4168:
+      Old ports: A=$procmux$4156_Y, B={ 2'00 $auto$wreduce.cc:514:run$4712 [2:0] }, Y=$procmux$4168_Y
+      New ports: A=$procmux$4156_Y [3:0], B={ 1'0 $auto$wreduce.cc:514:run$4712 [2:0] }, Y=$procmux$4168_Y [3:0]
+      New connections: $procmux$4168_Y [4] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$4176:
+      Old ports: A=3'101, B=$auto$wreduce.cc:514:run$4710 [2:0], Y=$auto$wreduce.cc:514:run$4711 [2:0]
+      New ports: A=1'1, B=$auto$wreduce.cc:514:run$4710 [0], Y=$auto$wreduce.cc:514:run$4711 [0]
+      New connections: $auto$wreduce.cc:514:run$4711 [2:1] = { $auto$wreduce.cc:514:run$4711 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $procmux$4142:
+      Old ports: A=3'011, B=$auto$wreduce.cc:514:run$4716 [2:0], Y=$auto$wreduce.cc:514:run$4717 [2:0]
+      New ports: A=2'01, B=$auto$wreduce.cc:514:run$4716 [2:1], Y=$auto$wreduce.cc:514:run$4717 [2:1]
+      New connections: $auto$wreduce.cc:514:run$4717 [0] = 1'1
+  Optimizing cells in module \path_registration.
+    Consolidated identical input bits for $mux cell $procmux$4134:
+      Old ports: A=3'101, B=$auto$wreduce.cc:514:run$4714 [2:0], Y=$auto$wreduce.cc:514:run$4715 [2:0]
+      New ports: A=2'10, B=$auto$wreduce.cc:514:run$4714 [2:1], Y=$auto$wreduce.cc:514:run$4715 [2:1]
+      New connections: $auto$wreduce.cc:514:run$4715 [0] = 1'1
+    Consolidated identical input bits for $mux cell $procmux$4178:
+      Old ports: A=3'101, B=$auto$wreduce.cc:514:run$4711 [2:0], Y=$auto$wreduce.cc:514:run$4712 [2:0]
+      New ports: A=1'1, B=$auto$wreduce.cc:514:run$4711 [0], Y=$auto$wreduce.cc:514:run$4712 [0]
+      New connections: $auto$wreduce.cc:514:run$4712 [2:1] = { $auto$wreduce.cc:514:run$4712 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $procmux$4180:
+      Old ports: A=$procmux$4168_Y, B={ 2'00 $auto$wreduce.cc:514:run$4712 [2:0] }, Y=$procmux$4180_Y
+      New ports: A=$procmux$4168_Y [3:0], B={ 1'0 $auto$wreduce.cc:514:run$4712 [2:0] }, Y=$procmux$4180_Y [3:0]
+      New connections: $procmux$4180_Y [4] = 1'0
+  Optimizing cells in module \path_registration.
+    Consolidated identical input bits for $mux cell $procmux$4156:
+      Old ports: A=4'1011, B={ 1'0 $auto$wreduce.cc:514:run$4712 [2:0] }, Y=$procmux$4156_Y [3:0]
+      New ports: A=3'011, B={ $auto$wreduce.cc:514:run$4712 [0] 1'0 $auto$wreduce.cc:514:run$4712 [0] }, Y=$procmux$4156_Y [2:0]
+      New connections: $procmux$4156_Y [3] = $procmux$4156_Y [1]
+  Optimizing cells in module \path_registration.
+    Consolidated identical input bits for $mux cell $procmux$4168:
+      Old ports: A=$procmux$4156_Y [3:0], B={ 1'0 $auto$wreduce.cc:514:run$4712 [2:0] }, Y=$procmux$4168_Y [3:0]
+      New ports: A=$procmux$4156_Y [2:0], B={ $auto$wreduce.cc:514:run$4712 [0] 1'0 $auto$wreduce.cc:514:run$4712 [0] }, Y=$procmux$4168_Y [2:0]
+      New connections: $procmux$4168_Y [3] = $procmux$4168_Y [1]
+  Optimizing cells in module \path_registration.
+    Consolidated identical input bits for $mux cell $procmux$4180:
+      Old ports: A=$procmux$4168_Y [3:0], B={ 1'0 $auto$wreduce.cc:514:run$4712 [2:0] }, Y=$procmux$4180_Y [3:0]
+      New ports: A=$procmux$4168_Y [2:0], B={ $auto$wreduce.cc:514:run$4712 [0] 1'0 $auto$wreduce.cc:514:run$4712 [0] }, Y=$procmux$4180_Y [2:0]
+      New connections: $procmux$4180_Y [3] = $procmux$4180_Y [1]
+  Optimizing cells in module \path_registration.
+Performed a total of 25 changes.
+
+8.32.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 336 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 331 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+8.32.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$4304 ($dffe) from module path_registration (D = $procmux$3714_Y, Q = \pass_idx, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$4316 ($sdffe) from module path_registration (D = $procmux$4026_Y, Q = \busy).
+Adding EN signal on $auto$ff.cc:337:slice$4337 ($sdffe) from module path_registration (D = $procmux$3956_Y, Q = \h0).
+Adding SRST signal on $auto$ff.cc:337:slice$4498 ($dffe) from module path_registration (D = $path_registration.sv:295$add$652_Y, Q = \sq_acc, rval = 96'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$4697 ($dffe) from module path_registration (D = $path_registration.sv:163$add$611_Y, Q = \cand_k, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$4372 ($sdffe) from module path_registration (D = $procmux$3886_Y, Q = \h1).
+Adding SRST signal on $auto$ff.cc:337:slice$4383 ($dffe) from module path_registration (D = $procmux$3658_Y, Q = \path_idx, rval = 2'00).
+Adding SRST signal on $auto$ff.cc:337:slice$4673 ($dffe) from module path_registration (D = $path_registration.sv:219$add$573_Y, Q = \row_x, rval = 4'0000).
+Setting constant 0-bit at position 46 on $auto$ff.cc:337:slice$4536 ($dffe) from module path_registration.
+Setting constant 0-bit at position 47 on $auto$ff.cc:337:slice$4536 ($dffe) from module path_registration.
+
+8.32.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 10 unused cells and 29 unused wires.
+<suppressed ~12 debug messages>
+
+8.32.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+<suppressed ~13 debug messages>
+
+8.32.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.32.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \path_registration..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~158 debug messages>
+
+8.32.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \path_registration.
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$5240: { $auto$simple.cc:213:make_patterns_logic$5237 $auto$simple.cc:213:make_patterns_logic$5235 $auto$simple.cc:213:make_patterns_logic$5233 $auto$simple.cc:213:make_patterns_logic$4323 $auto$simple.cc:213:make_patterns_logic$4319 $auto$simple.cc:213:make_patterns_logic$4317 $auto$simple.cc:213:make_patterns_logic$4307 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$5264: { $auto$simple.cc:213:make_patterns_logic$5261 $auto$simple.cc:213:make_patterns_logic$5259 $auto$simple.cc:213:make_patterns_logic$5257 $auto$simple.cc:213:make_patterns_logic$4340 $auto$simple.cc:213:make_patterns_logic$4323 $auto$simple.cc:213:make_patterns_logic$4317 $auto$simple.cc:213:make_patterns_logic$4307 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$5249: { $auto$simple.cc:213:make_patterns_logic$5246 $auto$simple.cc:213:make_patterns_logic$5244 $auto$simple.cc:213:make_patterns_logic$5242 $auto$simple.cc:213:make_patterns_logic$4340 $auto$simple.cc:213:make_patterns_logic$4323 $auto$simple.cc:213:make_patterns_logic$4317 $auto$simple.cc:213:make_patterns_logic$4307 }
+  Optimizing cells in module \path_registration.
+Performed a total of 3 changes.
+
+8.32.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 322 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 316 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 315 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+8.32.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\prev_h[0]$5159 ($dff) from module path_registration (D = $memory\prev_h$wrmux[0][1][0]$y$5182, Q = \prev_h[0]).
+Adding EN signal on $memory\prev_h[1]$5161 ($dff) from module path_registration (D = $memory\prev_h$wrmux[1][1][0]$y$5194, Q = \prev_h[1]).
+Adding EN signal on $memory\prev_h[2]$5163 ($dff) from module path_registration (D = $memory\prev_h$wrmux[2][1][0]$y$5206, Q = \prev_h[2]).
+
+8.32.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 2 unused cells and 22 unused wires.
+<suppressed ~3 debug messages>
+
+8.32.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+<suppressed ~6 debug messages>
+
+8.32.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.32.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \path_registration..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~155 debug messages>
+
+8.32.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \path_registration.
+Performed a total of 0 changes.
+
+8.32.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 313 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.32.20. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$5268 ($dffe) from module path_registration (D = $auto$rtlil.cc:3334:Mux$4936, Q = \prev_h[0], rval = 7'0101000).
+Adding SRST signal on $auto$ff.cc:337:slice$5271 ($dffe) from module path_registration (D = $auto$rtlil.cc:3334:Mux$4936, Q = \prev_h[1], rval = 7'0101000).
+Adding SRST signal on $auto$ff.cc:337:slice$5274 ($dffe) from module path_registration (D = $auto$rtlil.cc:3334:Mux$4936, Q = \prev_h[2], rval = 7'0101000).
+
+8.32.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 3 unused cells and 6 unused wires.
+<suppressed ~4 debug messages>
+
+8.32.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.32.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.32.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \path_registration..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~137 debug messages>
+
+8.32.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \path_registration.
+Performed a total of 0 changes.
+
+8.32.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 310 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.32.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.32.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+
+8.32.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.32.30. Finished fast OPT passes. (There is nothing left to do.)
+
+8.33. Executing TECHMAP pass (map to technology primitives).
+
+8.33.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+8.33.2. Executing Verilog-2005 frontend: /share/lattice/arith_map_ccu2c.v
+Parsing Verilog input from `/share/lattice/arith_map_ccu2c.v' to AST representation.
+Generating RTLIL representation for module `\_80_ccu2c_alu'.
+Successfully finished Verilog frontend.
+
+8.33.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$constmap:fefbec2f44f38fb939f7ad8d61661fce8beaf873$paramod$59d76ad0af19e346f62616b28e4cfb0d7080f23d\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$constmap:4feabeb4664c00afe7f4a6c64b2e6407b1ebb081$paramod$ea66fe385961ca5e34b6ade80c78266f9df85927\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $not.
+Using extmapper maccmap for cells of type $macc_v2.
+  add { \ci 3'000 } (10 bits, unsigned)
+  add { \ci 2'00 } (9 bits, unsigned)
+  add \row_x (4 bits, unsigned)
+  add \d_acc (46 bits, signed)
+  add { 1'0 \dot_ll } (35 bits, signed)
+  add { \dot_hl [22:0] 17'00000000000000000 } (40 bits, signed)
+  add { \dot_lh [20:0] 17'00000000000000000 } (38 bits, signed)
+  add { \dot_hh [7:0] 34'0000000000000000000000000000000000 } (42 bits, signed)
+  add { 2'00 \t0_r [17:0] } (20 bits, signed)
+  add { 3'000 \t1_r [16:0] } (20 bits, signed)
+  add { 4'0000 \t2_r [15:0] } (20 bits, signed)
+  add { 1'0 \norm_ll } (35 bits, signed)
+  add { \norm_hl [22:0] 18'000000000000000000 } (41 bits, signed)
+  add { \norm_hh 34'0000000000000000000000000000000000 } (44 bits, signed)
+  add { \cl 3'000 } (10 bits, unsigned)
+  add { \cl 2'00 } (9 bits, unsigned)
+  add \row_x (4 bits, unsigned)
+  add { \cj 3'000 } (10 bits, unsigned)
+  add { \cj 2'00 } (9 bits, unsigned)
+  add \row_x (4 bits, unsigned)
+Using template $paramod$88aad6f8473fb7e4e5fbfb8335ddebad03429eaa\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$c5b9a035a8d3d1a42a45840811b1f11f19722d80\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$103b4016182df467cceab67bcf3e18e6361ec0fd\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$68ab8be0774f10fd7fb7ffe299f7c0a4fe6decd7\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$aebc44f5eedf4f1603d7564e4920ac508059c773\_90_alu for cells of type $alu.
+Using template $paramod$d381c6727e32bb77510636a6afcdd24302bd25cb\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$006af5a87d79323c4ced32f32d45310fd0528b38\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdffce.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001010 for cells of type $fa.
+Using template $paramod$484d51534650924b7ed4c69e46eed3a56904771f\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000101110 for cells of type $fa.
+Using template $paramod$fbf9cabb1106ebb19d2876bda35dcfbc3788d13d\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010010 for cells of type $fa.
+Using template $paramod$e161c1674351796cd6dd381e70ff05458bfe7755\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$b1f9526e0098bf1f451eff1f929263555cabc805\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~5871 debug messages>
+
+8.34. Executing OPT pass (performing simple optimizations).
+
+8.34.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+<suppressed ~1985 debug messages>
+
+8.34.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 6376 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 6198 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 6079 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 5979 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 5973 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+<suppressed ~1209 debug messages>
+Removed a total of 403 cells.
+
+8.34.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$10957 ($_SDFF_PP0_) from module path_registration (D = $auto$simplemap.cc:189:logic_reduce$10012, Q = \done, rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$11156 ($_DFFE_PP_) from module path_registration (D = $auto$simplemap.cc:189:logic_reduce$10104, Q = \limb_a [2], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$11154 ($_DFFE_PP_) from module path_registration (D = $auto$simplemap.cc:189:logic_reduce$10090, Q = \limb_a [0], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$11155 ($_DFFE_PP_) from module path_registration (D = $auto$simplemap.cc:189:logic_reduce$10097, Q = \limb_a [1], rval = 1'0).
+
+8.34.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 2097 unused cells and 2343 unused wires.
+<suppressed ~2098 debug messages>
+
+8.34.5. Rerunning OPT passes. (Removed registers in this run.)
+
+8.34.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.34.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 3878 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.34.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.34.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+
+8.34.10. Finished fast OPT passes.
+
+8.35. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+
+8.36. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+8.37. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 4613 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 4250 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 3897 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+<suppressed ~2148 debug messages>
+Removed a total of 716 cells.
+
+8.38. Executing TECHMAP pass (map to technology primitives).
+
+8.38.1. Executing Verilog-2005 frontend: /share/lattice/cells_map_trellis.v
+Parsing Verilog input from `/share/lattice/cells_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NN_'.
+Generating RTLIL representation for module `$_DFFE_PN_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP0N_'.
+Generating RTLIL representation for module `$_DFFE_NP1N_'.
+Generating RTLIL representation for module `$_DFFE_PP0N_'.
+Generating RTLIL representation for module `$_DFFE_PP1N_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0N_'.
+Generating RTLIL representation for module `$_SDFFE_NP1N_'.
+Generating RTLIL representation for module `$_SDFFE_PP0N_'.
+Generating RTLIL representation for module `$_SDFFE_PP1N_'.
+Generating RTLIL representation for module `$_ALDFF_NP_'.
+Generating RTLIL representation for module `$_ALDFF_PP_'.
+Generating RTLIL representation for module `$_ALDFFE_NPN_'.
+Generating RTLIL representation for module `$_ALDFFE_NPP_'.
+Generating RTLIL representation for module `$_ALDFFE_PPN_'.
+Generating RTLIL representation for module `$_ALDFFE_PPP_'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Successfully finished Verilog frontend.
+
+8.38.2. Continuing TECHMAP pass.
+Using template $_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
+Using template $_SDFFE_PP1P_ for cells of type $_SDFFE_PP1P_.
+Using template $paramod$_DFFE_PP_\_TECHMAP_WIREINIT_Q_=1'x for cells of type $_DFFE_PP_.
+Using template $_SDFF_PP0_ for cells of type $_SDFF_PP0_.
+No more expansions possible.
+<suppressed ~1104 debug messages>
+
+8.39. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.40. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+8.41. Executing LATTICE_GSR pass (implement FF init values).
+Handling GSR in path_registration.
+
+8.42. Executing ATTRMVCP pass (move or copy attributes).
+
+8.43. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 0 unused cells and 6242 unused wires.
+<suppressed ~1 debug messages>
+
+8.44. Executing CHECK pass (checking for obvious problems).
+Checking module path_registration...
+Found and reported 0 problems.
+
+8.45. Executing TECHMAP pass (map to technology primitives).
+
+8.45.1. Executing Verilog-2005 frontend: /share/lattice/latches_map.v
+Parsing Verilog input from `/share/lattice/latches_map.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Successfully finished Verilog frontend.
+
+8.45.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+8.46. Executing ABC9 pass.
+
+8.46.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+8.46.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+8.46.3. Executing PROC pass (convert processes to netlists).
+
+8.46.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:151$proc$20832'.
+Cleaned up 1 empty switch.
+
+8.46.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $/share/lattice/common_sim.vh:159$proc$20833 in module $paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.
+Removed a total of 0 dead cases.
+
+8.46.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 22 assignments to connections.
+
+8.46.3.4. Executing PROC_INIT pass (extract init attributes).
+
+8.46.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.46.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~1 debug messages>
+
+8.46.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+Creating decoders for process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:159$proc$20833'.
+     1/3: $1$memwr$\mem$/share/lattice/common_sim.vh:161$20831_EN[3:0]$20839
+     2/3: $1$memwr$\mem$/share/lattice/common_sim.vh:161$20831_DATA[3:0]$20838
+     3/3: $1$memwr$\mem$/share/lattice/common_sim.vh:161$20831_ADDR[3:0]$20837
+Creating decoders for process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:151$proc$20832'.
+
+8.46.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.\i' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20815_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20816_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20817_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20818_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20819_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20820_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20821_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20822_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20823_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20824_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20825_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20826_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20827_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20828_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20829_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:145$20830_EN' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+No latch inferred for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.\muxwre' from process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:151$proc$20832'.
+
+8.46.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:161$20831_ADDR' using process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:159$proc$20833'.
+  created $dff cell `$procdff$20883' with positive edge clock.
+Creating register for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:161$20831_DATA' using process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:159$proc$20833'.
+  created $dff cell `$procdff$20884' with positive edge clock.
+Creating register for signal `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$memwr$\mem$/share/lattice/common_sim.vh:161$20831_EN' using process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:159$proc$20833'.
+  created $dff cell `$procdff$20885' with positive edge clock.
+
+8.46.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.46.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:143$proc$20857'.
+Found and cleaned up 1 empty switch in `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:159$proc$20833'.
+Removing empty process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:159$proc$20833'.
+Removing empty process `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.$/share/lattice/common_sim.vh:151$proc$20832'.
+Cleaned up 1 empty switch.
+
+8.46.4. Executing SCC pass (detecting logic loops).
+Found an SCC: $auto$simplemap.cc:46:simplemap_not$15342 $auto$ff.cc:337:slice$18281 $auto$simplemap.cc:46:simplemap_not$15340 $auto$ff.cc:337:slice$18282 $auto$simplemap.cc:157:simplemap_reduce$11170 $auto$simplemap.cc:157:simplemap_reduce$11166 $auto$simplemap.cc:157:simplemap_reduce$11164 $auto$simplemap.cc:157:simplemap_reduce$9228 $auto$simplemap.cc:157:simplemap_reduce$9869 $auto$ff.cc:337:slice$18283 $auto$dfflegalize.cc:998:flip_pol$18888 $auto$ff.cc:573:convert_ce_over_srst$19704 $auto$simplemap.cc:157:simplemap_reduce$11176 $auto$simplemap.cc:157:simplemap_reduce$11174
+Found an SCC: $auto$ff.cc:337:slice$13123 $auto$simplemap.cc:157:simplemap_reduce$13126 $auto$simplemap.cc:227:simplemap_lognot$9217 $auto$simplemap.cc:157:simplemap_reduce$9215 $auto$opt_expr.cc:633:replace_const_cells$18102 $auto$ff.cc:337:slice$13124 $auto$ff.cc:567:convert_ce_over_srst$18656
+Found an SCC: $auto$ff.cc:337:slice$13329 $auto$simplemap.cc:157:simplemap_reduce$9247 $auto$ff.cc:337:slice$13330 $auto$ff.cc:337:slice$13331 $auto$simplemap.cc:157:simplemap_reduce$9251 $auto$simplemap.cc:157:simplemap_reduce$9248 $auto$ff.cc:337:slice$13332 $auto$simplemap.cc:46:simplemap_not$14554 $auto$ff.cc:337:slice$13333 $auto$simplemap.cc:198:logic_reduce$9198 $auto$simplemap.cc:157:simplemap_reduce$9249 $auto$ff.cc:337:slice$13334 $auto$simplemap.cc:157:simplemap_reduce$10949 $auto$simplemap.cc:157:simplemap_reduce$10946 $auto$simplemap.cc:157:simplemap_reduce$11055 $auto$simplemap.cc:157:simplemap_reduce$11052 $auto$simplemap.cc:227:simplemap_lognot$9204 $auto$simplemap.cc:198:logic_reduce$9203 $auto$simplemap.cc:198:logic_reduce$9201 $auto$simplemap.cc:227:simplemap_lognot$9256 $auto$simplemap.cc:157:simplemap_reduce$9254 $auto$simplemap.cc:157:simplemap_reduce$9252 $auto$simplemap.cc:46:simplemap_not$14556 $auto$ff.cc:337:slice$13335 $auto$ff.cc:567:convert_ce_over_srst$19266 $auto$simplemap.cc:157:simplemap_reduce$13216
+Found an SCC: $auto$simplemap.cc:46:simplemap_not$15853 $auto$ff.cc:337:slice$13348 $auto$simplemap.cc:157:simplemap_reduce$9189 $auto$simplemap.cc:46:simplemap_not$15854 $auto$ff.cc:337:slice$13349 $auto$ff.cc:337:slice$13350 $auto$simplemap.cc:157:simplemap_reduce$9192 $auto$simplemap.cc:157:simplemap_reduce$9190 $auto$opt_expr.cc:633:replace_const_cells$18100 $auto$ff.cc:337:slice$13351 $auto$ff.cc:567:convert_ce_over_srst$19290 $auto$simplemap.cc:157:simplemap_reduce$11817 $auto$simplemap.cc:157:simplemap_reduce$11815 $auto$simplemap.cc:157:simplemap_reduce$11813 $auto$simplemap.cc:157:simplemap_reduce$11806
+Found 4 SCCs in module path_registration.
+Found 4 SCCs.
+
+8.46.5. Executing ABC9_OPS pass (helper functions for ABC9).
+
+8.46.6. Executing TECHMAP pass (map to technology primitives).
+
+8.46.6.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+8.46.6.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~168 debug messages>
+
+8.46.7. Executing OPT pass (performing simple optimizations).
+
+8.46.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.
+
+8.46.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4'.
+Computing hashes of 2 cells of `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4'.
+Finding duplicate cells in `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4'.
+Removed a total of 0 cells.
+
+8.46.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.46.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.
+Performed a total of 0 changes.
+
+8.46.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4'.
+Computing hashes of 2 cells of `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4'.
+Finding duplicate cells in `$paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4'.
+Removed a total of 0 cells.
+
+8.46.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.46.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4..
+
+8.46.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.
+
+8.46.7.9. Finished fast OPT passes. (There is nothing left to do.)
+
+8.46.8. Executing TECHMAP pass (map to technology primitives).
+
+8.46.8.1. Executing Verilog-2005 frontend: /share/abc9_map.v
+Parsing Verilog input from `/share/abc9_map.v' to AST representation.
+Lexer warning: The SystemVerilog keyword `bit' (at /share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
+Successfully finished Verilog frontend.
+
+8.46.8.2. Continuing TECHMAP pass.
+Using template $paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4 for cells of type $paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4.
+No more expansions possible.
+<suppressed ~9 debug messages>
+
+8.46.9. Executing Verilog-2005 frontend: /share/abc9_model.v
+Parsing Verilog input from `/share/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+8.46.10. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+8.46.11. Executing ABC9_OPS pass (helper functions for ABC9).
+
+8.46.12. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+8.46.13. Executing TECHMAP pass (map to technology primitives).
+
+8.46.13.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+8.46.13.2. Continuing TECHMAP pass.
+Using template $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C for cells of type $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\LUT2\INIT=4'1010 for cells of type LUT2.
+Using template $paramod\LUT4\INIT=16'1001011010101010 for cells of type LUT4.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~206 debug messages>
+
+8.46.14. Executing OPT pass (performing simple optimizations).
+
+8.46.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+<suppressed ~18 debug messages>
+
+8.46.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 59 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Computing hashes of 57 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+8.46.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \path_registration..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.46.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \path_registration.
+Performed a total of 0 changes.
+
+8.46.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 57 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.46.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.46.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+Removed 0 unused cells and 55 unused wires.
+<suppressed ~1 debug messages>
+
+8.46.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.46.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.46.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \path_registration..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.46.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \path_registration.
+Performed a total of 0 changes.
+
+8.46.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\path_registration'.
+Computing hashes of 57 cells of `\path_registration'.
+Finding duplicate cells in `\path_registration'.
+Removed a total of 0 cells.
+
+8.46.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.46.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \path_registration..
+
+8.46.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module path_registration.
+
+8.46.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+8.46.15. Executing AIGMAP pass (map logic to AIG).
+Module path_registration: replaced 1652 cells with 10389 new cells, skipped 2251 cells.
+  replaced 4 cell types:
+     913 $_MUX_
+       8 $_ORNOT_
+     381 $_OR_
+     350 $_XOR_
+  not replaced 9 cell types:
+     636 $_AND_
+     221 $_NOT_
+       1 $__ABC9_SCC_BREAKER
+    1024 TRELLIS_FF
+       3 DP16KD
+       8 MULT18X18D
+     348 $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C
+       5 $paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4
+       5 $paramod$2074b3813575c9ede27f9a04ee0bf291c9c7bf2f\TRELLIS_DPR16X4_$abc9_byp
+
+8.46.15.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+8.46.15.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+8.46.15.3. Executing XAIGER2 backend.
+<suppressed ~1719 debug messages>
+Extracted 6491 AND gates and 0 wires from module `path_registration' to a netlist network with 2533 inputs and 7695 outputs.
+
+8.46.15.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+8.46.15.5. Executing ABC9.
+Running ABC command: "/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1

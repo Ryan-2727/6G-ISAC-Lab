@@ -1,0 +1,54 @@
+test_day1_notebook (test_phase0_fft.Phase0FFTTest.test_day1_notebook) ... F:\6G-ISAC-Lab\phase0\day1_sine_fft_starter.ipynb:27: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  "Frequency-grid spacing: 8.0 Hz\n"
+ok
+test_cfo_csv_regression_and_compensation (test_phase2_cfo_doppler.Phase2CFODopplerTest.test_cfo_csv_regression_and_compensation) ... ok
+test_doppler_csv_physics_and_bounds (test_phase2_cfo_doppler.Phase2CFODopplerTest.test_doppler_csv_physics_and_bounds) ... ok
+test_notebooks_valid_nbformat (test_phase2_cfo_doppler.Phase2CFODopplerTest.test_notebooks_valid_nbformat) ... ok
+test_multi_target_and_cfar_stats (test_phase3_sensing.Phase3SensingTest.test_multi_target_and_cfar_stats) ... ok
+test_notebook_valid_and_figures_present (test_phase3_sensing.Phase3SensingTest.test_notebook_valid_and_figures_present) ... ok
+test_single_target_hand_calc_and_offgrid (test_phase3_sensing.Phase3SensingTest.test_single_target_hand_calc_and_offgrid) ... ok
+test_two_target_resolution_and_bandwidth_scaling (test_phase3_sensing.Phase3SensingTest.test_two_target_resolution_and_bandwidth_scaling) ... ok
+test_cfar_uses_training_ring_and_only_counts_interior_cells (test_phase4_isac_mvp.Phase4ISACMVPTest.test_cfar_uses_training_ring_and_only_counts_interior_cells) ... ok
+test_modulation_noise_factors_and_matched_filter_sidelobes (test_phase4_isac_mvp.Phase4ISACMVPTest.test_modulation_noise_factors_and_matched_filter_sidelobes) ... ok
+test_modulation_normalization_and_gray_qam_awgn_reference (test_phase4_isac_mvp.Phase4ISACMVPTest.test_modulation_normalization_and_gray_qam_awgn_reference) ... ok
+test_resource_allocation_preserves_energy_and_isolates_sensing_roles (test_phase4_isac_mvp.Phase4ISACMVPTest.test_resource_allocation_preserves_energy_and_isolates_sensing_roles) ... ok
+test_same_qpsk_frame_for_communication_and_signed_doppler (test_phase4_isac_mvp.Phase4ISACMVPTest.test_same_qpsk_frame_for_communication_and_signed_doppler) ... ok
+test_saved_joint_metrics_and_sample_counts (test_phase4_isac_mvp.Phase4ISACMVPTest.test_saved_joint_metrics_and_sample_counts) ... ok
+test_subcarrier_spacing_couples_bandwidth_and_observation_time (test_phase4_isac_mvp.Phase4ISACMVPTest.test_subcarrier_spacing_couples_bandwidth_and_observation_time) ... ok
+test_sweeps_change_one_dimension_and_preserve_rate_accounting (test_phase4_isac_mvp.Phase4ISACMVPTest.test_sweeps_change_one_dimension_and_preserve_rate_accounting) ... ok
+test_archived_phase5_csvs_and_figures_are_consistent (test_phase5_mobility_multipath.Phase5MobilityMultipathTest.test_archived_phase5_csvs_and_figures_are_consistent) ... ok
+test_retarded_time_range_walk_operator_matches_analytic_tones (test_phase5_mobility_multipath.Phase5MobilityMultipathTest.test_retarded_time_range_walk_operator_matches_analytic_tones) ... ok
+test_time_domain_ici_operator_and_zero_speed_identity (test_phase5_mobility_multipath.Phase5MobilityMultipathTest.test_time_domain_ici_operator_and_zero_speed_identity) ... ok
+test_weak_direct_blockage_removes_only_weak_direct_component (test_phase5_mobility_multipath.Phase5MobilityMultipathTest.test_weak_direct_blockage_removes_only_weak_direct_component) ... ok
+test_saved_decomposition_identities_and_local_invariance (test_phase6_gate_decomposition.Phase6GateDecompositionTest.test_saved_decomposition_identities_and_local_invariance) ... ok
+test_score_from_power_matches_registration_score_bit_identically (test_phase6_gate_decomposition.Phase6GateDecompositionTest.test_score_from_power_matches_registration_score_bit_identically) ... ok
+test_static_and_dynamic_gate_cells (test_phase6_gate_decomposition.Phase6GateDecompositionTest.test_static_and_dynamic_gate_cells) ... ok
+test_row_path_owner_disjoint_and_covers_all_scenarios (test_phase6_mismatch_diagnosis.Phase6MismatchDiagnosisTest.test_row_path_owner_disjoint_and_covers_all_scenarios) ... ok
+test_saved_diagnosis_matches_archived_local_flags_and_spatial_sums (test_phase6_mismatch_diagnosis.Phase6MismatchDiagnosisTest.test_saved_diagnosis_matches_archived_local_flags_and_spatial_sums) ... ok
+test_signed_motion_and_first_frame (test_phase6_motion_scoring.Phase6MotionScoringTest.test_signed_motion_and_first_frame) ... ok
+test_sparse_flags_and_global_peak_membership (test_phase6_motion_scoring.Phase6MotionScoringTest.test_sparse_flags_and_global_peak_membership) ... ok
+test_exact_ema_f_gate_and_causality (test_phase6_symmetry_gated_guard.Phase6SymmetryGatedAndGeneralizationTest.test_exact_ema_f_gate_and_causality) ... ok
+test_saved_symmetry_gated_and_generalization_artifacts (test_phase6_symmetry_gated_guard.Phase6SymmetryGatedAndGeneralizationTest.test_saved_symmetry_gated_and_generalization_artifacts) ... ok
+integer wide multiplication and rounding self-test passed
+test_compiled_history_and_rd_transform (test_phase7_bittrue.Phase7BittrueTest.test_compiled_history_and_rd_transform) ... ok
+test_full_paired_integer_acceptance (test_phase7_bittrue.Phase7BittrueTest.test_full_paired_integer_acceptance) ... ok
+test_rounding_and_threshold_equality (test_phase7_bittrue.Phase7BittrueTest.test_rounding_and_threshold_equality) ... ok
+test_saved_stress_and_gate_probes (test_phase7_bittrue.Phase7BittrueTest.test_saved_stress_and_gate_probes) ... ok
+test_sparse_dense_integer_scoring (test_phase7_bittrue.Phase7BittrueTest.test_sparse_dense_integer_scoring) ... ok
+test_archived_full_pairing_and_word_length_decision (test_phase7_fixed_point.Phase7FixedPointTest.test_archived_full_pairing_and_word_length_decision) ... ok
+test_float_identity_and_fixed_causality (test_phase7_fixed_point.Phase7FixedPointTest.test_float_identity_and_fixed_causality) ... ok
+test_signed_rounding_and_saturation (test_phase7_fixed_point.Phase7FixedPointTest.test_signed_rounding_and_saturation) ... ok
+test_diagnosis_covers_archived_failures (test_phase7_mixed_precision.Phase7MixedPrecisionTest.test_diagnosis_covers_archived_failures) ... ok
+test_diagnostic_replay_and_gate_event (test_phase7_mixed_precision.Phase7MixedPrecisionTest.test_diagnostic_replay_and_gate_event) ... ok
+test_full_pairing_and_selection (test_phase7_mixed_precision.Phase7MixedPrecisionTest.test_full_pairing_and_selection) ... ok
+test_stage_widths_and_persistent_cost (test_phase7_mixed_precision.Phase7MixedPrecisionTest.test_stage_widths_and_persistent_cost) ... ok
+test_uniform_equivalence_cache_and_causality (test_phase7_mixed_precision.Phase7MixedPrecisionTest.test_uniform_equivalence_cache_and_causality) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 28.733s
+
+OK
+Input: 64 Hz | Peak: 64.0 Hz | Bin: 8
+Input: 128 Hz | Peak: 128.0 Hz | Bin: 16
+Frequency-grid spacing: 8.0 Hz
+Grid spacing (Hz): 8.0 (absolute tolerance: 1e-12 Hz)

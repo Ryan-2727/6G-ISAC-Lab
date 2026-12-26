@@ -1,0 +1,14 @@
+PROGRESS t=0 cyc=373 err_h=0 err_open=0 err_app=0
+PROGRESS t=1 cyc=77931 err_h=0 err_open=0 err_app=0
+PROGRESS t=16 cyc=1288437 err_h=0 err_open=0 err_app=0
+PROGRESS t=17 cyc=1413131 err_h=0 err_open=0 err_app=0
+PROGRESS t=19 cyc=1662519 err_h=0 err_open=0 err_app=0
+PROGRESS t=39 cyc=4156399 err_h=0 err_open=0 err_app=0
+PROGRESS t=59 cyc=6650279 err_h=0 err_open=0 err_app=0
+PROGRESS t=79 cyc=9144159 err_h=0 err_open=0 err_app=0
+PROGRESS t=99 cyc=11638039 err_h=0 err_open=0 err_app=0
+PROGRESS t=119 cyc=14131919 err_h=0 err_open=0 err_app=0
+ADAPT_HISTORY frames=120 err_h=0 err_open=0 err_app=0 hist_sat=0 max_reg_cyc=77149 max_hist_cyc=47521
+ADAPT_NEAR_GAIN cells=5632 err_ng=0 total_cyc=168960
+ADAPT_CFAR checked=123492 err_cfar=0 err_max=0 err_top=0 total_cyc=131088
+tb_asym_f99.sv:228: $finish called at 144319684000 (1ps)
