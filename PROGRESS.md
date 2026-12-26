@@ -2,6 +2,15 @@
 
 ## 当前阶段
 
+2026-12-26，完成 Phase 0–7 科研与工程成果总体评估；已将 **Phase 8（ASYM_F99 论文级验证与独立科研训练）** 纳入项目规划。当前为 Phase 8A 入口，后续优先由学生亲自完成理论推导、最小实验、文献阅读和核心失效案例讲解，逐步开展 F99 门限统计核验、外部基线、独立保留测试及同虚警率对照、泛化与时域链路验证。新增实验、个人训练和论文初稿均待开展。[Phase 8 详细路线](PROJECT_PLAN.md#phase-8-asym_f99-论文级验证与独立科研训练)
+
+2026-12-26，整理研究概要、结果索引与运行指南，补全 Notebook 依赖。Phase 1 基线复跑发现单线程 BLAS 的两个瑞利噪声方差字段存在最多 $3.67\times10^{-15}$ 的浮点差异，比较容限调整为绝对 $10^{-12}$，其他 CSV 字段、输出文本及 PNG 保持严格比较。单线程运行 `python phase1/verify_baselines.py` 完成 6 个 Notebook、35 行扫参结果和全部保存图表的复核；容限内偏差通过，$2\times10^{-12}$ 偏差及误码数改变被拒绝。`python -m unittest discover -s tests -q` 通过 49/49 项（21.510 s）。原实验数据、算法、RTL 和 Phase 8 研究设计保留。现有虚拟环境的 `pip check` 另提示 TensorFlow 2.12.0 与 NumPy 2.3.2 版本不兼容，TensorFlow 未列入项目依赖，本次未调整其安装。此次未重复长时间数值实验及布局布线。
+
+### 历史阶段纪要
+
+<details>
+<summary>2026-12-19 至 2026-12-26 的逐项进展</summary>
+
 2026-12-19，Phase 0 工程验收通过，进入 Phase 1。BPSK 和 Gray QPSK 的无噪声回环及 AWGN 误码率对照均已验证。
 
 2026-12-20，完成 Gray 16QAM AWGN 基线，BER 和 SER 均通过验收。
@@ -100,10 +109,11 @@
 
 2026-12-26，Phase 7D 发布前独立复核通过。全量 84,480 帧、176 个原始检查点、704 个 Phase 7C 探针、30 个来源文件哈希及 23 份 PNR 报告一致；重复综合两套顶层网表和七项 RTL 仿真均逐字节复现原证据，全仓 49/49 测试通过。[独立复核日志](phase7/phase7d/evidence/independent_review.log)。
 
+</details>
+
 ## 已完成任务
 
-- 建立 [AGENTS.md](AGENTS.md)，记录开发、科研、教学、复现和测试规范。
-- 将用户提供的总体路线整理进 [PROJECT_PLAN.md](PROJECT_PLAN.md)，细化了三天分工、前 30 天安排、阶段验收和 Phase 4 最小通感模型。
+- 建立研究和复现规范，整理 [科研规划](PROJECT_PLAN.md)，细化前 30 天安排、阶段验收和 Phase 4 最小通感模型。
 - 核对 Colab、NumPy、Matplotlib 官方教程和数字通信、OFDM 雷达参考资料，链接已录入规划。
 - 确认本机 Python 科学计算库及 Git 可用，完成第 1 天示例的本地自检。
 - 2026-12-02，添加 [.gitignore](.gitignore)、[requirements.txt](requirements.txt)、[第 1 天 Colab 起步 Notebook](phase0/day1_sine_fft_starter.ipynb)、[第 3 天文献笔记模板](notes/day3_ofdm_radar_note.md)和 [Phase 0 自检脚本](tests/test_phase0_fft.py)。Notebook 使用规划中的 64 Hz 基准代码，练习填写区均为空。
@@ -2190,4 +2200,6 @@ $env:OMP_NUM_THREADS = '1'
 
 ## 下一步计划
 
-**Phase 0–6、Phase 7A、Phase 7B 与 Phase 7C 已通过各自预定工程验收；Phase 7D 数值与 RTL 参考实现验收完成，六通道 100 MHz 时序约束通过。** 后续按用户授权开展外存控制器与系统调度验证、临界轨迹鲁棒性和上板测试。当前验收边界及复现步骤见 [Phase 7D 记录](phase7/phase7d/README.md)。
+**Phase 0–7 已完成原定工程验收。下一阶段优先推进 ASYM_F99 论文级验证（Phase 8）。** 2027 年上半年按 8A（个人复现与文献）→ 8B（F99 统计与协议）→ 8C（独立数据和等虚警率对照）→ 8D（新场景与时域链路验证）→ 8E（论文初稿、复现材料、个人汇报及评阅）推进。各阶段验收分别记录工程证据、实际实验和学生本人完成情况。近期第一项任务是学生独立完成 OFDM 与距离–多普勒推导并实现最小 RD 实验。
+
+真实信道或实测数据、Phase 7D 遗留的外存控制器和系统调度、临界轨迹鲁棒性与上板测试均依论文结论、时间及设备条件安排。完整实验优先级、统计设计和个人验收要求见 [Phase 8 路线](PROJECT_PLAN.md#phase-8-asym_f99-论文级验证与独立科研训练)，原硬件验收边界见 [Phase 7D 记录](phase7/phase7d/README.md)。

@@ -1,54 +1,79 @@
 # 6G-ISAC-Lab
 
-## 项目背景
+面向智能交通的 OFDM 通信感知一体化（ISAC）仿真研究。从共享通信波形出发，探索多径、高速移动和相干杂波对通信误码率、目标检测及距离–速度估计的影响，并研究接收端杂波抑制算法的定点实现。
 
-6G-ISAC-Lab 是一个面向智能交通的长期本科生科研项目。在智能交通场景中，通信承担信息传输，感知用于估计目标状态。项目研究基于正交频分复用（OFDM）的 6G 通信感知一体化（ISAC）系统，关注通信和感知如何共享波形及资源，以及共享条件下的性能权衡。
+目前研究重点是动态相干杂波中的低速目标检测，主要方法为因果对称性门控相位斜率补偿（`ASYM_F99`）。现有研究以单站、单天线合成回波为基础。
 
-## 研究目标
+## 主要结果
 
-- 建立适用于所选智能交通场景的 OFDM 通感一体化仿真模型，理解关键假设及其物理意义。
-- 通过可复现的对照实验评估通信与感知性能，结合理论分析解释性能变化，验证总体规划中确定的优化方案。
-- 训练独立开展文献研读、建模、仿真验证和科研表达的能力，为冲刺北京交通大学本部工程硕博做准备。
+### 低速目标检测与杂波抑制
 
-## 当前进度
+在 Phase 6 的完全相干杂波、跨帧走动场景中，`ASYM_F99` 相比无对称性门控的相位补偿提高了确认检出率，同时降低目标误吸收与空场局部虚警。
 
-Phase 0–4 工程验收通过。Phase 4 完成共享帧通感 MVP，以及带宽、观测时长、子载波间隔、调制和资源分配对照。[Phase 4 阶段验收](PROGRESS.md#phase-4-阶段验收与-phase-5-入口)
+| 方法 | 确认检出率 | 目标误吸收率（> 1 dB） | 空场局部虚警数 |
+| --- | ---: | ---: | ---: |
+| 单参考在线配准 | 61.91% | 0.00% | 2,838 |
+| 原历史保护（OLD） | 30.42% | 28.47% | 60 |
+| 无对称性门控的相位补偿（NEW） | 42.70% | 19.58% | 980 |
+| ASYM_F99 | **54.74%** | **8.64%** | **60** |
 
-Phase 5 工程验收通过。共享帧对照覆盖高速 ICI、帧内距离走动、时变两径、同速与差速双目标、LOS/NLOS、时变遮挡及静止杂波，具备 Phase 6 入口条件。[Phase 5 阶段验收](PROGRESS.md#phase-5-阶段验收与-phase-6-入口)
+试验采用 28 GHz 载频、512 个子载波、120 kHz 子载波间隔、256 个 OFDM 符号。每种方法统计 86,016 帧目标评估及 609,280 个独立空场局部待检测单元（CUT），来自 8 个随机组，组内帧与 CUT 存在相关性。单参考的检出率更高，后续还需在独立随机组和可比实测虚警率下评价算法收益。
 
-Phase 6 工程验收通过。完成慢时间去均值与背景归一化复现、杂波展宽/漂移/相干混叠/跨帧走动全链路压测、静态与动态真值门 2×2 分解、杂波锁定与配准失配微观诊断，提出因果 $F(30,30)$ 对称门控相位斜率补偿并完成全量 64 组配对验证、消融、三轴泛化与复杂度统计，具备进入可选 Phase 7 的入口条件。[Phase 6 阶段验收](PROGRESS.md#phase-6-阶段验收与-phase-7-入口)
+![低速目标检测、误吸收和虚警对照](phase6/isac_symmetry_gated_guard_comparison.png)
 
-Phase 7A 工程验收通过。完成 ASYM_F99 自适应链路的 12/16/20 位定点存储精度扫描，逐条复现 Phase 6 浮点归档，16 与 20 位通过全部 96 个汇总配置，推荐 16 位作为已测试范围内的最低可用位宽。[Phase 7A 定点存储精度扫描](PROGRESS.md#phase-7a-定点存储精度扫描asym_f99)
+[算法实现](phase6/ofdm_isac_symmetry_gated_guard.py) · [原始统计](phase6/isac_symmetry_gated_guard_summary.csv) · [泛化与复杂度实验](phase6/ofdm_isac_phase6_generalization_complexity.py)
 
-Phase 7B 工程验收通过。完成配准敏感环节消融与全量混合精度验证，推荐 `ema_template20`（两组 EMA 及路径模板为 20 位，其余存储级为 16 位）。96 个汇总及 768 个逐随机组配置全部通过，最坏逐组配准 RMSE 0.018626 格。[Phase 7B 配准稳定性诊断与混合精度优化](PROGRESS.md#phase-7b-配准稳定性诊断与混合精度优化asym_f99)
+### 定点与 FPGA 参考实现
 
-Phase 7C 工程验收通过。完成 `ema_template20` 的位真整数历史 FFT、配准与 CA-CFAR 链路，标称累加器零溢出、原场景存储零饱和，96 个汇总及 768 个逐随机组配置相对两套基准全部通过。704 个 RD 前端 FFT 代表探针的局部标记一致，352 个有目标探针的检测判决一致。[Phase 7C 位真整数处理链](PROGRESS.md#phase-7c-位真定点-fft配准与-ca-cfarasym_f99)
+- 混合精度方案 `ema_template20` 在 96 个汇总配置与 768 个逐随机组配置上通过规定误差指标。
+- 整数 RD 前端验证覆盖 704 条轨迹的 84,480 帧，最大 RMSE 为 0.00020013，最大分量误差为 1 LSB，原场景无饱和。闭环复查发现 4 次新增漏检，均位于已知 F99 临界轨迹。
+- ECP5-85F 上六通道 RD 与 ASYM_F99 自适应顶层的布线 Fmax 分别为 108.73 MHz 和 104.69 MHz。100 MHz 下 RD 的无停顿及压力延迟分别为 2.880 ms 和 3.587 ms，压力场景超过 3.1 ms 帧间隔。持续端到端吞吐、外存调度和板级实测仍待验证。
 
-Phase 7D 完成全量数值与参考 RTL 验收。84,480/84,480 帧、704 条轨迹完整；RD 最大 RMSE 0.00020013、最大 1 LSB、零饱和，开环检测 21,079/21,079 无翻转。闭环 4 次检出及 4 次局部标记变化均集中于已知 F99 临界轨迹。6 通道 RD 和自适应 RTL 夹具全部零失配，ECP5-85F 布线 Fmax 分别为 108.73/104.69 MHz，六通道 100 MHz 约束通过。100 MHz RD 理想/压力延迟分别 2.880/3.587 ms，后者超 3.1 ms；六通道与自适应同片 DSP 预算为 162/156。49/49 项测试通过。外存控制器、系统调度及上板实测仍待验证。[Phase 7D 验收与复现](phase7/phase7d/README.md)
+[定点性能汇总](phase7/phase7b/mixed_precision_summary.csv) · [位真整数链路](phase7/phase7c/) · [FPGA 参考实现与复现](phase7/phase7d/README.md)
 
-- [Phase 0 正弦与 FFT 实验](phase0/day1_sine_fft_starter.ipynb)
-- [Phase 1 BPSK 无噪声基线](phase1/bpsk_noiseless.ipynb)
-- [Phase 1 BPSK AWGN 实验](phase1/bpsk_awgn.ipynb) · [BER 曲线](phase1/bpsk_awgn_ber.png) · [误码统计](phase1/bpsk_awgn_ber.csv)
-- [Phase 1 Gray QPSK AWGN 实验](phase1/qpsk_awgn.ipynb) · [星座图](phase1/qpsk_awgn_constellation.png) · [BER 对照曲线](phase1/qpsk_awgn_ber.png) · [误码统计](phase1/qpsk_awgn_ber.csv)
-- [Phase 1 Gray 16QAM AWGN 实验](phase1/qam16_awgn.ipynb) · [星座图](phase1/qam16_awgn_constellation.png) · [BER/SER 对照图](phase1/qam16_awgn_ber_ser.png) · [误码统计](phase1/qam16_awgn_stats.csv)
-- [Phase 1 相干 BPSK 平坦瑞利实验](phase1/bpsk_rayleigh.ipynb) · [BER 对照图](phase1/bpsk_rayleigh_ber.png) · [误码统计](phase1/bpsk_rayleigh_ber.csv)
-- [Phase 1 BPSK 两径衰落实验](phase1/bpsk_two_path.ipynb) · [冲激与频率响应](phase1/bpsk_two_path_impulse_response.png) · [BER 对照图](phase1/bpsk_two_path_ber.png) · [误码统计](phase1/bpsk_two_path_ber.csv)
-- [Phase 1 基线复核脚本](phase1/verify_baselines.py)
-- [Phase 2 OFDM 与 ZF 实验](phase2/ofdm_minimal.ipynb) · [最小链路验收](phase2/ofdm_minimal_checks.csv) · [ZF 对照结果](phase2/ofdm_zf_checks.csv)
-- [导频 LS 频响对照](phase2/ofdm_pilot_response.png) · [复频响 CSV](phase2/ofdm_pilot_response.csv) · [误码及 EVM](phase2/ofdm_pilot_ber.csv)
-- [导频 LS-ZF AWGN 曲线](phase2/ofdm_pilot_awgn_curves.png) · [NMSE、BER、EVM 统计](phase2/ofdm_pilot_awgn_stats.csv)
-- [ZF/MMSE 全带对照](phase2/ofdm_zf_mmse_curves.png) · [近深衰落频点](phase2/ofdm_zf_mmse_near_null.png) · [统计 CSV](phase2/ofdm_zf_mmse_stats.csv)
-- [Phase 2 CFO 与多普勒实验](phase2/ofdm_cfo_doppler.ipynb) · [CFO 统计](phase2/ofdm_cfo_checks.csv) · [多普勒统计](phase2/ofdm_doppler_checks.csv) · [CFO 效应图](phase2/ofdm_cfo_effects.png) · [多普勒效应图](phase2/ofdm_doppler_effects.png)
-- [Phase 3 单站 OFDM 感知基线与 CFAR](phase3/ofdm_sensing_baseline.ipynb) · [距离–多普勒图](phase3/sensing_rd_maps.png) · [窗函数与分辨图](phase3/sensing_window_resolution.png) · [CFAR 性能图](phase3/sensing_cfar_performance.png) · [单目标 CSV](phase3/sensing_single_target_checks.csv) · [双目标与带宽 CSV](phase3/sensing_two_target_resolution.csv) · [多目标与 CFAR CSV](phase3/sensing_multi_target_cfar.csv)
-- [Phase 4 共享帧通感 MVP](phase4/ofdm_isac_mvp.ipynb) · [距离–多普勒图](phase4/isac_range_doppler.png) · [无噪声验收 CSV](phase4/isac_noiseless_checks.csv) · [带噪联合指标 CSV](phase4/isac_joint_metrics.csv) · [纯噪声虚警 CSV](phase4/isac_noise_only_cfar.csv) · [带宽/时长/间隔/调制/资源分配脚本](phase4/)
-- [Phase 5 高动态、多径与遮挡对照](phase5/)：[高速 ICI](phase5/ofdm_isac_high_mobility.py)（[图](phase5/isac_velocity_comparison.png)） · [帧内距离走动](phase5/ofdm_isac_range_walk.py)（[图](phase5/isac_range_walk_comparison.png)） · [时变两径](phase5/ofdm_isac_two_path.py)（[图](phase5/isac_two_path_comparison.png)） · [双目标同速](phase5/ofdm_isac_multi_target.py)（[图](phase5/isac_multi_target_comparison.png)） · [双目标差速](phase5/ofdm_isac_relative_velocity.py)（[图](phase5/isac_relative_velocity_comparison.png)） · [弱目标 LOS/NLOS 遮挡](phase5/ofdm_isac_los_nlos.py)（[图](phase5/isac_los_nlos_comparison.png)） · [遮挡与静止杂波](phase5/ofdm_isac_blockage_clutter.py)（[图](phase5/isac_blockage_clutter_comparison.png)）
-- [Phase 6 抗杂波专题深化、消融与泛化](phase6/)（26 脚本 / 68 CSV / 23 图）：[去均值与背景归一化](phase6/ofdm_isac_average_removal.py) · [分路径配准与斜率补偿](phase6/ofdm_isac_phase_slope_guard.py) · [跨帧距离走动](phase6/ofdm_isac_interframe_range_walk.py) · [静态/动态门 2×2 分解](phase6/ofdm_isac_gate_decomposition.py)（[图](phase6/isac_gate_decomposition_comparison.png)） · [杂波锁定与失配诊断](phase6/ofdm_isac_mismatch_diagnosis.py)（[图](phase6/isac_mismatch_diagnosis_comparison.png)） · [因果 $F(30,30)$ 对称门控改进](phase6/ofdm_isac_symmetry_gated_guard.py)（[图](phase6/isac_symmetry_gated_guard_comparison.png)） · [泛化与复杂度基准](phase6/ofdm_isac_phase6_generalization_complexity.py)（[图](phase6/isac_phase6_generalization_complexity.png)）
-- [Phase 7A 定点存储精度扫描](phase7/)：[扫描脚本](phase7/ofdm_isac_fixed_point.py) · [性能汇总](phase7/isac_fixed_point_summary.csv) · [数值误差](phase7/isac_fixed_point_numeric_summary.csv) · [位宽验收表](phase7/isac_fixed_point_decision.csv) · [对照图](phase7/isac_fixed_point_comparison.png)
-- [Phase 7B 配准稳定性诊断与混合精度优化](phase7/phase7b/)：[消融统计](phase7/phase7b/mixed_precision_diagnosis_ranking.csv) · [门限诊断](phase7/phase7b/mixed_precision_gate_probe.csv) · [位宽决策表](phase7/phase7b/mixed_precision_decision.csv) · [全量对照图](phase7/phase7b/mixed_precision_comparison.png)
-- [Phase 7C 位真整数链路](phase7/phase7c/)：[整数核](phase7/phase7c/bittrue_kernel.cs) · [累加器宽度](phase7/phase7c/bittrue_accumulator_summary.csv) · [门限敏感性](phase7/phase7c/bittrue_threshold_summary.csv) · [决策表](phase7/phase7c/bittrue_decision.csv) · [对照图](phase7/phase7c/bittrue_comparison.png)
-- [Phase 7D RD 与 FPGA 参考实现](phase7/phase7d/README.md) · [逐帧汇总](phase7/phase7d/rd_frame_summary.csv) · [闭环汇总](phase7/phase7d/closed_loop_summary.csv) · [六通道布线](phase7/phase7d/evidence/rd_frame_parallel_pnr.json) · [集成顶层布线](phase7/phase7d/evidence/asym_f99_top_release_tw40_pnr.json)
-- [自动化验收测试](tests/)（13 模块 / 49 测试全通过）：`test_phase0_fft.py` · `test_phase2_cfo_doppler.py` · `test_phase3_sensing.py` · `test_phase4_isac_mvp.py` · `test_phase5_mobility_multipath.py` · `test_phase6_motion_scoring.py` · `test_phase6_gate_decomposition.py` · `test_phase6_mismatch_diagnosis.py` · `test_phase6_symmetry_gated_guard.py` · `test_phase7_fixed_point.py` · `test_phase7_mixed_precision.py` · `test_phase7_bittrue.py` · `test_phase7_rd_rtl.py`
+## 运行实验
 
-- [AGENTS.md](AGENTS.md) · 日常执行与科研规范
-- [PROJECT_PLAN.md](PROJECT_PLAN.md) · 科研总体规划
-- [PROGRESS.md](PROGRESS.md) · 当前阶段与进度记录
+基础实验使用 Python、NumPy、SciPy、Matplotlib 和 Jupyter Notebook。以下命令以 Windows PowerShell、Python 3.11 为例，在仓库根目录执行。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m ipykernel install --user --name isac-lab --display-name "Python (ISAC Lab)"
+```
+
+使用支持 Jupyter 的编辑器打开 [共享帧 OFDM-ISAC Notebook](phase4/ofdm_isac_mvp.ipynb)，选择上述内核并运行各单元。可先从 [FFT 实验](phase0/day1_sine_fft_starter.ipynb) 或 [OFDM 收发](phase2/ofdm_minimal.ipynb) 熟悉信号处理链路。
+
+复跑数字通信基线及其理论对照。脚本检查原始计数、理论值和保存的图表，瑞利衰落的实测噪声方差浮点容限为 $10^{-12}$：
+
+```powershell
+.\.venv\Scripts\python.exe phase1/verify_baselines.py
+```
+
+运行全仓回归测试（2026-12-26 实测 49 项全部通过，Phase 7C 整数参考核需要 Windows .NET Framework 64 位 C# 编译器）：
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Phase 6 大规模配对实验及 Phase 7 硬件验证的参数、历史运行环境和命令见 [实验记录](PROGRESS.md) 与 [Phase 7D 复现说明](phase7/phase7d/README.md)。历史参考环境为 Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2。完整硬件实验另需 C#、Numba、Icarus Verilog、Yosys 和 nextpnr-ecp5。
+
+## 实验索引
+
+| 阶段 | 主题 | 代表入口或结果 |
+| --- | --- | --- |
+| [0](phase0/) | FFT 与频点验证 | [Notebook](phase0/day1_sine_fft_starter.ipynb) |
+| [1](phase1/) | BPSK、QPSK、16QAM、AWGN 与衰落信道 | [AWGN BER](phase1/bpsk_awgn_ber.png) · [16QAM BER/SER](phase1/qam16_awgn_ber_ser.png) |
+| [2](phase2/) | OFDM 收发、信道估计、ZF/MMSE 与频偏 | [OFDM Notebook](phase2/ofdm_minimal.ipynb) · [频偏与多普勒](phase2/ofdm_cfo_doppler.ipynb) |
+| [3](phase3/) | 单站感知、距离–多普勒处理与 CA-CFAR | [感知 Notebook](phase3/ofdm_sensing_baseline.ipynb) · [RD 谱](phase3/sensing_rd_maps.png) |
+| [4](phase4/) | 共享波形与资源、带宽及观测时长对照 | [ISAC Notebook](phase4/ofdm_isac_mvp.ipynb) · [RD 谱](phase4/isac_range_doppler.png) |
+| [5](phase5/) | 高动态、多径、多目标及遮挡 | [高速 ICI](phase5/ofdm_isac_high_mobility.py) · [遮挡与杂波](phase5/ofdm_isac_blockage_clutter.py) |
+| [6](phase6/) | 杂波建模、配准、目标保护及 ASYM_F99 | [机制诊断](phase6/ofdm_isac_mismatch_diagnosis.py) · [门控算法](phase6/ofdm_isac_symmetry_gated_guard.py) |
+| [7](phase7/) | 定点分析、混合精度、位真整数链路与 RTL | [精度扫描](phase7/ofdm_isac_fixed_point.py) · [FPGA 参考实现](phase7/phase7d/README.md) |
+
+`tests/` 保存自动化回归测试，`notes/` 保存文献研读记录。各阶段目录同时保存相应仿真脚本、图表和统计 CSV。
+
+## 研究进展与局限
+
+截至 2026-12-26，Phase 0–7 已完成原定软件与参考 RTL 验证，现进入 Phase 8A。2027 年上半年计划重点开展 F99 统计门限的经验检验、外部算法公平对照、独立随机组验证和新场景泛化，形成论文初稿。Phase 8 实验及独立学习任务尚未完成。
+
+[研究计划](PROJECT_PLAN.md) · [实验日志与复现记录](PROGRESS.md) · [Phase 8 研究设计及独立训练安排](PROJECT_PLAN.md#phase-8-asym_f99-论文级验证与独立科研训练)

@@ -32,6 +32,19 @@ def stdout(notebook):
     ]
 
 
+def compare_rayleigh_csv(expected, actual):
+    # BLAS reduction order can change the last bits of the observed variances.
+    with expected.open(encoding="utf-8", newline="") as reference, actual.open(encoding="utf-8", newline="") as result:
+        reference_reader = csv.DictReader(reference)
+        result_reader = csv.DictReader(result)
+        assert reference_reader.fieldnames == result_reader.fieldnames
+        for reference_row, result_row in zip(reference_reader, result_reader, strict=True):
+            for field in ("noise_i_variance_observed", "noise_q_variance_observed"):
+                np.testing.assert_allclose(float(result_row.pop(field)), float(reference_row.pop(field)),
+                                           rtol=0, atol=1e-12)
+            assert result_row == reference_row
+
+
 def compare_statistics(directory):
     def load(filename):
         with (directory / filename).open(encoding="utf-8", newline="") as stream:
@@ -92,7 +105,9 @@ def main():
             assert stdout(original) == expected_stdout, name
             for filename in files:
                 expected, actual = BASE / filename, output_dir / filename
-                if expected.suffix == ".csv":
+                if filename == "bpsk_rayleigh_ber.csv":
+                    compare_rayleigh_csv(expected, actual)
+                elif expected.suffix == ".csv":
                     assert actual.read_text(encoding="utf-8") == expected.read_text(encoding="utf-8"), filename
                 else:
                     assert actual.read_bytes() == expected.read_bytes(), filename

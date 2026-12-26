@@ -14,3 +14,6 @@ dist/
 # Windows
 Thumbs.db
 Desktop.ini
+
+# Local research workflow instructions
+/AGENTS.md
