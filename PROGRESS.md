@@ -14,6 +14,8 @@
 
 [复现指南](docs/REPRODUCE.md) · [贡献与证据说明](docs/CONTRIBUTIONS.md) · [Phase 4 总结](#phase-4-阶段验收与-phase-5-入口) · [Phase 5 总结](#phase-5-阶段验收与-phase-6-入口) · [Phase 6 总结](#phase-6-阶段验收与-phase-7-入口) · [Phase 7D](#phase-7d-rd-前端逐帧验证及-fpga-rtl-验收)
 
+2026-12-26，首次 GitHub Actions 运行中，`ubuntu-latest` 已使用 Ubuntu 26.04，Python 3.11.8 在该镜像上不可用，任务在环境安装阶段失败。回归工作流调整为 Ubuntu 24.04 并使用 Python 3.11 系列可用补丁版本，依赖锁定和所有科研代码保持原样。
+
 ### 历史阶段纪要
 
 <details>

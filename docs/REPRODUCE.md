@@ -30,7 +30,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg
 
 Windows 的 Phase 7C 编译回归依赖 `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe`。非 Windows 平台自动跳过该编译测试，仍执行其他 Python 数值测试和已归档的证据一致性检查。
 
-2026-12-26，在全新 Windows x64 / Python 3.11.8 环境执行上述回归，51/51 项通过（21.788 s），`pip check` 无冲突。[GitHub Actions 工作流](../.github/workflows/regression.yml) 配置 Windows 和 Ubuntu 的相同回归入口。Ubuntu、macOS 以及远端 Actions 本次未实际运行。
+2026-12-26，在全新 Windows x64 / Python 3.11.8 环境执行上述回归，51/51 项通过（21.788 s），`pip check` 无冲突。[GitHub Actions 工作流](../.github/workflows/regression.yml) 配置 Windows 和 Ubuntu 24.04 的相同回归入口，使用 Python 3.11 系列以适配 GitHub 托管运行器可用的补丁版本。原 Windows 参考环境仍为 Python 3.11.8。远端运行结果以 Actions 日志为准。macOS 本次未实际运行。
 
 ## Phase 1 基线复跑
 
