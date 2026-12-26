@@ -7,7 +7,7 @@ import numpy as np
 
 from ofdm_isac_background_normalization import (
     ALL_METHODS, CLUTTER_BINS, CLUTTER_DB, CLUTTER_PHASE_KEY, DATA_KEY, SENSING_KEY,
-    SENSING_SNR_DB, background_gain, clutter_spectrum, load_mvp, mean_power, plt,
+    SENSING_SNR_DB, background_gain, clutter_spectrum, load_mvp, create_mvp_model, mean_power, plt,
     projected_detector, random_phases, rd_spectrum, rng, scored_maps, static_clutter, strongest_peaks,
 )
 from ofdm_isac_clutter_range_drift import DRIFT_REGIONS, local_masks, receive, shift_clutter
@@ -213,8 +213,7 @@ def verify_zero(metrics, false_rows):
 
 
 def main():
-    mvp = {}
-    exec(load_mvp(), mvp)
+    mvp = create_mvp_model()
     shape = (mvp["N_SUBCARRIERS"], mvp["N_SYMBOLS"])
     trials = mvp["N_TRIALS"]
     tx = mvp["qpsk_map"](rng(mvp, DATA_KEY).integers(0, 2, size=(*shape, 2), dtype=np.int8))

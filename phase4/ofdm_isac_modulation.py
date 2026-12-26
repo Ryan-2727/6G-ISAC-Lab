@@ -11,7 +11,7 @@ from ofdm_isac_sweeps import (
     SNR_POINTS_DB,
     TARGET_RANGE_M,
     TARGET_VELOCITY_M_S,
-    load_mvp,
+    load_mvp, create_mvp_model,
     plt,
     verify_mvp_reference,
 )
@@ -261,8 +261,7 @@ def plot_results(classes, sensing):
 
 
 def main():
-    model = {}
-    exec(load_mvp(), model)
+    model = create_mvp_model()
     tables = [[] for _ in range(4)]
     for modulation in ("QPSK", "16QAM"):
         result = simulate(model, modulation)

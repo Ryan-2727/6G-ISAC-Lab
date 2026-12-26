@@ -35,8 +35,7 @@ CELLS = (
 
 def prepare_targets(directory):
     """Build deterministic fixed-range and range-walk target echoes plus both truth histories."""
-    mvp = {}
-    exec(shared.load_mvp(), mvp)
+    mvp = shared.create_mvp_model()
     shape = (mvp["N_SUBCARRIERS"], mvp["N_SYMBOLS"])
     tx = mvp["qpsk_map"](shared.rng(mvp, shared.DATA_KEY).integers(0, 2, size=(*shape, 2), dtype=np.int8))
     case = shared.accepted_case(mvp, tx, mvp["DELTA_V_M_S"])

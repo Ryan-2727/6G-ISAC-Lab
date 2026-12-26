@@ -15,7 +15,7 @@ sys.path.insert(0, str(PHASE5_DIR))
 from ofdm_isac_blockage_clutter import CLUTTER_BINS, OFFSETS, SPEED_POINTS, static_clutter
 from ofdm_isac_high_mobility import (
     DATA_KEY, NOISE_ONLY_KEY, PHASE4_DIR, SENSING_KEY, SENSING_SNR_DB,
-    load_mvp, mean_power, plt, rng,
+    load_mvp, create_mvp_model, mean_power, plt, rng,
 )
 from ofdm_isac_multi_target import MAIN, N_CANDIDATES, WEAK, associate, conditional_errors, strongest_peaks
 from ofdm_isac_relative_velocity import ECHO_LABELS, build_scenarios, rd_spectrum
@@ -245,8 +245,7 @@ def plot_results(summary, rows):
 
 
 def main():
-    mvp = {}
-    exec(load_mvp(), mvp)
+    mvp = create_mvp_model()
     paper = paper_reproduction(mvp)
     shape = (mvp["N_SUBCARRIERS"], mvp["N_SYMBOLS"])
     tx_grid = mvp["qpsk_map"](rng(mvp, DATA_KEY).integers(0, 2, size=(*shape, 2), dtype=np.int8))

@@ -11,7 +11,7 @@ from scipy.stats import binomtest
 
 OUTPUT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(OUTPUT_DIR.parent / "phase4"))
-from ofdm_isac_sweeps import PHASE4_DIR, TARGET_RANGE_M, load_mvp, plt
+from ofdm_isac_sweeps import PHASE4_DIR, TARGET_RANGE_M, load_mvp, create_mvp_model, plt
 
 
 COMM_SNR_DB, SENSING_SNR_DB = 12.0, -34.0
@@ -204,8 +204,7 @@ def plot_comparison(metrics, checks):
 
 
 def main():
-    mvp = {}
-    exec(load_mvp(), mvp)
+    mvp = create_mvp_model()
     n, m = mvp["N_SUBCARRIERS"], mvp["N_SYMBOLS"]
     tx_bits = rng(mvp, DATA_KEY).integers(0, 2, size=(n, m, 2), dtype=np.int8)
     tx_grid = mvp["qpsk_map"](tx_bits)

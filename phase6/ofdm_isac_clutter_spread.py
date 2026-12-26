@@ -9,7 +9,7 @@ from scipy.stats import binomtest
 
 from ofdm_isac_average_removal import (
     CLUTTER_BINS, DATA_KEY, MAIN, METHODS, SENSING_KEY, SENSING_SNR_DB, WEAK,
-    associate, build_scenarios, load_mvp, mean_power, plt, projected_detector,
+    associate, build_scenarios, load_mvp, create_mvp_model, mean_power, plt, projected_detector,
     rd_spectrum, rng, static_clutter, strongest_peaks, verify_noise,
 )
 
@@ -147,8 +147,7 @@ def plot_results(metrics, noise):
 
 
 def main():
-    mvp = {}
-    exec(load_mvp(), mvp)
+    mvp = create_mvp_model()
     shape = (mvp["N_SUBCARRIERS"], mvp["N_SYMBOLS"])
     trials = mvp["N_TRIALS"]
     tx_grid = mvp["qpsk_map"](rng(mvp, DATA_KEY).integers(0, 2, size=(*shape, 2), dtype=np.int8))

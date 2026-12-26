@@ -1,13 +1,18 @@
 """Re-execute and verify the six Phase 1 reference notebooks."""
 
 import asyncio
+import argparse
 import csv
+import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
 import nbformat
 from nbclient import NotebookClient
+from jupyter_client import AsyncKernelManager
+from jupyter_client.kernelspec import KernelSpecManager
+from matplotlib.image import imread
 import numpy as np
 from scipy.special import ndtr
 
@@ -90,18 +95,34 @@ def compare_statistics(directory):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--numeric-only", action="store_true",
+                        help="verify numerical results and PNG readability without requiring identical PNG bytes")
+    args = parser.parse_args()
     if sys.platform == "win32":
         asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
     with TemporaryDirectory(prefix="phase1_review_") as scratch:
         output_dir = Path(scratch)
+        kernel_dir = output_dir / "kernels" / "isac-review"
+        kernel_dir.mkdir(parents=True)
+        (kernel_dir / "kernel.json").write_text(json.dumps({
+            "argv": [sys.executable, "-m", "ipykernel_launcher", "-f", "{connection_file}"],
+            "display_name": "ISAC review", "language": "python",
+            "env": {"IPYTHONDIR": str(output_dir / "ipython")},
+        }), encoding="utf-8")
+        kernel_specs = KernelSpecManager(kernel_dirs=[str(kernel_dir.parent)], ensure_native_kernel=False)
+        print(f"Notebook kernel: {sys.executable}", flush=True)
+        print("Figure check: " + ("PNG readability" if args.numeric_only else "byte identity"), flush=True)
         for name, files in EXPERIMENTS:
             original = nbformat.read(BASE / f"{name}.ipynb", as_version=4)
             nbformat.validate(original)
             expected_stdout = stdout(original)
+            manager = AsyncKernelManager(kernel_name="isac-review", kernel_spec_manager=kernel_specs,
+                                         connection_file=str(output_dir / f"{name}-kernel.json"))
             NotebookClient(
-                original, kernel_name="python3", timeout=120, record_timing=False,
+                original, km=manager, timeout=120, record_timing=False,
                 resources={"metadata": {"path": scratch}},
-            ).execute()
+            ).execute(cleanup_kc=True)
             assert stdout(original) == expected_stdout, name
             for filename in files:
                 expected, actual = BASE / filename, output_dir / filename
@@ -109,6 +130,9 @@ def main():
                     compare_rayleigh_csv(expected, actual)
                 elif expected.suffix == ".csv":
                     assert actual.read_text(encoding="utf-8") == expected.read_text(encoding="utf-8"), filename
+                elif args.numeric_only:
+                    pixels = imread(actual)
+                    assert pixels.size > 0 and np.all(np.isfinite(pixels)), filename
                 else:
                     assert actual.read_bytes() == expected.read_bytes(), filename
             print(f"{name}: fresh kernel, assertions and {len(files)} saved artifacts verified.", flush=True)

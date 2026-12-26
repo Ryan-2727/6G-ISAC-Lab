@@ -2,7 +2,7 @@
 
 面向智能交通的 OFDM 通信感知一体化（ISAC）仿真研究。从共享通信波形出发，探索多径、高速移动和相干杂波对通信误码率、目标检测及距离–速度估计的影响，并研究接收端杂波抑制算法的定点实现。
 
-目前研究重点是动态相干杂波中的低速目标检测，主要方法为因果对称性门控相位斜率补偿（`ASYM_F99`）。现有研究以单站、单天线合成回波为基础。
+目前研究重点是动态相干杂波中的低速目标检测，候选方法为因果对称性门控相位斜率补偿（`ASYM_F99`）。现有研究以单站、单天线合成回波为基础，主要性能结论仍待独立数据与文献方法对照验证。
 
 ## 主要结果
 
@@ -10,24 +10,29 @@
 
 在 Phase 6 的完全相干杂波、跨帧走动场景中，`ASYM_F99` 相比无对称性门控的相位补偿提高了确认检出率，同时降低目标误吸收与空场局部虚警。
 
-| 方法 | 确认检出率 | 目标误吸收率（> 1 dB） | 空场局部虚警数 |
-| --- | ---: | ---: | ---: |
-| 单参考在线配准 | 61.91% | 0.00% | 2,838 |
-| 原历史保护（OLD） | 30.42% | 28.47% | 60 |
-| 无对称性门控的相位补偿（NEW） | 42.70% | 19.58% | 980 |
-| ASYM_F99 | **54.74%** | **8.64%** | **60** |
+| 方法 | 确认检出率 | 误吸收率（> 1 dB） | 空场局部虚警数 | 移除当前目标后局部标记数 |
+| --- | ---: | ---: | ---: | ---: |
+| 单参考在线配准 | 61.91% | 0.00% | 2,838 | 33,994 |
+| 未保护分路径配准 | 30.45% | 28.47% | 60 | 894 |
+| 原历史保护（OLD） | 30.42% | 28.47% | 60 | 894 |
+| 无对称性门控的相位补偿（NEW） | 42.70% | 19.58% | 980 | 16,386 |
+| ASYM_F99 | 54.74% | 8.64% | 60 | 2,163 |
+| F995 门限消融 | 54.69% | 8.79% | 60 | 1,983 |
+| TRI_MED 消融 | 22.73% | 12.83% | 63 | 668 |
 
-试验采用 28 GHz 载频、512 个子载波、120 kHz 子载波间隔、256 个 OFDM 符号。每种方法统计 86,016 帧目标评估及 609,280 个独立空场局部待检测单元（CUT），来自 8 个随机组，组内帧与 CUT 存在相关性。单参考的检出率更高，后续还需在独立随机组和可比实测虚警率下评价算法收益。
+试验采用 28 GHz 载频、512 个子载波、120 kHz 子载波间隔、256 个 OFDM 符号、3.1 ms 跨帧间隔。数据为既有 8 个随机组的四种初相偏移、第 65–120 帧的汇总。前两项率的分母为每种方法 86,016 帧评估；空场虚警及移除当前目标后局部标记的分母分别是 609,280 和 7,311,360 个局部待检测单元（CUT）。组内帧与 CUT 存在相关性。
 
-![低速目标检测、误吸收和虚警对照](phase6/isac_symmetry_gated_guard_comparison.png)
+确认检出定义为在真值关联范围内有目标时检出、移除当前目标且保持接收器历史时不出现同位置检出的帧。误吸收率统计目标功率受历史背景更新衰减超过 1 dB 的帧。空场虚警与移除当前目标后局部标记分别反映空场流和含目标历史的反事实评价。
 
-[算法实现](phase6/ofdm_isac_symmetry_gated_guard.py) · [原始统计](phase6/isac_symmetry_gated_guard_summary.csv) · [泛化与复杂度实验](phase6/ofdm_isac_phase6_generalization_complexity.py)
+单参考的检出率最高，ASYM_F99 与 OLD 的空场虚警数相同，但移除当前目标后局部标记更多。F99 使用指数加权有效样本数对应的近似 F 分布门限，实际门控率待检验。当前结果来自开发用合成场景，仍需独立随机组和可比实测虚警率下的评价。
+
+[四种保护/消融方法的组间中位数与最小–最大范围图](phase6/isac_symmetry_gated_guard_comparison.png) · [算法实现](phase6/ofdm_isac_symmetry_gated_guard.py) · [汇总数据](phase6/isac_symmetry_gated_guard_summary.csv) · [逐组数据](phase6/isac_symmetry_gated_guard_groups.csv) · [泛化与复杂度实验](phase6/ofdm_isac_phase6_generalization_complexity.py)
 
 ### 定点与 FPGA 参考实现
 
 - 混合精度方案 `ema_template20` 在 96 个汇总配置与 768 个逐随机组配置上通过规定误差指标。
-- 整数 RD 前端验证覆盖 704 条轨迹的 84,480 帧，最大 RMSE 为 0.00020013，最大分量误差为 1 LSB，原场景无饱和。闭环复查发现 4 次新增漏检，均位于已知 F99 临界轨迹。
-- ECP5-85F 上六通道 RD 与 ASYM_F99 自适应顶层的布线 Fmax 分别为 108.73 MHz 和 104.69 MHz。100 MHz 下 RD 的无停顿及压力延迟分别为 2.880 ms 和 3.587 ms，压力场景超过 3.1 ms 帧间隔。持续端到端吞吐、外存调度和板级实测仍待验证。
+- 整数 RD 前端验证覆盖 704 条代表轨迹的 84,480 帧，匹配网格由已有 RD 域数据逆变换重构，最大 RMSE 为 0.00020013（归一化幅度），最大分量误差为 1 LSB（Q18 F11），原场景无饱和。闭环复查发现 4 次新增漏检，均位于已知 F99 临界轨迹。
+- ECP5-85F 上六通道 RD 与 ASYM_F99 自适应顶层的布线 Fmax 分别为 108.73 MHz 和 104.69 MHz。100 MHz 下 RD 的无停顿及压力延迟分别为 2.880 ms 和 3.587 ms，压力场景超过 3.1 ms 帧间隔；两模块合计 DSP 为 162/156。外部增益参数的完整供给、持续端到端吞吐、外存调度和板级实测仍待验证。
 
 [定点性能汇总](phase7/phase7b/mixed_precision_summary.csv) · [位真整数链路](phase7/phase7c/) · [FPGA 参考实现与复现](phase7/phase7d/README.md)
 
@@ -37,25 +42,27 @@
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m ipykernel install --user --name isac-lab --display-name "Python (ISAC Lab)"
+.\.venv\Scripts\python.exe -m pip install -r requirements-windows-py311.txt
+.\.venv\Scripts\python.exe -m pip check
 ```
 
-使用支持 Jupyter 的编辑器打开 [共享帧 OFDM-ISAC Notebook](phase4/ofdm_isac_mvp.ipynb)，选择上述内核并运行各单元。可先从 [FFT 实验](phase0/day1_sine_fft_starter.ipynb) 或 [OFDM 收发](phase2/ofdm_minimal.ipynb) 熟悉信号处理链路。
+使用支持 Jupyter 的编辑器打开 [共享帧 OFDM-ISAC Notebook](phase4/ofdm_isac_mvp.ipynb)，选择项目虚拟环境并运行各单元。共享模型可以直接从 [phase4/isac_model.py](phase4/isac_model.py) 导入。
 
-复跑数字通信基线及其理论对照。脚本检查原始计数、理论值和保存的图表，瑞利衰落的实测噪声方差浮点容限为 $10^{-12}$：
+复跑数字通信基线及其理论对照，脚本自动使用当前 Python 解释器运行独立 Notebook 内核。跨绘图环境可使用 `--numeric-only`，核对数值并检查 PNG 可读性。
 
 ```powershell
 .\.venv\Scripts\python.exe phase1/verify_baselines.py
 ```
 
-运行全仓回归测试（2026-12-26 实测 49 项全部通过，Phase 7C 整数参考核需要 Windows .NET Framework 64 位 C# 编译器）：
+运行全仓回归测试。2026-12-26 在全新 Windows 环境验证 51/51 项通过。Phase 7C 整数参考核需要 Windows .NET Framework 64 位 C# 编译器，其他平台跳过此编译测试。归档检查与完整实验重跑的区别见[复现指南](docs/REPRODUCE.md)。
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Phase 6 大规模配对实验及 Phase 7 硬件验证的参数、历史运行环境和命令见 [实验记录](PROGRESS.md) 与 [Phase 7D 复现说明](phase7/phase7d/README.md)。历史参考环境为 Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3、Matplotlib 3.11.2。完整硬件实验另需 C#、Numba、Icarus Verilog、Yosys 和 nextpnr-ecp5。
+历史参考环境为 Python 3.11.8，已固定 Python 直接依赖及 Windows x64 完整依赖清单。完整硬件实验另需 C#、Numba、Icarus Verilog、Yosys 和 nextpnr-ecp5。
+
+[Windows / Linux 复现指南](docs/REPRODUCE.md) · [回归工作流](.github/workflows/regression.yml) · [Phase 7D 硬件复现](phase7/phase7d/README.md)
 
 ## 实验索引
 
@@ -74,6 +81,6 @@ Phase 6 大规模配对实验及 Phase 7 硬件验证的参数、历史运行环
 
 ## 研究进展与局限
 
-截至 2026-12-26，Phase 0–7 已完成原定软件与参考 RTL 验证，现进入 Phase 8A。2027 年上半年计划重点开展 F99 统计门限的经验检验、外部算法公平对照、独立随机组验证和新场景泛化，形成论文初稿。Phase 8 实验及独立学习任务尚未完成。
+截至 2026-12-26，Phase 0–7 已完成原定软件与参考 RTL 验证。当前项目状态为既有成果整理、归档与复现维护，新增研究暂未安排。现有成果包含协作和 AI 辅助工作，个人独立研究及外部评审证据仍待积累。
 
-[研究计划](PROJECT_PLAN.md) · [实验日志与复现记录](PROGRESS.md) · [Phase 8 研究设计及独立训练安排](PROJECT_PLAN.md#phase-8-asym_f99-论文级验证与独立科研训练)
+[研究计划](PROJECT_PLAN.md) · [实验日志与复现记录](PROGRESS.md) · [贡献与证据说明](docs/CONTRIBUTIONS.md)

@@ -1,6 +1,7 @@
 """Regression checks for symmetry-gated phase-slope compensation, generalization, and complexity."""
 
 import csv
+from collections import defaultdict
 import sys
 import unittest
 from pathlib import Path
@@ -94,6 +95,36 @@ class Phase6SymmetryGatedAndGeneralizationTest(unittest.TestCase):
         with (phase6 / "isac_phase6_complexity.csv").open(encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
                 self.assertGreater(float(r["total_120f_ms"]), 0.0)
+
+    def test_saved_summary_matches_group_records(self):
+        phase6 = ROOT / "phase6"
+        groups = defaultdict(list)
+        with (phase6 / f"{SYM_PREFIX}_groups.csv").open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream):
+                if row["phase"] == "late":
+                    groups[row["metric"], row["method"]].append(row)
+
+        self.assertEqual(len(groups), 28)
+        expected_pairs = {(str(rep), str(offset)) for rep in range(1, 9) for offset in (0, 90, 180, 270)}
+        for rows in groups.values():
+            self.assertEqual(len(rows), 32)
+            self.assertEqual({(row["replicate"], row["clutter_initial_phase_deg"]) for row in rows}, expected_pairs)
+
+        with (phase6 / f"{SYM_PREFIX}_summary.csv").open(encoding="utf-8", newline="") as stream:
+            summaries = list(csv.DictReader(stream))
+        self.assertEqual({(row["metric"], row["method"], float(row["coherence"])) for row in summaries},
+                         {(metric, method, rho) for metric, method in groups for rho in (0.925, 1.0)})
+        self.assertEqual(len(summaries), 56)
+        for row in summaries:
+            rho = float(row["coherence"])
+            tag = "0925" if rho == 0.925 else "100"
+            rows = groups[row["metric"], row["method"]]
+            exposure = sum(int(r["exposure"]) for r in rows)
+            self.assertEqual(int(row["exposure"]), exposure)
+            for echo in ("fixed", "walk"):
+                count = sum(int(r[f"{echo}_{tag}"]) for r in rows)
+                self.assertEqual(int(row[f"{echo}_count"]), count)
+                self.assertAlmostEqual(float(row[f"{echo}_pct"]), 100 * count / exposure, places=12)
 
 
 if __name__ == "__main__":

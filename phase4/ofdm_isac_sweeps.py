@@ -1,10 +1,10 @@
 """Sweep occupied bandwidth and coherent observation time around the Phase 4 MVP."""
 
 import csv
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
 import matplotlib
-import nbformat
 import numpy as np
 from scipy.special import ndtr
 from scipy.stats import binom, binomtest
@@ -15,6 +15,7 @@ import matplotlib.pyplot as plt
 
 PHASE4_DIR = Path(__file__).resolve().parent
 MVP_NOTEBOOK = PHASE4_DIR / "ofdm_isac_mvp.ipynb"
+MVP_MODEL = PHASE4_DIR / "isac_model.py"
 SNR_POINTS_DB = ((0.0, -40.0), (6.0, -34.0), (12.0, -20.0))
 TARGET_RANGE_M, TARGET_VELOCITY_M_S = 62.15, 25.0
 BASELINE = (512, 256)
@@ -30,10 +31,16 @@ APERTURE_SWEEPS = (("bandwidth", "bandwidth_hz", 1e-6, "Bandwidth (MHz)", "Fixed
 
 
 def load_mvp():
-    notebook = nbformat.read(MVP_NOTEBOOK, as_version=4)
-    definitions, = [cell.source for cell in notebook.cells
-                    if "mvp-definitions" in cell.metadata.get("tags", [])]
-    return compile(definitions, str(MVP_NOTEBOOK), "exec")
+    """Compatibility entry for historical sweeps that accept compiled definitions."""
+    return compile(MVP_MODEL.read_text(encoding="utf-8"), str(MVP_MODEL), "exec")
+
+
+def create_mvp_model():
+    """Return an isolated model namespace; functions share its adjustable parameters."""
+    spec = spec_from_file_location("isac_model", MVP_MODEL)
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return vars(module)
 
 
 def simulate_configuration(mvp_definitions, sweep, subcarriers, symbols, first_key, *, delta_f_hz=None):

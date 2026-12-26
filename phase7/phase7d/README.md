@@ -117,7 +117,7 @@
 
 Windows kernel build 22631、Intel64 Family 6 Model 183、Python 3.11.8、NumPy 2.3.2、SciPy 1.15.3，Numba 0.68.1、llvmlite 0.50.0（工作目录便携安装）；沿用原 Phase 7C C# 编译核。Icarus Verilog 12.0（WSL Ubuntu 26.04.1，便携解包）、Yosys 0.72 `fef57373c`、nextpnr-ecp5 0.11.1。原实验工作树基于 Git `3e849a9`，最终源码、ROM 与 CSV 的原始字节 SHA-256 见 [证据清单](evidence/source_sha256.csv)。中间网表、便携工具、夹具及 176 个配置检查点保留于 `work/`（Git 忽略）。Phase 7 的 Git 属性保留源码、ROM、CSV 与报告日志的原始字节，以避免跨平台换行转换改变 SHA-256。
 
-从项目根目录运行。完整逐帧和闭环归档已通过核验，本次收尾未重跑长实验；以下为复现入口：
+从项目根目录运行。完整逐帧和闭环归档已通过核验，本次收尾未重跑长实验。以下命令会生成或覆盖历史 CSV、ROM、网表与证据日志，建议在独立仓库副本内运行。先按照[环境说明](../../docs/REPRODUCE.md)安装基础 Python 依赖，并准备 Windows C# 编译器和下文的额外依赖。
 
 ~~~powershell
 python -u phase7/phase7d/verify_frames.py --workers 2
@@ -127,12 +127,13 @@ python phase7/phase7d/generate_rtl_vectors.py
 python phase7/phase7d/generate_adaptive_vectors.py
 ~~~
 
-如缺少便携依赖，使用 `python -m pip install --target phase7/phase7d/work/fast --no-deps numba==0.68.1 llvmlite==0.50.0` 和 `python -m pip install --target phase7/phase7d/work/tools yowasp-yosys==0.72.0.0.post1310 yowasp-nextpnr-ecp5==0.11.1.0.post826`。Icarus 使用 Ubuntu 官方软件源的 `iverilog_12.0-3_amd64.deb`，解包至 `work/iverilog`。
+在运行上述整数实验和生成夹具之前，如缺少便携依赖，从仓库根目录执行 `python -m pip install --target phase7/phase7d/work/fast --no-deps numba==0.68.1 llvmlite==0.50.0` 和 `python -m pip install --target phase7/phase7d/work/tools yowasp-yosys==0.72.0.0.post1310 yowasp-nextpnr-ecp5==0.11.1.0.post826`。Icarus 使用 Ubuntu 官方软件源的 `iverilog_12.0-3_amd64.deb`；进入 Phase 7D 目录后执行 `dpkg-deb -x /path/to/iverilog_12.0-3_amd64.deb work/iverilog`，其中软件包路径替换为实际下载位置。
 
 从根目录进入 Phase 7D，使用携带的 Yosys/nextpnr 运行最终参考实现。先综合 RD 及四/五通道对照，再运行实际 router1 布线。中间网表和配置文件留在 `work/rtl/`。
 
 ~~~powershell
 Set-Location phase7/phase7d
+New-Item -ItemType Directory -Force work/rtl | Out-Null
 $env:PYTHONPATH=(Resolve-Path work/tools).Path
 $env:YOWASP_CACHE_DIR=(Join-Path (Get-Location) 'work/yowasp-cache')
 $yosys='work/tools/bin/yowasp-yosys.exe'
@@ -161,10 +162,10 @@ $tag='asym_f99_top_release_tw40'
 ~~~
 
 
-在 WSL Ubuntu 中执行以下仿真命令，位真夹具输入和期望输出由前述两个生成脚本产生。
+在 WSL Ubuntu 中进入自己的仓库根目录后执行以下仿真命令，位真夹具输入和期望输出由前述两个生成脚本产生。
 
 ~~~bash
-cd /mnt/f/6G-ISAC-Lab/phase7/phase7d
+cd phase7/phase7d
 IV=./work/iverilog/usr/bin/iverilog
 VVP=./work/iverilog/usr/bin/vvp
 IVL=work/iverilog/usr/lib/x86_64-linux-gnu/ivl
@@ -193,7 +194,9 @@ python -m unittest discover -s tests -v
 
 实际执行退出码 0，49/49 项测试通过（22.168 s）。完整日志见 [unit_tests_final.log](evidence/unit_tests_final.log)。
 
-## 发布前独立复核（2026-12-26）
+## 发布前内部交叉复核（2026-12-26）
+
+本节为内部执行中的独立程序复算与重新仿真记录。外部导师或同行评审尚无记录，历史复核日志完整保留。
 
 独立重算所有 84,480 帧的汇总字段，确认 176 个检查点与最终 CSV 逐字段一致、704 个第 64 帧探针完整复现 Phase 7C；63 个闭环变化帧逐条与开环记录连接并重算全部闭环汇总。30 个源码/ROM/CSV SHA-256 均匹配，23 个归档 PNR JSON 与各自完成的路由日志一致，6 个最终报告与原综合网表、资源、关键路径和验收表一致。
 

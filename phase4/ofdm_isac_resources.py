@@ -6,7 +6,7 @@ import numpy as np
 from scipy.special import ndtr
 from scipy.stats import binomtest
 
-from ofdm_isac_sweeps import PHASE4_DIR, SNR_POINTS_DB, TARGET_RANGE_M, TARGET_VELOCITY_M_S, load_mvp, plt
+from ofdm_isac_sweeps import PHASE4_DIR, SNR_POINTS_DB, TARGET_RANGE_M, TARGET_VELOCITY_M_S, load_mvp, create_mvp_model, plt
 
 
 CONFIGURATIONS = (("full_p16", "full", 16), ("full_p8", "full", 8), ("full_p4", "full", 4),
@@ -236,8 +236,7 @@ def plot_results(rows, profiles):
 
 
 def main():
-    model = {}
-    exec(load_mvp(), model)
+    model = create_mvp_model()
     rng = np.random.default_rng(np.random.SeedSequence(model["ROOT_SEED"], spawn_key=(24,)))
     tx_bits = rng.integers(0, 2, size=(model["N_SUBCARRIERS"], model["N_SYMBOLS"], 2), dtype=np.int8)
     original_grid = model["qpsk_map"](tx_bits)

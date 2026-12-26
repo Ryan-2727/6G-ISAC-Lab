@@ -7,7 +7,7 @@ import numpy as np
 
 from ofdm_isac_background_normalization import (
     CLUTTER_BINS, CLUTTER_DB, CLUTTER_PHASE_KEY, DATA_KEY, SENSING_KEY, SENSING_SNR_DB,
-    background_gain, clutter_spectrum, load_mvp, mean_power, plt, projected_detector,
+    background_gain, clutter_spectrum, load_mvp, create_mvp_model, mean_power, plt, projected_detector,
     random_phases, rd_spectrum, rng, static_clutter,
 )
 from ofdm_isac_clutter_coherence import (
@@ -122,8 +122,7 @@ def plot_results(metrics, false_alarms):
 
 def measure_replicates(angles, replicates, on_group, *, include_false_alarms=True, coherence=COHERENCE,
                        clutter_initial_phase_deg=0, angle_evaluator=measure_angles):
-    mvp = {}
-    exec(load_mvp(),mvp)
+    mvp = create_mvp_model()
     shape = (mvp["N_SUBCARRIERS"],mvp["N_SYMBOLS"])
     frames = mvp["N_TRIALS"]
     center = shape[1]//2

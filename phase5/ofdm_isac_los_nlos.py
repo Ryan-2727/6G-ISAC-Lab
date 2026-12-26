@@ -5,7 +5,7 @@ import csv
 import numpy as np
 
 from ofdm_isac_high_mobility import (
-    DATA_KEY, OUTPUT_DIR, SENSING_KEY, SENSING_SNR_DB, SPEED_BINS, load_mvp, mean_power, plt, rng,
+    DATA_KEY, OUTPUT_DIR, SENSING_KEY, SENSING_SNR_DB, SPEED_BINS, load_mvp, create_mvp_model, mean_power, plt, rng,
 )
 from ofdm_isac_multi_target import (
     MAIN, MAIN_SECONDARY, N_CANDIDATES, WEAK, WEAK_POWER_DB, WEAK_SECONDARY, conditional_errors,
@@ -189,8 +189,7 @@ def plot_comparison(summary):
 
 
 def main():
-    mvp = {}
-    exec(load_mvp(), mvp)
+    mvp = create_mvp_model()
     n, m = mvp["N_SUBCARRIERS"], mvp["N_SYMBOLS"]
     bits = rng(mvp, DATA_KEY).integers(0, 2, size=(n, m, 2), dtype=np.int8)
     tx_grid = mvp["qpsk_map"](bits)

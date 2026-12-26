@@ -12,7 +12,7 @@ import numpy as np
 import ofdm_isac_phase_boundary_replicates as shared
 from ofdm_isac_background_normalization import (
     CLUTTER_BINS, CLUTTER_DB, CLUTTER_PHASE_KEY, DATA_KEY, SENSING_KEY, SENSING_SNR_DB,
-    background_gain, clutter_spectrum, load_mvp, mean_power, plt, projected_detector,
+    background_gain, clutter_spectrum, load_mvp, create_mvp_model, mean_power, plt, projected_detector,
     random_phases, rd_spectrum, rng, static_clutter,
 )
 from ofdm_isac_clutter_coherence import ALL_METHODS, SCENARIOS, WIDTH, column_power, match_spectrum, phase_model
@@ -46,8 +46,7 @@ GEN_METHODS = (OLD, NEW, PROPOSED, ABLATION_TRI)
 
 
 def _setup_base():
-    mvp = {}
-    exec(load_mvp(), mvp)
+    mvp = create_mvp_model()
     shape = (mvp["N_SUBCARRIERS"], mvp["N_SYMBOLS"])
     frames = mvp["N_TRIALS"]
     center = shape[1] // 2

@@ -40,6 +40,33 @@ class Phase4ISACMVPTest(unittest.TestCase):
         np.testing.assert_allclose(power[17, 119], 512 * 256, rtol=1e-12)
         self.assertLess(np.count_nonzero(power > 1e-18), 2)
 
+    def test_shared_model_matches_notebook_and_isolates_configurations(self):
+        from phase4.ofdm_isac_sweeps import create_mvp_model, load_mvp
+
+        reference = self.model
+        model = create_mvp_model()
+        legacy = {}
+        exec(load_mvp(), legacy)
+        notebook = nbformat.read(PHASE4_DIR / "ofdm_isac_mvp.ipynb", as_version=4)
+        definitions, = [cell.source for cell in notebook.cells if "mvp-definitions" in cell.metadata.get("tags", [])]
+        model_source = (PHASE4_DIR / "isac_model.py").read_text(encoding="utf-8").split("\n\n", 1)[1]
+        self.assertEqual(model_source.rstrip(), definitions.rstrip())
+        bits = np.indices((512, 256)).transpose(1, 2, 0).astype(np.int8) % 2
+        for candidate in (model, legacy):
+            tx = candidate["qpsk_map"](bits)
+            np.testing.assert_array_equal(tx, reference["qpsk_map"](bits))
+            np.testing.assert_array_equal(candidate["ofdm_transmit"](tx), reference["ofdm_transmit"](tx))
+            echo = tx * reference["echo_response"](62.15, 25.0)
+            np.testing.assert_array_equal(candidate["range_doppler_power"](echo, tx),
+                                          reference["range_doppler_power"](echo, tx))
+
+        model.update(N_SUBCARRIERS=32, N_SYMBOLS=8, CP_SAMPLES=8)
+        tx = model["qpsk_map"](np.zeros((32, 8, 2), dtype=np.int8))
+        self.assertEqual(model["ofdm_transmit"](tx).shape, (40, 8))
+        self.assertEqual(model["echo_response"](62.15, 25.0).shape, (32, 8))
+        self.assertEqual(create_mvp_model()["N_SUBCARRIERS"], 512)
+        self.assertEqual(reference["CP_SAMPLES"], 128)
+
     def test_cfar_uses_training_ring_and_only_counts_interior_cells(self):
         power = np.full((13, 15), 2.0)
         power[4:9, 5:10] = 100.0

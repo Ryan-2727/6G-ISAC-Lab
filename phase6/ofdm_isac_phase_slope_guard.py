@@ -7,7 +7,7 @@ import numpy as np
 
 from ofdm_isac_background_normalization import (
     CLUTTER_BINS, CLUTTER_DB, CLUTTER_PHASE_KEY, DATA_KEY, SENSING_KEY, SENSING_SNR_DB,
-    background_gain, clutter_spectrum, load_mvp, mean_power, plt, random_phases,
+    background_gain, clutter_spectrum, load_mvp, create_mvp_model, mean_power, plt, random_phases,
     rd_spectrum, rng, static_clutter,
 )
 from ofdm_isac_clutter_range_drift import DRIFT_REGIONS, receive
@@ -170,8 +170,7 @@ def plot_results(metrics, false_alarms):
 
 
 def main():
-    mvp = {}
-    exec(load_mvp(),mvp)
+    mvp = create_mvp_model()
     shape = (mvp["N_SUBCARRIERS"],mvp["N_SYMBOLS"])
     frames = mvp["N_TRIALS"]
     tx = mvp["qpsk_map"](rng(mvp,DATA_KEY).integers(0,2,size=(*shape,2),dtype=np.int8))

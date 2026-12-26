@@ -57,6 +57,7 @@ class Phase7BittrueTest(unittest.TestCase):
         scorer.near_gain.cache_clear()
         self.assertEqual(sum(audit.saturation.values()),0)
 
+    @unittest.skipUnless(sys.platform == "win32", "requires Windows .NET Framework C# compiler")
     def test_compiled_history_and_rd_transform(self):
         with tempfile.TemporaryDirectory(dir=OUTPUT) as work:
             exe=compile_kernel(Path(work));audit=RangeAudit();kernel=KernelClient(exe,self.reg,audit)

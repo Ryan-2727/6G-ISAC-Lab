@@ -9,7 +9,7 @@ from ofdm_isac_clutter_coherence import (
     ALL_METHODS, CLUTTER_BINS, CLUTTER_DB, CLUTTER_PHASE_KEY, DATA_KEY, DRIFT_REGIONS, FRAME_PERIOD_S,
     HISTORY_LENGTH, LOCAL, SCENARIOS, SENSING_KEY, SENSING_SNR_DB, TARGET_GROUPS, WIDTH, ClutterRegistration,
     PathRegistration, accepted_case, background_gain, circular_distance, clutter_spectrum, collect, column_power,
-    independent_masks, load_mvp, lock_rows, match_spectrum, mean_power, measure_empty, measure_target,
+    independent_masks, load_mvp, create_mvp_model, lock_rows, match_spectrum, mean_power, measure_empty, measure_target,
     phase_history, phase_model, plt, projected_detector, random_phases, range_cases, rd_spectrum, rng, shift_paths,
     static_clutter, target_components,
 )
@@ -110,8 +110,7 @@ def plot_results(metrics, false_alarms, locks):
 
 
 def main():
-    mvp = {}
-    exec(load_mvp(),mvp)
+    mvp = create_mvp_model()
     shape = (mvp["N_SUBCARRIERS"],mvp["N_SYMBOLS"])
     frames = mvp["N_TRIALS"]
     tx = mvp["qpsk_map"](rng(mvp,DATA_KEY).integers(0,2,size=(*shape,2),dtype=np.int8))

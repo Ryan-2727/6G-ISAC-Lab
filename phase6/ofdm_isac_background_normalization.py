@@ -8,7 +8,7 @@ import numpy as np
 from ofdm_isac_clutter_spread import (
     CLUTTER_BINS, CLUTTER_DB, CLUTTER_PHASE_KEY, DATA_KEY, MAIN, METHODS, SENSING_KEY,
     SENSING_SNR_DB, TARGET_GROUPS, WEAK, associate, build_scenarios, clutter_spectrum,
-    load_mvp, mean_power, plt, projected_detector, rd_spectrum, rng, static_clutter,
+    load_mvp, create_mvp_model, mean_power, plt, projected_detector, rd_spectrum, rng, static_clutter,
     strongest_peaks,
 )
 from ofdm_isac_high_mobility import NOISE_ONLY_KEY, PHASE4_DIR
@@ -140,8 +140,7 @@ def plot_results(metrics, false_alarms):
 
 
 def main():
-    mvp = {}
-    exec(load_mvp(), mvp)
+    mvp = create_mvp_model()
     shape = (mvp["N_SUBCARRIERS"], mvp["N_SYMBOLS"])
     trials = mvp["N_TRIALS"]
     tx_grid = mvp["qpsk_map"](rng(mvp, DATA_KEY).integers(0, 2, size=(*shape, 2), dtype=np.int8))

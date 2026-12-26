@@ -6,7 +6,7 @@ import numpy as np
 
 from ofdm_isac_high_mobility import (
     DATA_KEY, NOISE_ONLY_KEY, OUTPUT_DIR, PHASE4_DIR, SENSING_KEY, SENSING_SNR_DB,
-    load_mvp, mean_power, plt, rng,
+    load_mvp, create_mvp_model, mean_power, plt, rng,
 )
 from ofdm_isac_los_nlos import blockage_cases
 from ofdm_isac_multi_target import MAIN, N_CANDIDATES, UNASSOCIATED, WEAK, WEAK_SECONDARY, associate, conditional_errors
@@ -188,8 +188,7 @@ def plot_summary(summary):
 
 
 def main():
-    mvp = {}
-    exec(load_mvp(), mvp)
+    mvp = create_mvp_model()
     n, m = mvp["N_SUBCARRIERS"], mvp["N_SYMBOLS"]
     bits = rng(mvp, DATA_KEY).integers(0, 2, size=(n, m, 2), dtype=np.int8)
     tx_grid = mvp["qpsk_map"](bits)

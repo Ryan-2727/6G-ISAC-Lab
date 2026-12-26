@@ -7,7 +7,7 @@ from scipy.stats import binomtest
 
 from ofdm_isac_high_mobility import (
     COMM_SNR_DB, DATA_KEY, OUTPUT_DIR, SENSING_KEY, SENSING_SNR_DB, SPEED_BINS,
-    TARGET_RANGE_M, load_mvp, mean_power, plt, rng,
+    TARGET_RANGE_M, load_mvp, create_mvp_model, mean_power, plt, rng,
 )
 from ofdm_isac_range_walk import moving_grid
 from ofdm_isac_two_path import SECONDARY_DELAY_SAMPLES, SECONDARY_TAP, match_frame_power, path_grids
@@ -238,8 +238,7 @@ def plot_comparison(metrics):
 
 
 def main():
-    mvp = {}
-    exec(load_mvp(), mvp)
+    mvp = create_mvp_model()
     validate_detector()
     n, m = mvp["N_SUBCARRIERS"], mvp["N_SYMBOLS"]
     bits = rng(mvp, DATA_KEY).integers(0, 2, size=(n, m, 2), dtype=np.int8)

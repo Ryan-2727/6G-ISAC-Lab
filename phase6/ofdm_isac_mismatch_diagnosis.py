@@ -11,7 +11,7 @@ import numpy as np
 import ofdm_isac_phase_boundary_replicates as shared
 from ofdm_isac_background_normalization import (
     CLUTTER_BINS, CLUTTER_DB, CLUTTER_PHASE_KEY, DATA_KEY, SENSING_KEY, SENSING_SNR_DB,
-    background_gain, clutter_spectrum, load_mvp, mean_power, plt, random_phases, rd_spectrum, rng, static_clutter,
+    background_gain, clutter_spectrum, load_mvp, create_mvp_model, mean_power, plt, random_phases, rd_spectrum, rng, static_clutter,
 )
 from ofdm_isac_clutter_coherence import ALL_METHODS, SCENARIOS, WIDTH, column_power, match_spectrum, phase_model
 from ofdm_isac_clutter_initial_phase_replicates import COHERENCES, PHASE_OFFSETS, PREFIX as FIXED_PREFIX
@@ -60,8 +60,7 @@ def profile_min_history(reg, samples, variance):
 
 def measure_diagnosis_slice(offset, rho, groups, directory):
     """Run microscopic registration & local-flag diagnostics for one (offset, rho, groups) slice."""
-    mvp = {}
-    exec(load_mvp(), mvp)
+    mvp = create_mvp_model()
     shape = (mvp["N_SUBCARRIERS"], mvp["N_SYMBOLS"])
     frames = mvp["N_TRIALS"]
     center = shape[1] // 2

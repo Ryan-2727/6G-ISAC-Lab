@@ -2,9 +2,17 @@
 
 ## 当前阶段
 
-2026-12-26，完成 Phase 0–7 科研与工程成果总体评估；已将 **Phase 8（ASYM_F99 论文级验证与独立科研训练）** 纳入项目规划。当前为 Phase 8A 入口，后续优先由学生亲自完成理论推导、最小实验、文献阅读和核心失效案例讲解，逐步开展 F99 门限统计核验、外部基线、独立保留测试及同虚警率对照、泛化与时域链路验证。新增实验、个人训练和论文初稿均待开展。[Phase 8 详细路线](PROJECT_PLAN.md#phase-8-asym_f99-论文级验证与独立科研训练)
+2026-12-26，完成 Phase 0–7 科研与工程成果总体评估。当前阶段为 Phase 7 的已完成成果整理、复现维护和归档；新增研究暂未安排。
 
-2026-12-26，整理研究概要、结果索引与运行指南，补全 Notebook 依赖。Phase 1 基线复跑发现单线程 BLAS 的两个瑞利噪声方差字段存在最多 $3.67\times10^{-15}$ 的浮点差异，比较容限调整为绝对 $10^{-12}$，其他 CSV 字段、输出文本及 PNG 保持严格比较。单线程运行 `python phase1/verify_baselines.py` 完成 6 个 Notebook、35 行扫参结果和全部保存图表的复核；容限内偏差通过，$2\times10^{-12}$ 偏差及误码数改变被拒绝。`python -m unittest discover -s tests -q` 通过 49/49 项（21.510 s）。原实验数据、算法、RTL 和 Phase 8 研究设计保留。现有虚拟环境的 `pip check` 另提示 TensorFlow 2.12.0 与 NumPy 2.3.2 版本不兼容，TensorFlow 未列入项目依赖，本次未调整其安装。此次未重复长时间数值实验及布局布线。
+2026-12-26，整理研究概要、结果索引与运行指南，补全 Notebook 依赖。Phase 1 基线复跑发现单线程 BLAS 的两个瑞利噪声方差字段存在最多 $3.67\times10^{-15}$ 的浮点差异，比较容限调整为绝对 $10^{-12}$，其他 CSV 字段、输出文本及 PNG 保持严格比较。单线程运行 `python phase1/verify_baselines.py` 完成 6 个 Notebook、35 行扫参结果和全部保存图表的复核；容限内偏差通过，$2\times10^{-12}$ 偏差及误码数改变被拒绝。`python -m unittest discover -s tests -q` 通过 49/49 项（21.510 s）。原实验数据、算法与 RTL 保留。现有虚拟环境的 `pip check` 另提示 TensorFlow 2.12.0 与 NumPy 2.3.2 版本不兼容，TensorFlow 未列入项目依赖，本次未调整其安装。此次未重复长时间数值实验及布局布线。
+
+2026-12-26，第二轮工程整理基于已发布提交 `25e703c`。重组 README 的七方法对照与指标解释，补充贡献说明和复现指南；保留 Phase 0–7 原始记录及其历史源码哈希。将已验证的 Phase 4 Notebook 定义抽取为 `phase4/isac_model.py`，29 个既有批量入口改用独立模块参数空间，原编译入口仍可用于已有扫参接口。Phase 1 基线运行改用当前解释器的临时 Jupyter 内核，增加可读性图像核验模式。固定 Python 直接依赖，以及独立安装后导出的 Windows x64 / Python 3.11.8 完整依赖清单，并配置 Windows/Ubuntu GitHub Actions 回归。
+
+本次实测：原环境单线程 `python phase1/verify_baselines.py` 通过六个 Notebook、35 行扫描与 13 份保存产物比较；全新 Windows 环境 `python -m pip check` 无依赖冲突，`python phase1/verify_baselines.py --numeric-only` 通过同样的数值核验及图像可读取性检查，`python -m unittest discover -s tests -q` 通过 51/51（21.788 s），其中新增共享模型定义/配置隔离回归及 Phase 6 的 56 条汇总、112 个计数与比率组合重算测试。38 个 Phase 4–6 Python 模块全部导入成功。独立工作目录复跑 `python phase4/ofdm_isac_modulation.py`，4 份 CSV 文本完全一致，1 张 PNG 逐字节一致。Git 追踪的历史 Notebook、数据、图像、RTL、ROM、JSON 及日志均无修改。未重新运行耗时的 Phase 6/7 全量仿真或布局布线。GitHub Actions 尚待发布后实际执行。
+
+历史记录中“独立复核”指内部程序复算和交叉验证；无外部同行或导师评审记录。原科研记录中的 F99 门限依据为有效样本数下的 F 分布近似，独立样本统计校验和共同实测虚警率下的算法比较尚未完成。工程整理涉及的源码以本次改动和 `25e703c` 的差异解释，原 Phase 6/7 实验版本仍可通过 `3e849a9`、`7615c96` 及历史哈希定位。
+
+[复现指南](docs/REPRODUCE.md) · [贡献与证据说明](docs/CONTRIBUTIONS.md) · [Phase 4 总结](#phase-4-阶段验收与-phase-5-入口) · [Phase 5 总结](#phase-5-阶段验收与-phase-6-入口) · [Phase 6 总结](#phase-6-阶段验收与-phase-7-入口) · [Phase 7D](#phase-7d-rd-前端逐帧验证及-fpga-rtl-验收)
 
 ### 历史阶段纪要
 
@@ -2198,8 +2206,6 @@ $env:OMP_NUM_THREADS = '1'
 - Phase 7C 保留相对浮点的单帧 1.2 格配准差、F99 降 2 LSB 触发门控、对抗满量程存储饱和等实测负结果。Phase 7D 已开展代表轨迹全量 RD 前端、HDL 及综合布线验收；独立随机序列、其它 Phase 7C 轨迹、真实信道与实际 FPGA 或 SDR 验证仍待开展。
 - Phase 7D 保留 F99 临界轨迹、压力读写停顿超时、单片 DSP/吞吐权衡；真实外存控制器、跨芯片接口和连续帧调度、板级时序/功耗/上板实测以及未覆盖的其它 Phase 7C 初相和反事实轨迹仍待验证。
 
-## 下一步计划
+## 当前收尾状态
 
-**Phase 0–7 已完成原定工程验收。下一阶段优先推进 ASYM_F99 论文级验证（Phase 8）。** 2027 年上半年按 8A（个人复现与文献）→ 8B（F99 统计与协议）→ 8C（独立数据和等虚警率对照）→ 8D（新场景与时域链路验证）→ 8E（论文初稿、复现材料、个人汇报及评阅）推进。各阶段验收分别记录工程证据、实际实验和学生本人完成情况。近期第一项任务是学生独立完成 OFDM 与距离–多普勒推导并实现最小 RD 实验。
-
-真实信道或实测数据、Phase 7D 遗留的外存控制器和系统调度、临界轨迹鲁棒性与上板测试均依论文结论、时间及设备条件安排。完整实验优先级、统计设计和个人验收要求见 [Phase 8 路线](PROJECT_PLAN.md#phase-8-asym_f99-论文级验证与独立科研训练)，原硬件验收边界见 [Phase 7D 记录](phase7/phase7d/README.md)。
+Phase 0–7 已完成原定软件与参考 RTL 工程验收。当前仅维护现有成果的文档和复现环境，暂不安排新增实验。实际硬件和合成场景的适用边界见 [Phase 7D 记录](phase7/phase7d/README.md) 及上面的待解决问题。
